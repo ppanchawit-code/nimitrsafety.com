@@ -460,14 +460,13 @@ function buildEn(html, page, DICT, missing) {
   };
   const path = page === 'index.html' ? '' : page;
   html = html.replace('<html lang="th">', '<html lang="en">');
-  html = html.replace(/<div class="lang-switch"[\s\S]*?<\/div>/g, `<div class="lang-switch" role="group" aria-label="Language"><a href="/${path}" lang="th" hreflang="th">TH</a><span aria-current="true">EN</span></div>`);
   const out = html.split(SPLIT).map((p, i) => {
     if (i % 2 === 0) return trText(p);
     if (p.startsWith('<!--')) return THAI.test(p) ? '' : p;
     if (p.startsWith('<script') || p.startsWith('<style')) return p;
     if (p.startsWith('<svg')) return p.replace(/>([^<]*[฀-๿][^<]*)</g, (m, t) => `>${trText(t)}<`);
     return convertTag(p);
-  }).join('');
+  }).join('').replace(/<div class="lang-switch"[\s\S]*?<\/div>/g, `<div class="lang-switch" role="group" aria-label="Language"><a href="/${path}" lang="th" hreflang="th">TH</a><span aria-current="true">EN</span></div>`);
   // en/ pages sit one folder deeper than the Thai page
   return out.replace(/((?:src|href|poster)=")(\.\/|\.\.\/)/g, (m, a, r) => a + (r === './' ? '../' : '../../'));
 }
