@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>ผู้ดูแลเว็บไซต์ | Nimitr Safety</title>
+<style id="fonts"></style>
+<style>
+:root{
+  --sand-1:#e8e6e1;--sand-2:#f2efea;--sand-5:#e1dfd3;--cream:#fefdfb;--nav-cream:#edebe1;
+  --ink:#0a260d;--ink-2:#1d3324;--muted:#5b6b5c;--btn:#2f4a35;--btn-h:#183129;
+  --green-100:#dfe6db;--green-300:#8ca97f;--accent:#5bd640;--danger:#b4412f;--warn:#a5741b;
+  --serif:'Fraunces','Plex Thai',Georgia,serif;--sans:'Inter','Plex Thai',Arial,sans-serif;
+  --r:16px;--shadow:0 8px 28px rgba(6,22,2,.12);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--sans);background:var(--sand-2);color:var(--ink);font-size:15px;line-height:1.55}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.25}
+a{color:var(--btn)}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;background:var(--btn);color:#fff;font-weight:500;white-space:nowrap;transition:background .2s,transform .1s}
+.btn:hover{background:var(--btn-h)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink-2);box-shadow:inset 0 0 0 1px rgba(10,38,13,.22)}
+.btn.ghost:hover{background:rgba(10,38,13,.06)}
+.btn.small{padding:6px 12px;font-size:13px}
+.btn.danger{background:var(--danger)}
+.btn.accent{background:var(--accent);color:var(--ink)}
+.btn.accent:hover{background:#4cc633}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--green-100);color:var(--ink-2);font-size:12px;font-weight:600}
+.pill.warn{background:#f6e7c8;color:#6d4a0c}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:14px 0 6px}
+input[type=text],input[type=password],input[type=search],textarea{width:100%;border:1px solid rgba(10,38,13,.2);border-radius:12px;padding:10px 12px;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--btn);box-shadow:0 0 0 3px rgba(91,214,64,.25)}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.card{background:var(--cream);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* ---------- login ---------- */
+#login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+#login .card{max-width:560px;width:100%;padding:36px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;object-fit:contain}
+.brand b{font-family:var(--serif);font-weight:400;font-size:20px}
+#login h1{font-size:30px;margin:22px 0 6px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.err{color:var(--danger);font-size:14px;margin-top:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* ---------- app ---------- */
+#app{height:100%;display:grid;grid-template-rows:auto 1fr}
+.top{margin:12px 16px 0;padding:10px 14px 10px 20px;border-radius:18px;background:var(--nav-cream);box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}
+.top .grow{flex:1}
+.top .badge{min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:var(--ink);font-size:12px;display:inline-grid;place-items:center;padding:0 6px;font-weight:700}
+.main{display:grid;grid-template-columns:230px 1fr 380px;gap:14px;padding:14px 16px 16px;min-height:0}
+.side{overflow:auto;padding:16px 10px}
+.side h3{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 10px 8px}
+.nav-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:transparent;padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--ink-2)}
+.nav-item:hover{background:rgba(10,38,13,.06)}
+.nav-item.on{background:var(--btn);color:#fff}
+.nav-item .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.side hr{border:0;border-top:1px solid rgba(10,38,13,.1);margin:14px 6px}
+.stage{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.stage-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(10,38,13,.08)}
+.stage-bar .grow{flex:1;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:inline-flex;background:var(--sand-1);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:13px}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.frame-wrap{flex:1;min-height:0;background:var(--sand-1);border-radius:0 0 var(--r) var(--r);position:relative;overflow:hidden}
+#frame{border:0;background:#fff;position:absolute;top:0;left:0;transform-origin:0 0}
+.frame-wrap.mobile #frame{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;background:rgba(242,239,234,.85);font-size:14px;color:var(--muted)}
+.panel{overflow:auto;padding:22px}
+.panel h2{font-size:22px;margin-bottom:4px}
+.panel .sub{color:var(--muted);font-size:13.5px;margin-bottom:8px}
+.panel .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.box{background:var(--sand-2);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
+.box.warn{background:#f8efdc}
+.imgprev{width:100%;max-height:220px;object-fit:contain;background:var(--sand-1);border-radius:12px;margin-top:10px}
+.change{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(10,38,13,.08);font-size:13.5px}
+.change .what{flex:1;min-width:0;word-break:break-word}
+.change .old{color:var(--muted);text-decoration:line-through}
+.change .pg{font-size:12px;color:var(--muted)}
+.match{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(10,38,13,.08);font-size:13.5px}
+.match mark{background:#d9f5cf;padding:0 2px;border-radius:3px}
+.serp{background:#fff;border-radius:12px;padding:14px;margin-top:12px;font-family:Arial,'Plex Thai',sans-serif}
+.serp .u{font-size:12px;color:#4d5156}.serp .t{color:#1a0dab;font-size:18px;margin:2px 0}.serp .d{font-size:13px;color:#4d5156}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);z-index:99;font-size:14px;max-width:90vw}
+.modal{position:fixed;inset:0;background:rgba(6,22,2,.45);display:grid;place-items:center;z-index:50;padding:20px}
+.modal .card{max-width:520px;width:100%;padding:28px}
+.kbd{font-family:ui-monospace,monospace;font-size:12px;background:var(--sand-1);padding:1px 6px;border-radius:6px}
+hr.sep{border:0;border-top:1px solid rgba(10,38,13,.12);margin:22px 0 14px}
+.laybox label{display:flex;align-items:center;gap:6px}
+.laybox .val{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.lnk{border:0;background:none;color:var(--btn);text-decoration:underline;cursor:pointer;font-size:12px;padding:0;margin-left:auto}
+.row.nowrap{flex-wrap:nowrap}
+input[type=range]{flex:1;accent-color:var(--btn);min-width:0}
+.seg.wide{display:flex}.seg.wide button{flex:1;padding:6px 8px}
+.devnote{margin-top:12px;background:#eef3ea;border-radius:10px;padding:8px 12px;font-size:13px}
+label.check{display:flex;gap:8px;align-items:center;font-weight:500}
+@media (max-width:1100px){.main{grid-template-columns:1fr;grid-template-rows:auto 70vh auto}.side{max-height:200px}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="login" class="hidden">
+  <div class="card">
+    <div class="brand"><img data-logo alt="" /><b>Nimitr Safety</b> <span class="pill">ผู้ดูแลเว็บไซต์</span></div>
+    <h1>เข้าสู่ระบบแก้ไขเว็บไซต์</h1>
+    <p class="sub" style="color:var(--muted);margin:0">ใช้ "กุญแจ GitHub" ครั้งแรกครั้งเดียว ระบบจะจำไว้ในเครื่องนี้</p>
+    <ol class="steps">
+      <li>กดปุ่ม <b>สร้างกุญแจ</b> (GitHub จะกรอกชื่อและสิทธิ์ให้แล้ว)</li>
+      <li>ตรง <b>Repository access</b> เลือก <b>Only select repositories</b> แล้วเลือก <b>nimitr-camera</b> และ <b>nimitrsafety.com</b></li>
+      <li>เลื่อนลงล่างสุด กด <b>Generate token</b> แล้วคัดลอกกุญแจมาวางด้านล่าง</li>
+    </ol>
+    <div class="row"><a class="btn ghost" id="mkToken" target="_blank" rel="noopener">สร้างกุญแจ ↗</a></div>
+    <label for="token">กุญแจ GitHub</label>
+    <input id="token" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false" />
+    <div class="row" style="margin-top:10px"><label style="margin:0;font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" id="remember" checked /> จำไว้ในเครื่องนี้</label></div>
+    <div class="err" id="loginErr"></div>
+    <div class="actions" style="margin-top:20px"><button class="btn" id="loginBtn">เข้าสู่ระบบ</button></div>
+    <p class="hint" style="margin-top:18px">กุญแจเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ถูกส่งไปที่อื่นนอกจาก GitHub ถ้าทำเครื่องหาย ให้ลบกุญแจได้ที่ GitHub &gt; Settings &gt; Personal access tokens</p>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section id="app" class="hidden">
+  <header class="top">
+    <div class="brand"><img data-logo alt="" /><b>Nimitr Safety</b> <span class="pill">ผู้ดูแลเว็บไซต์</span></div>
+    <div class="grow"></div>
+    <a class="btn ghost small" id="viewLive" target="_blank" rel="noopener">ดูเว็บจริง ↗</a>
+    <button class="btn ghost small" id="btnChanges">การแก้ไข <span class="badge" id="nChanges">0</span></button>
+    <button class="btn accent" id="btnPublish" disabled>เผยแพร่ขึ้นเว็บ</button>
+    <button class="btn ghost small" id="btnLogout" title="ออกจากระบบ">ออก</button>
+  </header>
+  <div class="main">
+    <nav class="side card" id="side"></nav>
+    <div class="stage card">
+      <div class="stage-bar">
+        <div class="grow" id="stageTitle"></div>
+        <div class="seg" id="langSeg"><button data-l="th" class="on">ไทย</button><button data-l="en">EN</button></div>
+        <div class="seg" id="devSeg"><button data-d="desk" class="on">คอม</button><button data-d="mobile">มือถือ</button></div>
+      </div>
+      <div class="frame-wrap" id="frameWrap">
+        <iframe id="frame" title="ตัวอย่างหน้าเว็บ"></iframe>
+        <div class="loading hidden" id="frameLoading">กำลังโหลด...</div>
+      </div>
+    </div>
+    <aside class="panel card" id="panel"></aside>
+  </div>
+</section>
+
+<div id="modalRoot"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Nimitr Safety site admin
+   Thai HTML in nimitr-camera/website is the source; nimitrsafety.com
+   holds the built site. Edits are applied to both by text-segment rank
+   (the two files have the same text segments), English pages are
+   regenerated in the browser with the same rules as i18n/build-en.mjs,
+   and each publish is one commit per repository via the GitHub API.
+   ===================================================================== */
+const Q = new URLSearchParams(location.search);
+const CFG = {
+  site: (Q.get('site') || 'https://nimitrsafety.com/').replace(/\/?$/, '/'),
+  api: (Q.get('api') || 'https://api.github.com').replace(/\/$/, ''),
+  owner: 'ppanchawit-code', src: 'nimitr-camera', blt: 'nimitrsafety.com', branch: 'main', prefix: 'website/',
+};
+const PAGES = [
+  ['index.html', 'หน้าแรก'],
+  ['products/lpr-cameras.html', 'กล้องอ่านป้ายทะเบียน'],
+  ['products/video-cameras.html', 'กล้องวิดีโอ'],
+  ['products/mobile-security-trailer.html', 'รถเทรลเลอร์'],
+  ['products/gunshot-detection.html', 'ระบบตรวจจับเสียง'],
+  ['products/nimitr-os.html', 'NimitrOS'],
+  ['solutions.html', 'โซลูชัน'],
+  ['impact.html', 'ผลลัพธ์'],
+  ['trust.html', 'ความเชื่อมั่น'],
+  ['resources.html', 'แหล่งข้อมูล'],
+  ['company.html', 'บริษัท / ติดต่อ'],
+];
+const TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('Nimitr Site Admin') +
+  '&description=' + encodeURIComponent('Edit nimitrsafety.com from the admin page') + '&expires_in=365&contents=write';
+
+/* ---------- small helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const h = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const THAI = /[฀-๿]/;
+const SPLIT = /(<!--[\s\S]*?-->|<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<[^>]+>)/;
+const norm = (s) => s.replace(/\s+/g, ' ').trim();
+const escText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const unescAttr = (s) => s.replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+const _dec = document.createElement('textarea');
+const decode = (raw) => { _dec.innerHTML = raw; return _dec.value; };
+const b64dec = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+async function blobB64(blob) {
+  const u = new Uint8Array(await blob.arrayBuffer()); let s = '';
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function toast(msg, ms = 3200) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), ms);
+}
+function getAttr(tag, a) { const m = tag.match(new RegExp('\\s' + a + '="([^"]*)"', 'i')); return m ? unescAttr(m[1]) : null; }
+function setAttr(tag, a, v) {
+  const re = new RegExp('(\\s' + a + '=")[^"]*(")', 'i');
+  return re.test(tag) ? tag.replace(re, (m, p1, p2) => p1 + escAttr(v) + p2) : tag.replace(/^<(\w+)/, (m) => m + ' ' + a + '="' + escAttr(v) + '"');
+}
+
+/* ---------- state ---------- */
+let TOKEN = '';
+const S = {
+  srcSha: null, bltSha: null, dict: {}, pages: {}, cur: 'index.html', lang: 'th',
+  globalEn: new Map(),   // Thai key (raw, normalised) -> English plain text (from "missing" step)
+  images: new Map(),     // site path (images/...) -> Blob
+  imgUrls: new Map(),    // site path -> blob: URL for preview
+  retryBlt: null,        // built files left to publish when the source commit went through but the site one failed
+  sel: null,             // current selection in preview
+};
+const emptyEdits = () => ({ text: new Map(), en: new Map(), href: new Map(), badge: new Set(), style: new Map(), lay: new Map(), moves: [], meta: null, metaEn: null });
+const serE = (E) => ({ text: [...E.text], en: [...E.en], href: [...E.href], badge: [...E.badge], style: [...E.style], lay: [...E.lay], moves: E.moves.slice(), meta: E.meta, metaEn: E.metaEn });
+const deE = (d) => ({ text: new Map(d.text), en: new Map(d.en), href: new Map(d.href), badge: new Set(d.badge), style: new Map(d.style || []), lay: new Map(d.lay || []), moves: d.moves || [], meta: d.meta, metaEn: d.metaEn });
+/* style per text block: {align, size}; written as inline style on the element that holds the text */
+function setStyle(tag, st) {
+  const m = tag.match(/\sstyle="([^"]*)"/i);
+  let decls = (m ? unescAttr(m[1]) : '').split(';').map((x) => x.trim()).filter((x) => x && !/^(text-align|font-size)\s*:/i.test(x));
+  if (st.align) decls.push('text-align:' + st.align);
+  if (st.size) decls.push('font-size:' + st.size);
+  return setAttr(tag, 'style', decls.join(';'));
+}
+
+/* ---------- GitHub API ---------- */
+async function gh(method, path, body) {
+  const r = await fetch(CFG.api + path, {
+    method, cache: 'no-store',
+    headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch (e) {} const e = new Error(m || r.statusText); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+const repoPath = (repo) => `/repos/${CFG.owner}/${encodeURIComponent(repo)}`;
+async function headSha(repo) { return (await gh('GET', `${repoPath(repo)}/git/ref/heads/${CFG.branch}`)).object.sha; }
+async function getFile(repo, path, sha) {
+  const j = await gh('GET', `${repoPath(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${sha}`);
+  if (j.content) return b64dec(j.content);
+  const b = await gh('GET', `${repoPath(repo)}/git/blobs/${j.sha}`); return b64dec(b.content);
+}
+async function commitFiles(repo, baseSha, files, message) {
+  const now = await headSha(repo);
+  if (now !== baseSha) { const e = new Error('conflict'); e.conflict = true; throw e; }
+  const base = await gh('GET', `${repoPath(repo)}/git/commits/${baseSha}`);
+  const tree = [];
+  for (const [path, c] of Object.entries(files)) {
+    if (typeof c === 'string') tree.push({ path, mode: '100644', type: 'blob', content: c });
+    else { const b = await gh('POST', `${repoPath(repo)}/git/blobs`, { content: await blobB64(c), encoding: 'base64' }); tree.push({ path, mode: '100644', type: 'blob', sha: b.sha }); }
+  }
+  const t = await gh('POST', `${repoPath(repo)}/git/trees`, { base_tree: base.tree.sha, tree });
+  if (t.sha === base.tree.sha) return baseSha;
+  const cm = await gh('POST', `${repoPath(repo)}/git/commits`, { message, tree: t.sha, parents: [baseSha] });
+  await gh('PATCH', `${repoPath(repo)}/git/refs/heads/${CFG.branch}`, { sha: cm.sha });
+  return cm.sha;
+}
+
+/* ---------- page model ---------- */
+function parse(html) {
+  const parts = html.split(SPLIT), tx = [], as = [];
+  parts.forEach((p, i) => { if (i % 2 === 0) { if (norm(p)) tx.push(i); } else if (/^<a\s/i.test(p)) as.push(i); });
+  const bodyAt = parts.findIndex((p) => /^<body[\s>]/i.test(p));
+  const headAt = parts.findIndex((p) => /^<head[\s>]/i.test(p));
+  const titleAt = parts.findIndex((p) => /^<title[\s>]/i.test(p));
+  const metaAt = parts.findIndex((p) => /^<meta\s[^>]*name="description"/i.test(p));
+  const doc = { parts, tx, as, bodyAt, headAt, titleRank: tx.indexOf(titleAt + 1), metaAt };
+  parseLayout(doc);
+  return doc;
+}
+
+/* ---------- layout model: elements in <body>, their order, and per-box styles ----------
+   Every element start tag after <body> gets an id (its order), identical in the source
+   and the built page. Box styles live in one <style id="nx-layout"> in <head>, keyed by a
+   data-nxl attribute on the element; desktop and mobile rules are separate. Moves are
+   replayed on a tree of the page parts, so text edits (by rank) keep working. */
+const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+const MOBILE_MAX = 767;
+function parseLayout(doc) {
+  const P = doc.parts;
+  doc.headEnd = P.findIndex((p) => /^<\/head>/i.test(p));
+  doc.titleEnd = P.findIndex((p) => /^<\/title>/i.test(p));
+  doc.layAt = P.findIndex((p) => /^<style[^>]*\sid="nx-layout"/i.test(p));
+  let end = -1; for (let i = P.length - 1; i > doc.bodyAt; i--) if (/^<\/body>/i.test(P[i])) { end = i; break; }
+  doc.bodyEnd = end < 0 ? P.length : end;
+  const els = [], root = { kids: [] }, stack = [root];
+  for (let i = doc.bodyAt + 1; i < doc.bodyEnd; i++) {
+    const p = P[i], top = stack[stack.length - 1];
+    if (i % 2 === 0 || p.startsWith('<!--') || /^<(script|style)/i.test(p)) { if (p) top.kids.push({ leaf: i }); continue; }
+    const cl = p.match(/^<\/([\w-]+)/);
+    if (cl) {
+      let k = stack.length - 1; while (k > 0 && stack[k].tag !== cl[1].toLowerCase()) k--;
+      if (k === 0) { top.kids.push({ leaf: i }); continue; }
+      stack[k].c = i; stack.length = k; continue;
+    }
+    const op = p.match(/^<([a-zA-Z][\w-]*)/); if (!op) { top.kids.push({ leaf: i }); continue; }
+    const tag = op[1].toLowerCase();
+    const n = { id: els.length, o: i, c: -1, tag, kids: [], key: getAttr(p, 'data-nxl') };
+    els.push(n); top.kids.push(n);
+    if (!(VOID.test(tag) || tag === 'svg' || /\/>$/.test(p))) stack.push(n);
+  }
+  doc.els = els; doc.root = root;
+  // current box styles from the existing block
+  doc.lay = new Map();
+  const byKey = new Map(els.filter((e) => e.key).map((e) => [e.key, e.id]));
+  if (doc.layAt >= 0) {
+    const css = P[doc.layAt];
+    for (const [dev, re] of [['d', /@media \(min-width:\d+px\)\{([\s\S]*?)\}\}/], ['m', /@media \(max-width:\d+px\)\{([\s\S]*?)\}\}/]]) {
+      const blk = (css.match(re) || [])[1]; if (!blk) continue;
+      for (const m of (blk + '}').matchAll(/\[data-nxl="([\w-]+)"\]\{--nx:"([^"]*)"/g)) {
+        const id = byKey.get(m[1]); if (id == null) continue;
+        const st = doc.lay.get(id) || { d: {}, m: {} };
+        for (const kv of m[2].split('|')) { const j = kv.indexOf(':'); if (j > 0) st[dev][kv.slice(0, j)] = kv.slice(j + 1); }
+        doc.lay.set(id, st);
+      }
+    }
+  }
+}
+const elSig = (d) => d.els.map((e) => e.tag + (e.key ? '#' + e.key : '')).join(',');
+const LAYP = { fs: (v) => `font-size:${+v}px!important`, ta: (v) => `text-align:${v}!important`, mt: (v) => `margin-top:${+v}px!important`, mb: (v) => `margin-bottom:${+v}px!important`,
+  pt: (v) => `padding-top:${+v}px!important`, pb: (v) => `padding-bottom:${+v}px!important`, w: (v) => `width:${+v}%!important;max-width:100%!important`,
+  pos: (v) => v === 'center' ? 'margin-left:auto!important;margin-right:auto!important' : v === 'right' ? 'margin-left:auto!important;margin-right:0!important' : 'margin-left:0!important;margin-right:auto!important',
+  hide: (v) => v ? 'display:none!important' : '' };
+const cleanProps = (o) => { const r = {}; for (const k of Object.keys(LAYP)) if (o && o[k] != null && o[k] !== '') r[k] = String(o[k]); return r; };
+function declsFor(props) {
+  const p = cleanProps(props), keys = Object.keys(p); if (!keys.length) return '';
+  return `--nx:"${keys.map((k) => k + ':' + p[k]).join('|')}";` + keys.map((k) => LAYP[k](p[k])).filter(Boolean).join(';');
+}
+// all box styles of a page: file state, then this session's edits on top
+function layOf(doc, E) { const m = new Map(doc.lay); for (const [id, st] of E.lay) m.set(id, st); return m; }
+function layCss(lay, sel) {
+  const rules = { d: [], m: [] };
+  for (const [id, st] of [...lay].sort((a, b) => a[0] - b[0])) for (const dev of ['d', 'm']) { const dc = declsFor(st[dev]); if (dc) rules[dev].push(`${sel(id)}{${dc}}`); }
+  let css = '';
+  if (rules.d.length) css += `@media (min-width:${MOBILE_MAX + 1}px){${rules.d.join('')}}`;
+  if (rules.m.length) css += `@media (max-width:${MOBILE_MAX}px){${rules.m.join('')}}`;
+  return css;
+}
+// keys for boxes that get styles: existing data-nxl, else a new one (same result for source and built)
+function layKeys(doc, lay) {
+  const keys = new Map(); let max = 0;
+  for (const e of doc.els) if (e.key) { const n = parseInt(e.key.replace(/\D/g, ''), 10); if (n > max) max = n; }
+  for (const [id, st] of [...lay].sort((a, b) => a[0] - b[0])) {
+    if (!declsFor(st.d) && !declsFor(st.m)) continue;
+    keys.set(id, doc.els[id].key || 'n' + (++max));
+  }
+  return keys;
+}
+// replay moves on the element tree and join the page
+function finalize(doc, P, E) {
+  if (!E.moves.length) return P.join('');
+  const root = clone(doc.root), byId = new Map(), parent = new Map();
+  (function walk(n) { for (const k of n.kids) { if (k.id != null) { byId.set(k.id, k); walk(k); } parent.set(k, n); } })(root);
+  const inside = (a, b) => { for (let n = b; n; n = parent.get(n)) if (n === a) return true; return false; };
+  for (const [e, t, w] of E.moves) {
+    const ne = byId.get(e), nt = byId.get(t); if (!ne || !nt || inside(ne, nt)) continue;
+    const pe = parent.get(ne); pe.kids.splice(pe.kids.indexOf(ne), 1);
+    const pt = parent.get(nt); pt.kids.splice(pt.kids.indexOf(nt) + (w === 'after' ? 1 : 0), 0, ne); parent.set(ne, pt);
+  }
+  const out = P.slice(0, doc.bodyAt + 1);
+  (function ser(n) { for (const k of n.kids) { if (k.leaf != null) out.push(P[k.leaf]); else { out.push(P[k.o]); ser(k); if (k.c >= 0) out.push(P[k.c]); } } })(root);
+  for (let i = doc.bodyEnd; i < P.length; i++) out.push(P[i]);
+  return out.join('');
+}
+function clone(n) { return n.leaf != null ? { leaf: n.leaf } : { ...n, kids: n.kids.map(clone) }; }
+const renderPage = (doc, E) => finalize(doc, applyEdits(doc, E), E);
+
+function sameShape(a, b) {
+  if (elSig(a) !== elSig(b)) return false;
+  if (a.tx.length !== b.tx.length || a.as.length !== b.as.length) return false;
+  for (let r = 0; r < a.tx.length; r++) if (norm(a.parts[a.tx[r]]) !== norm(b.parts[b.tx[r]])) return false;
+  for (let k = 0; k < a.as.length; k++) if (a.parts[a.as[k]] !== b.parts[b.as[k]]) return false;
+  return true;
+}
+async function loadPage(p) {
+  if (S.pages[p]) return S.pages[p];
+  const [src, blt] = await Promise.all([getFile(CFG.src, CFG.prefix + p, S.srcSha), getFile(CFG.blt, p, S.bltSha)]);
+  const pg = { p, src: parse(src), blt: parse(blt), E: emptyEdits() };
+  pg.ok = sameShape(pg.src, pg.blt);
+  S.pages[p] = pg; restoreDraftFor(pg);
+  return pg;
+}
+const loadAll = () => Promise.all(PAGES.map(([p]) => loadPage(p)));
+
+// raw text of a rank with edits applied (without surrounding whitespace)
+function rawAt(pg, r) { return pg.E.text.has(r) ? pg.E.text.get(r) : norm(pg.blt.parts[pg.blt.tx[r]]); }
+function origRaw(pg, r) { return norm(pg.blt.parts[pg.blt.tx[r]]); }
+function hrefAt(pg, k) { return pg.E.href.has(k) ? pg.E.href.get(k) : getAttr(pg.blt.parts[pg.blt.as[k]], 'href') || ''; }
+function metaAt(pg) { return pg.E.meta != null ? pg.E.meta : pg.blt.metaAt >= 0 ? getAttr(pg.blt.parts[pg.blt.metaAt], 'content') || '' : ''; }
+function isBadge(pg, r) {
+  const i = pg.blt.tx[r], P = pg.blt.parts;
+  return /class="[^"]*\bsoon-badge\b/.test(P[i - 1] || '') && P[i + 1] === '</span>';
+}
+/* line breaks typed in a text box are stored as <br> (each line is its own text for the English dictionary) */
+const textLines = (v) => v.split('\n').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+const textToRaw = (v) => textLines(v).map(escText).join('<br>');
+const rawToText = (raw) => raw.split('<br>').map(decode).join('\n');
+function enFor(pg, r) {
+  if (pg.E.en.has(r)) return pg.E.en.get(r);
+  const k = rawAt(pg, r); if (S.globalEn.has(k)) return S.globalEn.get(k);
+  if (k.includes('<br>')) {
+    const parts = k.split('<br>').map((x) => (x in S.dict ? decode(S.dict[x]) : ''));
+    if (parts.some(Boolean)) return parts.join('\n');
+    const whole = norm(k.split('<br>').join(' '));
+    return whole in S.dict ? decode(S.dict[whole]) : '';
+  }
+  return k in S.dict ? decode(S.dict[k]) : (S.dict[origRaw(pg, r)] != null ? decode(S.dict[origRaw(pg, r)]) : '');
+}
+function applyEdits(doc, E) {
+  const P = doc.parts.slice();
+  for (const [r, raw] of E.text) { const i = doc.tx[r], o = P[i]; P[i] = o.match(/^\s*/)[0] + raw + o.match(/\s*$/)[0]; }
+  for (const [k, v] of E.href) P[doc.as[k]] = setAttr(P[doc.as[k]], 'href', v);
+  for (const r of E.badge) { const i = doc.tx[r]; P[i - 1] = ''; P[i] = ''; P[i + 1] = ''; }
+  for (const [r, st] of E.style) { const i = doc.tx[r]; if (i > 0 && /^<[a-z][\w-]*[\s>]/i.test(P[i - 1])) P[i - 1] = setStyle(P[i - 1], st); }
+  if (E.meta != null && doc.metaAt >= 0) P[doc.metaAt] = setAttr(P[doc.metaAt], 'content', E.meta);
+  if (E.lay.size) {
+    const lay = layOf(doc, E), keys = layKeys(doc, lay);
+    for (const [id, key] of keys) if (!doc.els[id].key) P[doc.els[id].o] = P[doc.els[id].o].replace(/^<([\w-]+)/, (m) => `${m} data-nxl="${key}"`);
+    const css = layCss(new Map([...lay].filter(([id]) => keys.has(id))), (id) => `[data-nxl="${keys.get(id)}"]`);
+    const tag = css ? `<style id="nx-layout">${css}</style>` : '';
+    if (doc.layAt >= 0) P[doc.layAt] = tag; else if (tag && doc.titleEnd >= 0 && doc.titleEnd < doc.headEnd) P[doc.titleEnd] += '\n  ' + tag;
+    else if (tag && doc.headEnd >= 0) P[doc.headEnd] = tag + '\n' + P[doc.headEnd];
+  }
+  return P;
+}
+const hasLay = (E) => E.lay.size || E.moves.length;
+const hasEdits = (pg) => pg.E.text.size || pg.E.en.size || pg.E.href.size || pg.E.badge.size || pg.E.style.size || hasLay(pg.E) || pg.E.meta != null || pg.E.metaEn != null;
+
+/* ---------- English page builder (same rules as i18n/build-en.mjs) ---------- */
+function buildEn(html, page, DICT, missing) {
+  const ATTRS = ['alt', 'title', 'placeholder', 'aria-label', 'content'];
+  const trText = (s) => {
+    const k = norm(s); if (!k || !THAI.test(k)) return s;
+    const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0];
+    if (k in DICT) return lead + DICT[k] + trail;
+    if (!missing.has(k)) missing.set(k, page); return s;
+  };
+  const LINK = /(href=")\/((?:products\/)?[\w-]+\.html(?:#[\w-]*)?|#[\w-]*|)"/g;
+  const convertTag = (tag) => {
+    for (const a of ATTRS) tag = tag.replace(new RegExp(`(\\s${a}=")([^"]*)(")`, 'g'), (m, p1, v, p3) => {
+      if (!THAI.test(v)) return m; const k = norm(unescAttr(v));
+      if (k in DICT) return p1 + escAttr(DICT[k]) + p3; if (!missing.has(k)) missing.set(k, page); return m;
+    });
+    return tag.replace(LINK, (m, p1, rest) => `${p1}/en/${rest}"`);
+  };
+  const path = page === 'index.html' ? '' : page;
+  html = html.replace('<html lang="th">', '<html lang="en">');
+  html = html.replace(/<div class="lang-switch"[\s\S]*?<\/div>/g, `<div class="lang-switch" role="group" aria-label="Language"><a href="/${path}" lang="th" hreflang="th">TH</a><span aria-current="true">EN</span></div>`);
+  const out = html.split(SPLIT).map((p, i) => {
+    if (i % 2 === 0) return trText(p);
+    if (p.startsWith('<!--')) return THAI.test(p) ? '' : p;
+    if (p.startsWith('<script') || p.startsWith('<style')) return p;
+    if (p.startsWith('<svg')) return p.replace(/>([^<]*[฀-๿][^<]*)</g, (m, t) => `>${trText(t)}<`);
+    return convertTag(p);
+  }).join('');
+  // en/ pages sit one folder deeper than the Thai page
+  return out.replace(/((?:src|href|poster)=")(\.\/|\.\.\/)/g, (m, a, r) => a + (r === './' ? '../' : '../../'));
+}
+function putEn(D, k, en) {
+  if (!k.includes('<br>')) { D[k] = escText(norm(en)); return; }
+  const th = k.split('<br>'), el = textLines(en);
+  th.forEach((t, i) => {
+    if (!THAI.test(t)) return;
+    const v = i < el.length ? (i === th.length - 1 ? el.slice(i).join(' ') : el[i]) : '';
+    if (v || !(t in D)) D[t] = escText(v);
+  });
+}
+function dictWithEdits() {
+  const D = { ...S.dict };
+  for (const pg of Object.values(S.pages)) {
+    for (const [r, en] of pg.E.en) { const k = rawAt(pg, r); if (THAI.test(k) && en.trim()) putEn(D, k, en); }
+    // only line breaks added: keep the old translation
+    for (const [r, raw] of pg.E.text) if (raw.includes('<br>') && !pg.E.en.has(r)) { const w = norm(raw.split('<br>').join(' ')); if (w in S.dict) putEn(D, raw, decode(S.dict[w])); }
+    if (pg.E.metaEn != null && pg.E.metaEn.trim()) { const k = norm(metaAt(pg)); if (THAI.test(k)) D[k] = norm(pg.E.metaEn); }
+  }
+  // values from the "missing" step may be used in text or in attributes, so keep them free of markup
+  for (const [k, en] of S.globalEn) if (en.trim()) D[k] = norm(en).replace(/[<>]/g, '');
+  return D;
+}
+
+/* ---------- draft (survives a page reload) ---------- */
+function saveDraft() {
+  const pages = {};
+  for (const pg of Object.values(S.pages)) if (hasEdits(pg)) pages[pg.p] = serE(pg.E);
+  const d = { srcSha: S.srcSha, bltSha: S.bltSha, pages: { ...(S.draftRest || {}), ...pages }, globalEn: [...S.globalEn] };
+  for (const p of Object.keys(S.pages)) if (!pages[p]) delete d.pages[p];
+  localStorage.setItem('nx-draft', JSON.stringify(d));
+  updateCounts();
+}
+function loadDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem('nx-draft') || 'null');
+    if (!d || d.srcSha !== S.srcSha || d.bltSha !== S.bltSha) { localStorage.removeItem('nx-draft'); return; }
+    S.draftRest = d.pages || {}; S.globalEn = new Map(d.globalEn || []);
+  } catch (e) {}
+}
+function restoreDraftFor(pg) {
+  const d = S.draftRest && S.draftRest[pg.p]; if (!d) return;
+  pg.E = deE(d);
+  delete S.draftRest[pg.p];
+}
+const draftPending = () => Object.keys(S.draftRest || {}).length;
+
+/* ---------- counts / changes ---------- */
+function listChanges() {
+  const out = [];
+  for (const [p, name] of PAGES) {
+    const pg = S.pages[p]; if (!pg) continue;
+    for (const [r, raw] of pg.E.text) out.push({ p, name, kind: 'text', r, old: decode(origRaw(pg, r)), now: rawToText(raw) });
+    for (const [r, en] of pg.E.en) if (!pg.E.text.has(r)) out.push({ p, name, kind: 'en', r, old: enFor({ ...pg, E: emptyEdits() }, r), now: en });
+    for (const [k, v] of pg.E.href) out.push({ p, name, kind: 'href', k, old: getAttr(pg.blt.parts[pg.blt.as[k]], 'href'), now: v });
+    for (const r of pg.E.badge) out.push({ p, name, kind: 'badge', r });
+    if (pg.E.meta != null) out.push({ p, name, kind: 'meta', old: getAttr(pg.blt.parts[pg.blt.metaAt], 'content'), now: pg.E.meta });
+    if (pg.E.metaEn != null) out.push({ p, name, kind: 'metaEn', now: pg.E.metaEn });
+    for (const [id] of pg.E.lay) out.push({ p, name, kind: 'lay', id, now: boxName(pg.blt.els[id].tag) });
+    pg.E.moves.forEach((m, j) => out.push({ p, name, kind: 'move', j, now: boxName(pg.blt.els[m[0]].tag) }));
+  }
+  for (const [path] of S.images) out.push({ kind: 'img', path, name: 'รูปภาพ' });
+  for (const [k, en] of S.globalEn) out.push({ kind: 'gen', k, now: en, name: 'คำแปล' });
+  return out;
+}
+function updateCounts() {
+  const n = listChanges().length + draftPending();
+  $('#nChanges').textContent = n;
+  $('#btnPublish').disabled = !(n || S.retryBlt);
+  renderSide();
+}
+
+/* ---------- login ---------- */
+function showLogin(msg) {
+  $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
+  $('#loginErr').textContent = msg || '';
+}
+async function login(tok, remember) {
+  TOKEN = tok.trim();
+  if (!TOKEN) return showLogin('กรุณาวางกุญแจ GitHub');
+  $('#loginBtn').disabled = true; $('#loginErr').textContent = '';
+  try {
+    await gh('GET', '/user');
+    try { S.srcSha = await headSha(CFG.src); } catch (e) { throw new Error('กุญแจนี้ยังไม่ได้เลือก repo nimitr-camera (ขั้นที่ 2)'); }
+    try { S.bltSha = await headSha(CFG.blt); } catch (e) { throw new Error('กุญแจนี้ยังไม่ได้เลือก repo nimitrsafety.com (ขั้นที่ 2)'); }
+    S.dict = JSON.parse(await getFile(CFG.src, CFG.prefix + 'i18n/en.json', S.srcSha));
+    (remember ? localStorage : sessionStorage).setItem('nx-token', TOKEN);
+    loadDraft();
+    $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+    fitFrame();
+    await openPage(S.cur);
+    updateCounts();
+    if (draftPending()) toast('กู้การแก้ไขที่ยังไม่ได้เผยแพร่คืนมาแล้ว');
+  } catch (e) {
+    TOKEN = '';
+    showLogin(e.status === 401 ? 'กุญแจไม่ถูกต้องหรือหมดอายุ ลองสร้างใหม่' : (e.message || 'เชื่อมต่อ GitHub ไม่ได้'));
+  } finally { $('#loginBtn').disabled = false; }
+}
+
+/* ---------- sidebar ---------- */
+function renderSide() {
+  const pageBtns = PAGES.map(([p, name]) => {
+    const pg = S.pages[p], dirty = (pg && hasEdits(pg)) || (S.draftRest && S.draftRest[p]);
+    return `<button class="nav-item ${S.cur === p && S.mode === 'page' ? 'on' : ''}" data-page="${p}"><span>${h(name)}</span>${dirty ? '<span class="dot"></span>' : ''}</button>`;
+  }).join('');
+  $('#side').innerHTML = `<h3>หน้าเว็บ</h3>${pageBtns}<hr><h3>เครื่องมือ</h3>
+    <button class="nav-item" data-tool="seo"><span>ชื่อหน้า + คำอธิบาย Google</span></button>
+    <button class="nav-item" data-tool="replace"><span>ค้นหาและแทนที่ทุกหน้า</span></button>
+    <button class="nav-item" data-tool="badges"><span>ป้าย "เร็วๆ นี้"</span></button>
+    <button class="nav-item" data-tool="changes"><span>รายการที่แก้ไข</span></button>
+    <button class="nav-item" data-tool="help"><span>วิธีใช้</span></button>`;
+}
+$('#side').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.page) openPage(b.dataset.page);
+  else if (b.dataset.tool) openTool(b.dataset.tool);
+});
+
+/* ---------- preview ---------- */
+const pageName = (p) => (PAGES.find((x) => x[0] === p) || [p, p])[1];
+function previewHtml(pg) {
+  const B = pg.blt, P = applyEdits(B, { ...pg.E, lay: new Map() });
+  if (B.layAt >= 0) P[B.layAt] = '';
+  const rankOf = new Map(B.tx.map((i, r) => [i, r])), aOf = new Map(B.as.map((i, k) => [i, k])), elOf = new Map(B.els.map((e) => [e.o, e.id]));
+  const P2 = P.map((p, i) => {
+    if (i <= B.bodyAt || !p) return p;
+    if (i % 2 === 0) {
+      const r = rankOf.get(i); if (r == null) return p;
+      const lead = p.match(/^\s*/)[0], trail = p.match(/\s*$/)[0];
+      return lead + `<nx-t data-i="${r}">` + p.slice(lead.length, p.length - trail.length) + '</nx-t>' + trail;
+    }
+    const k = aOf.get(i); if (k != null) p = p.replace(/^<a/i, `<a data-nx-a="${k}"`);
+    const e = elOf.get(i); if (e != null) p = p.replace(/^<([\w-]+)/, (m) => `${m} data-nx-e="${e}"`);
+    return p;
+  });
+  let html = finalize(B, P2, pg.E).split(SPLIT);
+  if (S.lang === 'en') {
+    // English preview: translate the edited Thai page with the edited dictionary
+    const miss = new Map(); html = buildEn(html.join(''), pg.p, dictWithEdits(), miss).split(SPLIT); S.enMissing = miss;
+  }
+  const dir = pg.p.includes('/') ? pg.p.slice(0, pg.p.lastIndexOf('/') + 1) : '';
+  const base = CFG.site + (S.lang === 'en' ? 'en/' : '') + dir;
+  const inject = `<base href="${base}"><style>nx-t{display:contents}#nx-ov,#nx-sel,#nx-drop,#nx-tag{position:fixed;pointer-events:none;z-index:2147483647;border-radius:4px;display:none}#nx-ov{outline:2px dashed #5bd640;background:rgba(91,214,64,.08)}#nx-sel{outline:3px solid #2f4a35;background:rgba(91,214,64,.12)}#nx-drop{background:#e0452b;box-shadow:0 0 0 2px #fff;border-radius:3px}#nx-tag{background:#2f4a35;color:#fff;font:600 12px/1 'Inter',Arial,sans-serif;padding:5px 8px;border-radius:6px;white-space:nowrap}.nx-dragging{opacity:.35!important}*{cursor:pointer!important}html.nx-drag *{cursor:grabbing!important}.cookie-banner{display:none!important}</style><style id="nx-live">${layCss(layOf(B, pg.E), (id) => `[data-nx-e="${id}"]`)}</style>`;
+  const out = html.join('');
+  return out.replace(/<head(\s[^>]*)?>/i, (m) => m + inject);
+}
+let frameScroll = 0;
+async function renderFrame(keepScroll) {
+  const pg = S.pages[S.cur], fr = $('#frame');
+  try { frameScroll = keepScroll ? fr.contentWindow.scrollY : 0; } catch (e) { frameScroll = 0; }
+  $('#frameLoading').classList.remove('hidden');
+  fr.onload = () => { $('#frameLoading').classList.add('hidden'); wireFrame(); };
+  fr.srcdoc = previewHtml(pg);
+}
+function frameDoc() { try { return $('#frame').contentDocument; } catch (e) { return null; } }
+function textHit(doc, x, y) {
+  const rng = doc.caretRangeFromPoint ? doc.caretRangeFromPoint(x, y) : null;
+  let node = rng && rng.startContainer; if (!node || node.nodeType !== 3) return null;
+  const t = node.parentElement && node.parentElement.closest('nx-t'); if (!t) return null;
+  const rr = doc.createRange(); rr.selectNodeContents(t);
+  for (const b of rr.getClientRects()) if (x >= b.left - 2 && x <= b.right + 2 && y >= b.top - 2 && y <= b.bottom + 2) return t;
+  return null;
+}
+// photos can sit under overlays (gradients, captions), so look through every element at the point
+function imgHit(doc, x, y) {
+  for (const el of doc.elementsFromPoint(x, y)) {
+    let img = el.closest('img');
+    if (!img) { const art = el.closest('[data-art]'); if (art) img = art.querySelector('img'); }
+    if (!img) continue;
+    const path = img.dataset.nxPath || sitePath(img.currentSrc || img.src);
+    if (path) return { img, path };
+  }
+  return null;
+}
+function sitePath(url) {
+  try {
+    const u = new URL(url), base = CFG.site + 'images/';
+    if (!(u.origin + u.pathname).startsWith(base)) return null;
+    return decodeURIComponent((u.origin + u.pathname).slice(CFG.site.length));
+  } catch (e) { return null; }
+}
+function boxOf(doc, el, box) {
+  const rr = doc.createRange(); rr.selectNodeContents(el);
+  const b = el.tagName === 'IMG' || el.dataset.nxE != null ? el.getBoundingClientRect() : rr.getBoundingClientRect();
+  if (!b.width && !b.height) { box.style.display = 'none'; return; }
+  Object.assign(box.style, { display: 'block', left: b.left - 3 + 'px', top: b.top - 2 + 'px', width: b.width + 6 + 'px', height: b.height + 4 + 'px' });
+}
+function wireFrame() {
+  const doc = frameDoc(); if (!doc) return;
+  const ov = doc.createElement('div'); ov.id = 'nx-ov'; const sel = doc.createElement('div'); sel.id = 'nx-sel';
+  doc.body.append(ov, sel);
+  if (frameScroll) doc.defaultView.scrollTo(0, frameScroll);
+  // show replaced images
+  for (const img of doc.images) { const p = sitePath(img.src); if (p && S.imgUrls.has(p)) { img.dataset.nxPath = p; img.src = S.imgUrls.get(p); img.removeAttribute('srcset'); } }
+  new MutationObserver(() => { for (const img of doc.images) { if (img.dataset.nxPath) continue; const p = sitePath(img.src); if (p && S.imgUrls.has(p)) { img.dataset.nxPath = p; img.src = S.imgUrls.get(p); } } }).observe(doc.body, { childList: true, subtree: true });
+  const drop = doc.createElement('div'); drop.id = 'nx-drop'; const tagEl = doc.createElement('div'); tagEl.id = 'nx-tag';
+  doc.body.append(drop, tagEl);
+  S.frameDoc = doc;
+  let down = null, drag = null, swallowClick = false;
+  doc.addEventListener('dragstart', (e) => e.preventDefault(), true);
+  doc.addEventListener('mousedown', (e) => {
+    if (e.button !== 0 || S.lang === 'en') return;
+    e.preventDefault();
+    down = { x: e.clientX, y: e.clientY, block: blockOf(e.target) };
+  }, true);
+  doc.addEventListener('mousemove', (e) => {
+    if (down && !drag && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) {
+      // drag the selected box when the press was inside it (so a bigger box can be picked first), else the box under the pointer
+      const el = S.selBlock && S.selBlock.isConnected && S.selBlock.contains(down.block) ? S.selBlock : down.block;
+      if (el) { drag = { el }; el.classList.add('nx-dragging'); doc.documentElement.classList.add('nx-drag'); ov.style.display = 'none'; }
+    }
+    if (drag) {
+      const vh = doc.defaultView.innerHeight; // scroll while dragging near the top or bottom edge
+      if (e.clientY < 70) doc.defaultView.scrollBy(0, -30); else if (e.clientY > vh - 70) doc.defaultView.scrollBy(0, 30);
+      drag.to = dropTarget(doc, drag.el, e.clientX, e.clientY, drop); return;
+    }
+    const b = blockOf(e.target); if (b) boxOf(doc, b, ov); else ov.style.display = 'none';
+  }, true);
+  doc.addEventListener('mouseup', () => {
+    if (drag) {
+      drag.el.classList.remove('nx-dragging'); doc.documentElement.classList.remove('nx-drag'); drop.style.display = 'none';
+      if (drag.to) moveBox(drag.el, drag.to.el, drag.to.where);
+      swallowClick = true; setTimeout(() => (swallowClick = false), 50);
+    }
+    down = null; drag = null;
+  }, true);
+  doc.addEventListener('keydown', undoKeys, true);
+  doc.addEventListener('scroll', () => { ov.style.display = 'none'; markSel(); }, true);
+  doc.addEventListener('submit', (e) => e.preventDefault(), true);
+  doc.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    if (swallowClick) return;
+    if (S.lang === 'en') return toast('ตัวอย่างภาษาอังกฤษดูได้อย่างเดียว ให้คลิกแก้ที่หน้าไทย แล้วกรอกคำแปลในช่อง English');
+    const t = textHit(doc, e.clientX, e.clientY);
+    if (t) { selectBlock(blockOf(t)); editText(+t.dataset.i, t); return renderLay(); }
+    const im = imgHit(doc, e.clientX, e.clientY);
+    if (im) { selectBlock(blockOf(im.img)); editImage(im.path, im.img); return renderLay(); }
+    const b = blockOf(e.target); if (!b) return;
+    selectBlock(b); panelBox();
+  }, true);
+  // keep the selection after a redraw (undo, revert)
+  if (S.selId != null) { const el = doc.querySelector(`[data-nx-e="${S.selId}"]`); if (el) { S.selBlock = el; markSel(); if (S.reopenBox) panelBox(); } S.reopenBox = false; }
+}
+
+/* ---------- boxes: select, drag, move, style ---------- */
+const BOXN = { section: 'ส่วนของหน้า', div: 'กล่อง', article: 'การ์ด', aside: 'กล่อง', main: 'เนื้อหาหลัก', header: 'ส่วนหัว', footer: 'ส่วนท้าย', nav: 'เมนู',
+  h1: 'หัวข้อใหญ่', h2: 'หัวข้อ', h3: 'หัวข้อย่อย', h4: 'หัวข้อย่อย', h5: 'หัวข้อย่อย', p: 'ย่อหน้า', a: 'ลิงก์/ปุ่ม', button: 'ปุ่ม', img: 'รูป', picture: 'รูป',
+  figure: 'รูป', video: 'วิดีโอ', svg: 'ไอคอน', ul: 'รายการ', ol: 'รายการ', li: 'รายการย่อย', span: 'ข้อความ', form: 'แบบฟอร์ม', blockquote: 'คำพูด', table: 'ตาราง', dl: 'รายการ' };
+const boxName = (tag) => BOXN[String(tag).toLowerCase()] || 'กล่อง';
+function blockOf(node) {
+  let el = node && (node.nodeType === 1 ? node : node.parentElement);
+  el = el && el.closest('[data-nx-e]');
+  while (el && el.tagName !== 'BODY') {
+    const d = el.ownerDocument.defaultView.getComputedStyle(el).display;
+    if (d !== 'inline' && d !== 'contents') return el;
+    el = el.parentElement && el.parentElement.closest('[data-nx-e]');
+  }
+  return null;
+}
+function markSel() {
+  const doc = S.frameDoc; if (!doc) return;
+  const sel = doc.getElementById('nx-sel'), tg = doc.getElementById('nx-tag'); if (!sel) return;
+  const el = S.selBlock;
+  if (!el || !el.isConnected) { sel.style.display = 'none'; tg.style.display = 'none'; return; }
+  const b = el.getBoundingClientRect();
+  Object.assign(sel.style, { display: 'block', left: b.left - 2 + 'px', top: b.top - 2 + 'px', width: b.width + 4 + 'px', height: b.height + 4 + 'px' });
+  tg.textContent = boxName(el.tagName) + ' · กดค้างแล้วลากเพื่อย้าย';
+  Object.assign(tg.style, { display: 'block', left: Math.max(4, b.left - 2) + 'px', top: (b.top > 30 ? b.top - 26 : b.bottom + 6) + 'px' });
+}
+function selectBlock(el) { S.selBlock = el; S.selId = el ? +el.dataset.nxE : null; S.selEl = el; markSel(); }
+// where a dragged box would land: next to a box under the pointer (a sibling of the dragged box when there is one)
+function dropTarget(doc, dragEl, x, y, line) {
+  let deepest = null, pick = null;
+  for (const n of doc.elementsFromPoint(x, y)) {
+    if (n.id && n.id.startsWith('nx-')) continue;
+    let b = blockOf(n);
+    if (!b || b === dragEl || dragEl.contains(b)) continue;
+    if (b.contains(dragEl)) { // pointer is over a gap in an ancestor: aim at the nearest sibling of the dragged box
+      let best = null, bd = Infinity;
+      for (const c of dragEl.parentElement.children) {
+        if (c === dragEl || c.dataset.nxE == null) continue;
+        const r = c.getBoundingClientRect(); if (!r.width && !r.height) continue;
+        const d = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)); if (d < bd) { bd = d; best = c; }
+      }
+      pick = best; break;
+    }
+    deepest = b;
+    for (let a = b; a && a.tagName !== 'BODY'; a = a.parentElement) if (a.parentElement === dragEl.parentElement && a.dataset.nxE != null) { pick = a; break; }
+    break;
+  }
+  const t = pick || deepest;
+  if (!t) { line.style.display = 'none'; return null; }
+  const pcs = doc.defaultView.getComputedStyle(t.parentElement), r = t.getBoundingClientRect();
+  const horiz = (/flex/.test(pcs.display) && !/column/.test(pcs.flexDirection)) || (/grid/.test(pcs.display) && pcs.gridTemplateColumns.trim().split(/\s+/).length > 1);
+  const where = horiz ? (x < r.left + r.width / 2 ? 'before' : 'after') : (y < r.top + r.height / 2 ? 'before' : 'after');
+  if (horiz) Object.assign(line.style, { display: 'block', left: (where === 'before' ? r.left : r.right) - 2 + 'px', top: r.top + 'px', width: '4px', height: r.height + 'px' });
+  else Object.assign(line.style, { display: 'block', left: r.left + 'px', top: (where === 'before' ? r.top : r.bottom) - 2 + 'px', width: r.width + 'px', height: '4px' });
+  return { el: t, where };
+}
+function moveBox(el, target, where) {
+  const pg = S.pages[S.cur]; if (!target || target === el || el.contains(target)) return;
+  pushUndo();
+  pg.E.moves.push([+el.dataset.nxE, +target.dataset.nxE, where]);
+  if (where === 'before') target.before(el); else target.after(el);
+  selectBlock(el); saveDraft(); panelBox();
+  toast('ย้ายแล้ว (กด Ctrl+Z เพื่อเลิกทำ)', 2000);
+}
+function sibBox(el, dir) {
+  let s = el; do { s = dir < 0 ? s.previousElementSibling : s.nextElementSibling; } while (s && (s.dataset.nxE == null || (s.id || '').startsWith('nx-')));
+  return s;
+}
+/* undo / redo over every edit of a page */
+S.undo = []; S.redo = [];
+function pushUndo(key) {
+  const now = Date.now();
+  if (key && key === S.lastKey && now - S.lastT < 1200) { S.lastT = now; return; }
+  S.lastKey = key || null; S.lastT = now;
+  S.undo.push({ p: S.cur, E: serE(S.pages[S.cur].E) }); if (S.undo.length > 300) S.undo.shift(); S.redo = [];
+}
+async function undoRedo(back) {
+  const from = back ? S.undo : S.redo, to = back ? S.redo : S.undo;
+  const st = from.pop(); if (!st) return toast(back ? 'ไม่มีอะไรให้เลิกทำ' : 'ไม่มีอะไรให้ทำซ้ำ', 1500);
+  const pg = await loadPage(st.p);
+  to.push({ p: st.p, E: serE(pg.E) }); pg.E = deE(st.E); S.lastKey = null;
+  saveDraft();
+  if (S.cur !== st.p) { S.selId = null; await openPage(st.p); } else { S.reopenBox = true; renderFrame(true); }
+}
+function undoKeys(e) {
+  if (!(e.ctrlKey || e.metaKey)) return;
+  const k = e.key.toLowerCase(), t = e.target;
+  if (t && /^(INPUT|TEXTAREA)$/.test(t.tagName) && t.type !== 'range' && t.type !== 'checkbox') return;
+  if (k === 'z' && !e.shiftKey) { e.preventDefault(); undoRedo(true); }
+  else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); undoRedo(false); }
+}
+document.addEventListener('keydown', undoKeys);
+const devKey = () => ($('#frameWrap').classList.contains('mobile') ? 'm' : 'd');
+function boxState(pg, id) { const st = layOf(pg.blt, pg.E).get(id); return { d: { ...(st && st.d) }, m: { ...(st && st.m) } }; }
+function setBoxProp(pg, id, k, v, undoKey) {
+  pushUndo(undoKey);
+  const st = boxState(pg, id), dev = devKey();
+  if (v == null || v === '' || v === false) delete st[dev][k]; else st[dev][k] = String(v);
+  const base = pg.blt.lay.get(id) || { d: {}, m: {} };
+  if (declsFor(st.d) === declsFor(base.d) && declsFor(st.m) === declsFor(base.m)) pg.E.lay.delete(id); else pg.E.lay.set(id, st);
+  liveCss(); saveDraft(); setTimeout(markSel, 30);
+}
+function liveCss() {
+  const doc = S.frameDoc, pg = S.pages[S.cur]; if (!doc) return;
+  const s = doc.getElementById('nx-live'); if (s) s.textContent = layCss(layOf(pg.blt, pg.E), (id) => `[data-nx-e="${id}"]`);
+}
+function panelBox() {
+  const el = S.selBlock; if (!el) return panelIntro();
+  const txt = norm(el.textContent || '').slice(0, 60);
+  panel(`<h2>${h(boxName(el.tagName))}</h2><p class="sub">${txt ? '“' + h(txt) + (txt.length >= 60 ? '…' : '') + '”' : h(pageName(S.cur))}</p>
+    ${el.querySelector('nx-t') ? '<p class="hint">คลิกที่ตัวหนังสือโดยตรงเพื่อแก้ข้อความ</p>' : ''}<div id="laySec"></div>`);
+  renderLay();
+}
+function renderLay() {
+  const box = $('#laySec'), el = S.selBlock; if (!box || !el || !el.isConnected) return;
+  const pg = S.pages[S.cur], id = +el.dataset.nxE, dev = devKey(), st = boxState(pg, id)[dev];
+  const win = el.ownerDocument.defaultView, cs = win.getComputedStyle(el), par = el.parentElement;
+  const px = (v) => Math.round(parseFloat(v) || 0);
+  const cur = {
+    fs: st.fs != null ? +st.fs : px(cs.fontSize), mt: st.mt != null ? +st.mt : Math.max(0, px(cs.marginTop)), mb: st.mb != null ? +st.mb : Math.max(0, px(cs.marginBottom)),
+    pt: st.pt != null ? +st.pt : px(cs.paddingTop), pb: st.pb != null ? +st.pb : px(cs.paddingBottom),
+    w: st.w != null ? +st.w : Math.min(100, Math.max(10, Math.round(el.getBoundingClientRect().width / Math.max(1, par.getBoundingClientRect().width) * 100))),
+  };
+  const seg = (k, opts) => `<div class="seg wide" data-k="${k}">${opts.map(([v, l]) => `<button data-v="${v}" class="${(st[k] || '') === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const rng = (k, label, min, max, unit) => `<label>${label} <span class="val" id="v_${k}">${cur[k]}${unit}</span>${st[k] != null ? ` <button class="lnk" data-clr="${k}">ค่าเดิม</button>` : ''}</label>
+    <div class="row nowrap"><button class="btn ghost small" data-step="${k}" data-d="-1">−</button><input type="range" data-k="${k}" min="${min}" max="${max}" value="${cur[k]}" /><button class="btn ghost small" data-step="${k}" data-d="1">+</button></div>`;
+  const hasOwn = pg.E.lay.has(id) || pg.blt.lay.has(id);
+  box.innerHTML = `<div class="laybox">
+    <div class="row"><button class="btn ghost small" id="lyParent" ${blockOf(par) ? '' : 'disabled'}>⬆ เลือกกล่องที่ใหญ่ขึ้น</button><button class="btn ghost small" id="lyChild" ${firstChildBox(el) ? '' : 'disabled'}>⬇ กล่องข้างใน</button></div>
+    <div class="devnote">กำลังปรับสำหรับ <b>${dev === 'm' ? '📱 มือถือ' : '🖥 หน้าจอคอม'}</b> · สลับ "${dev === 'm' ? 'คอม' : 'มือถือ'}" ด้านบนเพื่อปรับแยก</div>
+    <label>ย้ายตำแหน่ง</label><div class="row"><button class="btn small" id="mvUp" ${sibBox(el, -1) ? '' : 'disabled'}>↑ เลื่อนขึ้น</button><button class="btn small" id="mvDown" ${sibBox(el, 1) ? '' : 'disabled'}>↓ เลื่อนลง</button></div>
+    <p class="hint">หรือกดค้างที่กล่องในหน้าเว็บ แล้วลากไปวางตรงเส้นสีแดง</p>
+    ${rng('fs', 'ขนาดตัวอักษร', 8, 120, 'px')}
+    <label>จัดข้อความ</label>${seg('ta', [['', 'เดิม'], ['left', 'ซ้าย'], ['center', 'กลาง'], ['right', 'ขวา']])}
+    ${rng('mt', 'ระยะห่างด้านบน', 0, 240, 'px')}
+    ${rng('mb', 'ระยะห่างด้านล่าง', 0, 240, 'px')}
+    ${rng('pt', 'ช่องว่างในกล่อง ด้านบน', 0, 240, 'px')}
+    ${rng('pb', 'ช่องว่างในกล่อง ด้านล่าง', 0, 240, 'px')}
+    ${rng('w', 'ความกว้างกล่อง', 10, 100, '%')}
+    <label>ตำแหน่งกล่อง</label>${seg('pos', [['', 'เดิม'], ['left', 'ชิดซ้าย'], ['center', 'กลาง'], ['right', 'ชิดขวา']])}
+    <label class="check"><input type="checkbox" id="lyHide" ${st.hide ? 'checked' : ''} /> ซ่อนกล่องนี้บน${dev === 'm' ? 'มือถือ' : 'หน้าจอคอม'}</label>
+    <div class="actions"><button class="btn ghost small" id="lyUndo">↶ เลิกทำ</button><button class="btn ghost small" id="lyRedo">↷ ทำซ้ำ</button>${hasOwn ? '<button class="btn ghost small" id="lyReset">คืนค่าเดิมของกล่องนี้</button>' : ''}</div>
+    <p class="hint">ทางลัด: Ctrl+Z เลิกทำ · Ctrl+Y ทำซ้ำ</p></div>`;
+  const unit = { fs: 'px', mt: 'px', mb: 'px', pt: 'px', pb: 'px', w: '%' };
+  box.querySelectorAll('input[type=range]').forEach((r) => r.addEventListener('input', () => {
+    const k = r.dataset.k; setBoxProp(pg, id, k, r.value, 'r' + id + k); $('#v_' + k).textContent = r.value + unit[k];
+  }));
+  box.querySelectorAll('[data-step]').forEach((b) => b.onclick = () => {
+    const k = b.dataset.step, r = box.querySelector(`input[data-k="${k}"]`); r.value = +r.value + +b.dataset.d * (k === 'fs' ? 1 : k === 'w' ? 5 : 4);
+    r.dispatchEvent(new Event('input'));
+  });
+  box.querySelectorAll('[data-clr]').forEach((b) => b.onclick = () => { setBoxProp(pg, id, b.dataset.clr, null); renderLay(); });
+  box.querySelectorAll('.seg[data-k] button').forEach((b) => b.onclick = () => { setBoxProp(pg, id, b.parentElement.dataset.k, b.dataset.v); renderLay(); });
+  $('#lyHide').onchange = (e) => { setBoxProp(pg, id, 'hide', e.target.checked ? '1' : null); if (e.target.checked) toast('ซ่อนแล้ว · เปิดคืนได้ที่ "รายการที่แก้ไข" หรือ Ctrl+Z', 2600); renderLay(); };
+  $('#lyParent').onclick = () => { const p = blockOf(par); if (p) { selectBlock(p); panelBox(); } };
+  $('#lyChild').onclick = () => { const c = firstChildBox(el); if (c) { selectBlock(c); panelBox(); } };
+  $('#mvUp').onclick = () => { const s = sibBox(el, -1); if (s) moveBox(el, s, 'before'); };
+  $('#mvDown').onclick = () => { const s = sibBox(el, 1); if (s) moveBox(el, s, 'after'); };
+  $('#lyUndo').onclick = () => undoRedo(true); $('#lyRedo').onclick = () => undoRedo(false);
+  const rs = $('#lyReset'); if (rs) rs.onclick = () => { pushUndo(); pg.E.lay.set(id, { d: {}, m: {} }); if (!pg.blt.lay.has(id)) pg.E.lay.delete(id); liveCss(); saveDraft(); setTimeout(markSel, 30); renderLay(); };
+}
+function firstChildBox(el) { for (const c of el.querySelectorAll('[data-nx-e]')) { const b = blockOf(c); if (b && b !== el && el.contains(b)) return b; } return null; }
+async function openPage(p) {
+  S.cur = p; S.mode = 'page'; S.selEl = null; S.selBlock = null; S.selId = null;
+  $('#stageTitle').textContent = pageName(p) + '  ·  ' + CFG.site.replace(/^https?:\/\//, '') + (p === 'index.html' ? '' : p);
+  $('#viewLive').href = CFG.site + (S.lang === 'en' ? 'en/' : '') + (p === 'index.html' ? '' : p);
+  $('#frameLoading').classList.remove('hidden');
+  renderSide();
+  let pg;
+  try { pg = await loadPage(p); } catch (e) { $('#frameLoading').textContent = 'โหลดหน้านี้ไม่ได้: ' + e.message; return; }
+  renderFrame(false);
+  if (!pg.ok) panelWarnSync(); else panelIntro();
+}
+
+/* ---------- panels ---------- */
+const panel = (html) => { $('#panel').innerHTML = html; };
+function panelIntro() {
+  const pg = S.pages[S.cur], hidden = pg ? [...layOf(pg.blt, pg.E)].filter(([, st]) => st.d.hide || st.m.hide) : [];
+  panel(`<h2>${h(pageName(S.cur))}</h2><p class="sub">คลิกอะไรก็ได้ในหน้าเว็บด้านซ้ายเพื่อแก้</p>
+  <div class="box">• <b>ข้อความ</b> คลิกแล้วพิมพ์ใหม่ทางขวา (มีช่องภาษาอังกฤษให้ด้วย)<br>• <b>ย้ายกล่อง</b> กดค้างที่กล่องแล้วลากไปวางตรงเส้นสีแดง หรือกด ↑ ↓<br>• <b>ขนาด ระยะห่าง ความกว้าง จัดซ้าย/กลาง/ขวา</b> คลิกกล่องแล้วเลื่อนแถบทางขวา<br>• <b>กล่องใหญ่ขึ้น</b> กด "⬆ เลือกกล่องที่ใหญ่ขึ้น" เพื่อย้ายทั้งส่วน<br>• <b>รูปถ่าย</b> คลิกรูปแล้วกดเปลี่ยนรูป<br>• สลับ <b>คอม/มือถือ</b> ด้านบน เพื่อจัดหน้าแยกกัน<br>• พลาด กด <b>Ctrl+Z</b></div>
+  ${hidden.length ? `<div class="box warn"><b>กล่องที่ซ่อนไว้ในหน้านี้</b>${hidden.map(([id, st]) => `<div class="row" style="justify-content:space-between;margin-top:6px"><span>${h(boxName(pg.blt.els[id].tag))} · ซ่อนบน${st.d.hide && st.m.hide ? 'คอมและมือถือ' : st.d.hide ? 'คอม' : 'มือถือ'}</span><button class="btn ghost small" data-unhide="${id}">แสดงกลับ</button></div>`).join('')}</div>` : ''}
+  <div class="box">แก้ได้หลายหน้าก่อน แล้วกด <b>เผยแพร่ขึ้นเว็บ</b> ครั้งเดียว เว็บจริงจะอัปเดตภายใน 1-2 นาที</div>`);
+  document.querySelectorAll('[data-unhide]').forEach((b) => b.onclick = () => {
+    const id = +b.dataset.unhide, st = boxState(pg, id); pushUndo(); delete st.d.hide; delete st.m.hide;
+    pg.E.lay.set(id, st); liveCss(); saveDraft(); panelIntro();
+  });
+}
+function panelWarnSync() {
+  panel(`<h2>หน้านี้แก้ไม่ได้ตอนนี้</h2><div class="box warn">ซอร์สใน nimitr-camera ไม่ตรงกับเว็บจริง (มีคนแก้ซอร์สแต่ยังไม่ได้ขึ้นเว็บ) ให้ขึ้นเว็บเวอร์ชันล่าสุดก่อน แล้วค่อยแก้ที่นี่ เพื่อไม่ให้งานของกันและกันหาย</div>`);
+}
+function tagName(el) {
+  const map = { H1: 'หัวข้อใหญ่', H2: 'หัวข้อ', H3: 'หัวข้อย่อย', H4: 'หัวข้อย่อย', P: 'ย่อหน้า', A: 'ลิงก์', BUTTON: 'ปุ่ม', LI: 'รายการ', SPAN: 'ข้อความ', STRONG: 'ตัวหนา', EM: 'ตัวเอียง', TITLE: 'ชื่อหน้า' };
+  let e = el.parentElement; while (e && e.tagName === 'NX-T') e = e.parentElement;
+  const a = el.closest('a'); return a ? (a.className.match(/btn|button/) ? 'ปุ่ม' : 'ลิงก์') : (map[e && e.tagName] || 'ข้อความ');
+}
+function editText(r, el) {
+  const pg = S.pages[S.cur], orig = decode(origRaw(pg, r)), now = rawToText(rawAt(pg, r));
+  const a = el.closest('a[data-nx-a]'), k = a ? +a.dataset.nxA : null;
+  const badge = isBadge(pg, r);
+  const thaiNow = THAI.test(now), en = enFor(pg, r);
+  const changedTh = pg.E.text.has(r), staleEn = changedTh && !pg.E.en.has(r) && thaiNow;
+  const same = pg.blt.tx.filter((i, rr) => rr !== r && norm(pg.blt.parts[i]) === origRaw(pg, r)).length;
+  panel(`<h2>แก้${h(tagName(el))}</h2><p class="sub">${h(pageName(S.cur))}</p>
+    ${badge ? `<div class="box">นี่คือป้าย "เร็วๆ นี้" ถ้าสินค้านี้เปิดขายแล้ว กดลบป้ายได้เลย<div class="actions"><button class="btn small" id="rmBadge">ลบป้ายนี้</button><button class="btn ghost small" id="goBadges">จัดการป้ายทุกหน้า</button></div></div>` : ''}
+    <label for="th">ภาษาไทย</label><textarea id="th" rows="3">${h(now)}</textarea><p class="hint">กด Enter เพื่อขึ้นบรรทัดใหม่</p>
+    <div id="enWrap" class="${thaiNow ? '' : 'hidden'}"><label for="en">English</label><textarea id="en" rows="3">${h(en)}</textarea>
+    <p class="hint" id="enHint">${staleEn ? '⚠ แก้ภาษาไทยแล้ว อย่าลืมแก้คำแปลให้ตรงกัน' : 'หน้า /en/ จะใช้คำแปลนี้'}</p></div>
+    ${k != null ? `<label for="href">ลิงก์ของปุ่ม/ลิงก์นี้</label><input id="href" type="text" value="${h(hrefAt(pg, k))}" spellcheck="false" />
+      <p class="hint">เช่น <span class="kbd">/company.html#contact</span> <span class="kbd">tel:0801456391</span> <span class="kbd">https://line.me/ti/p/~ไอดี</span></p>` : ''}
+    ${same ? `<p class="hint">ข้อความเดียวกันนี้มีอีก ${same} ที่ในหน้านี้ ถ้าจะแก้ทุกที่ ใช้ "ค้นหาและแทนที่ทุกหน้า"</p>` : ''}
+    <div class="actions">${changedTh || pg.E.en.has(r) || pg.E.style.has(r) || (k != null && pg.E.href.has(k)) ? '<button class="btn ghost small" id="revert">↶ คืนค่าเดิม</button>' : ''}<button class="btn small" id="done">เสร็จ</button></div>
+    ${changedTh ? `<p class="hint">เดิม: <span style="text-decoration:line-through">${h(orig)}</span></p>` : ''}
+    <hr class="sep"><h2 style="font-size:18px">จัดวาง: ${h(boxName(S.selBlock ? S.selBlock.tagName : 'div'))}</h2><div id="laySec"></div>`);
+  const th = $('#th'), enEl = $('#en');
+  th.focus({ preventScroll: true }); th.setSelectionRange(th.value.length, th.value.length);
+  th.addEventListener('input', () => {
+    const lines = textLines(th.value), v = lines.join('\n');
+    if (!v) { $('#enHint').textContent = 'ห้ามเว้นว่าง ถ้าจะลบข้อความ ให้ใส่ข้อความสั้นๆ แทน'; return; }
+    pushUndo('t' + r);
+    if (v === orig) pg.E.text.delete(r); else pg.E.text.set(r, textToRaw(v));
+    el.innerHTML = lines.map(h).join('<br>');
+    const isThai = THAI.test(v); $('#enWrap').classList.toggle('hidden', !isThai);
+    if (isThai && !pg.E.en.has(r) && v !== orig) $('#enHint').textContent = '⚠ แก้ภาษาไทยแล้ว อย่าลืมแก้คำแปลให้ตรงกัน';
+    markSel();
+    saveDraft();
+  });
+  enEl.addEventListener('input', () => {
+    pushUndo('e' + r);
+    const v = enEl.value; const base = enFor({ ...pg, E: { ...emptyEdits(), text: pg.E.text } }, r);
+    if (v === base && !pg.E.text.has(r)) pg.E.en.delete(r); else pg.E.en.set(r, v);
+    $('#enHint').textContent = 'หน้า /en/ จะใช้คำแปลนี้'; saveDraft();
+  });
+  if (k != null) $('#href').addEventListener('input', (e) => {
+    const v = e.target.value.trim(), o = getAttr(pg.blt.parts[pg.blt.as[k]], 'href') || '';
+    if (v === o) pg.E.href.delete(k); else pg.E.href.set(k, v); saveDraft();
+  });
+  const rv = $('#revert'); if (rv) rv.onclick = () => { pushUndo(); pg.E.text.delete(r); pg.E.en.delete(r); pg.E.style.delete(r); if (k != null) pg.E.href.delete(k); el.textContent = orig; saveDraft(); editText(r, el); renderLay(); };
+  $('#done').onclick = () => { const s = frameDoc() && frameDoc().getElementById('nx-sel'); if (s) s.style.display = 'none'; panelIntro(); };
+  if (badge) { $('#rmBadge').onclick = () => { pg.E.badge.add(r); saveDraft(); renderFrame(true); panelIntro(); toast('ลบป้ายแล้ว (ยังไม่ขึ้นเว็บจนกว่าจะกดเผยแพร่)'); }; $('#goBadges').onclick = () => openTool('badges'); }
+}
+function editImage(path, img) {
+  const w = img.naturalWidth, hh = img.naturalHeight;
+  panel(`<h2>เปลี่ยนรูป</h2><p class="sub">${h(path)}</p>
+    <img class="imgprev" src="${h(img.src)}" alt="" />
+    <p class="hint">รูปเดิมขนาด ${w}×${hh} px ควรใช้รูปสัดส่วนใกล้เคียง (แนวนอน/แนวตั้งเหมือนเดิม) ระบบจะย่อและแปลงไฟล์ให้เอง</p>
+    <p class="hint">รูปนี้อาจใช้หลายที่ในเว็บ จะเปลี่ยนทุกที่พร้อมกัน</p>
+    <div class="actions"><label class="btn" style="margin:0;color:#fff">เลือกรูปใหม่<input type="file" id="file" accept="image/*" hidden /></label>
+    ${S.images.has(path) ? '<button class="btn ghost small" id="revImg">↶ ใช้รูปเดิม</button>' : ''}</div>
+    <hr class="sep"><h2 style="font-size:18px">จัดวาง: ${h(boxName(S.selBlock ? S.selBlock.tagName : 'img'))}</h2><div id="laySec"></div>`);
+  $('#file').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const blob = await convertImage(f, path);
+      setImage(path, blob); editImage(path, img); toast('เปลี่ยนรูปแล้ว (ยังไม่ขึ้นเว็บจนกว่าจะกดเผยแพร่)');
+    } catch (err) { toast('เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG'); }
+  };
+  const rv = $('#revImg'); if (rv) rv.onclick = () => { setImage(path, null); renderFrame(true); panelIntro(); };
+}
+function setImage(path, blob) {
+  if (S.imgUrls.has(path)) URL.revokeObjectURL(S.imgUrls.get(path));
+  if (!blob) { S.images.delete(path); S.imgUrls.delete(path); updateCounts(); return; }
+  S.images.set(path, blob); const url = URL.createObjectURL(blob); S.imgUrls.set(path, url);
+  const doc = frameDoc(); if (doc) for (const im of doc.images) if (im.dataset.nxPath === path || sitePath(im.src) === path) { im.dataset.nxPath = path; im.src = url; im.removeAttribute('srcset'); }
+  updateCounts();
+}
+function convertImage(file, path) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const max = 1920, sc = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      const ext = path.split('.').pop().toLowerCase();
+      const type = ext === 'png' ? 'image/png' : ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : 'image/webp';
+      c.toBlob((b) => (b && (type !== 'image/webp' || b.type === 'image/webp') ? res(b) : rej(new Error('encode'))), type, 0.85);
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('load')); };
+    im.src = url;
+  });
+}
+
+/* ---------- tools ---------- */
+async function openTool(t) {
+  S.mode = t; renderSide();
+  document.querySelectorAll('.nav-item[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
+  if (t === 'seo') return toolSeo();
+  if (t === 'replace') return toolReplace();
+  if (t === 'badges') return toolBadges();
+  if (t === 'changes') return toolChanges();
+  if (t === 'help') return toolHelp();
+}
+async function toolSeo() {
+  const pg = await loadPage(S.cur);
+  const tr = pg.blt.titleRank, title = tr >= 0 ? decode(rawAt(pg, tr)) : '', desc = metaAt(pg);
+  const enT = tr >= 0 ? enFor(pg, tr) : '';
+  const enD = pg.E.metaEn != null ? pg.E.metaEn : (S.dict[norm(desc)] || S.dict[norm(getAttr(pg.blt.parts[pg.blt.metaAt], 'content') || '')] || '');
+  const url = CFG.site.replace(/^https?:\/\//, '') + (S.cur === 'index.html' ? '' : S.cur);
+  panel(`<h2>ชื่อหน้า + คำอธิบาย</h2><p class="sub">${h(pageName(S.cur))} · ที่แสดงบนแท็บเบราว์เซอร์และผลค้นหา Google</p>
+    <div class="serp"><div class="u">${h(url)}</div><div class="t" id="sT">${h(title)}</div><div class="d" id="sD">${h(desc)}</div></div>
+    <label for="st">ชื่อหน้า (ไทย) <span class="hint" id="stN"></span></label><input id="st" type="text" value="${h(title)}" />
+    <label for="ste">ชื่อหน้า (English)</label><input id="ste" type="text" value="${h(enT)}" />
+    <label for="sd">คำอธิบาย (ไทย) <span class="hint" id="sdN"></span></label><textarea id="sd" rows="3">${h(desc)}</textarea>
+    <label for="sde">คำอธิบาย (English)</label><textarea id="sde" rows="3">${h(enD)}</textarea>
+    <p class="hint">ชื่อหน้าควรยาวไม่เกิน 60 ตัวอักษร คำอธิบายไม่เกิน 155 ตัวอักษร</p>`);
+  const cnt = () => { $('#stN').textContent = `(${$('#st').value.length})`; $('#sdN').textContent = `(${$('#sd').value.length})`; };
+  cnt();
+  $('#st').oninput = (e) => { const v = norm(e.target.value); if (!v) return; const o = decode(origRaw(pg, tr)); if (v === o) pg.E.text.delete(tr); else pg.E.text.set(tr, escText(v)); $('#sT').textContent = v; cnt(); saveDraft(); };
+  $('#ste').oninput = (e) => { pg.E.en.set(tr, e.target.value); saveDraft(); };
+  $('#sd').oninput = (e) => { const v = norm(e.target.value); const o = getAttr(pg.blt.parts[pg.blt.metaAt], 'content') || ''; pg.E.meta = v === o ? null : v; $('#sD').textContent = v; cnt(); saveDraft(); };
+  $('#sde').oninput = (e) => { pg.E.metaEn = e.target.value; saveDraft(); };
+}
+async function toolReplace() {
+  panel(`<h2>ค้นหาและแทนที่ทุกหน้า</h2><p class="sub">เหมาะกับเบอร์โทร อีเมล LINE ID ชื่อสินค้า ที่อยู่หลายหน้า</p>
+    <label for="fFind">ค้นหา</label><input id="fFind" type="search" placeholder="เช่น 080-145-6391" />
+    <label for="fRep">แทนที่ด้วย</label><input id="fRep" type="text" />
+    <div class="actions"><button class="btn small" id="fGo">ค้นหา</button></div><div id="fRes"></div>`);
+  $('#fGo').onclick = async () => {
+    const find = $('#fFind').value, rep = $('#fRep').value;
+    if (find.trim().length < 2) return toast('พิมพ์คำค้นอย่างน้อย 2 ตัวอักษร');
+    $('#fRes').innerHTML = '<p class="hint">กำลังค้นทุกหน้า...</p>';
+    await loadAll();
+    // phone numbers: also match the digits-only form in tel: links, local (08...) and international (+668...)
+    let digits = null;
+    if (/^[\d\s()+-]{6,}$/.test(find)) {
+      const d = find.replace(/\D/g, ''), rd = rep.replace(/\D/g, '');
+      digits = [[d, rd]]; if (d[0] === '0' && rd[0] === '0') digits.push(['66' + d.slice(1), '66' + rd.slice(1)]);
+    }
+    const digitHit = (v) => digits && digits.some(([f]) => v.includes(f));
+    const items = [];
+    for (const [p, name] of PAGES) {
+      const pg = S.pages[p]; if (!pg.ok) continue;
+      pg.blt.tx.forEach((_, r) => { const t = rawToText(rawAt(pg, r)); if (t.includes(find) && !pg.E.badge.has(r)) items.push({ p, name, kind: 'text', r, t }); });
+      pg.blt.as.forEach((_, k) => { const v = hrefAt(pg, k); if (v.includes(find) || digitHit(v)) items.push({ p, name, kind: 'href', k, t: v }); });
+      const m = metaAt(pg); if (m.includes(find)) items.push({ p, name, kind: 'meta', t: m });
+    }
+    const enHits = Object.entries(S.dict).filter(([k, v]) => decode(v).includes(find) && !THAI.test(find)).length;
+    if (!items.length) { $('#fRes').innerHTML = '<p class="hint">ไม่พบในหน้าไหนเลย</p>'; return; }
+    const mk = (t) => h(t).split(h(find)).join(`<mark>${h(find)}</mark>`);
+    $('#fRes').innerHTML = `<p class="hint">พบ ${items.length} ที่${enHits ? ` (และในคำแปลอังกฤษ ${enHits} ที่ จะแทนที่ให้ด้วย)` : ''} ติ๊กออกตัวที่ไม่ต้องการ</p>` +
+      items.map((it, i) => `<label class="match" style="font-weight:400;margin:0"><input type="checkbox" data-i="${i}" checked /><div><div class="pg">${h(it.name)} · ${it.kind === 'href' ? 'ลิงก์' : it.kind === 'meta' ? 'คำอธิบาย Google' : 'ข้อความ'}</div>${mk(it.t)}</div></label>`).join('') +
+      `<div class="actions"><button class="btn small" id="fApply">แทนที่ที่เลือก</button></div>`;
+    $('#fApply').onclick = () => {
+      let n = 0;
+      document.querySelectorAll('#fRes input[type=checkbox]').forEach((cb) => {
+        if (!cb.checked) return; const it = items[+cb.dataset.i], pg = S.pages[it.p]; n++;
+        if (it.kind === 'text') {
+          const oldEn = enFor(pg, it.r), v = textLines(it.t.split(find).join(rep)).join('\n'), o = decode(origRaw(pg, it.r));
+          if (v === o) pg.E.text.delete(it.r); else pg.E.text.set(it.r, textToRaw(v));
+          if (THAI.test(v) && oldEn && !pg.E.en.has(it.r)) pg.E.en.set(it.r, oldEn.split(find).join(rep));
+        } else if (it.kind === 'href') {
+          let v = it.t.split(find).join(rep); if (digits) for (const [f, t] of digits) v = v.split(f).join(t);
+          const o = getAttr(pg.blt.parts[pg.blt.as[it.k]], 'href') || ''; if (v === o) pg.E.href.delete(it.k); else pg.E.href.set(it.k, v);
+        } else { pg.E.meta = it.t.split(find).join(rep); }
+      });
+      // English strings that contain the same text (e.g. a phone number inside a Thai sentence)
+      if (!THAI.test(find)) for (const [k, v] of Object.entries(S.dict)) if (decode(v).includes(find) && !S.globalEn.has(k)) S.globalEn.set(k, decode(v).split(find).join(rep));
+      saveDraft(); renderFrame(true); toast(`แทนที่ ${n} ที่แล้ว (ยังไม่ขึ้นเว็บจนกว่าจะกดเผยแพร่)`); toolReplace();
+    };
+  };
+}
+async function toolBadges() {
+  panel(`<h2>ป้าย "เร็วๆ นี้"</h2><p class="sub">สินค้าที่เปิดขายแล้วให้ลบป้ายออก</p><p class="hint">กำลังค้นทุกหน้า...</p>`);
+  await loadAll();
+  const groups = new Map();
+  for (const [p, name] of PAGES) {
+    const pg = S.pages[p]; if (!pg.ok) continue;
+    pg.blt.tx.forEach((i, r) => {
+      if (!isBadge(pg, r)) return;
+      let j = r - 1, ctx = ''; while (j >= 0 && !ctx) { const t = decode(rawAt(pg, j)); if (t !== decode(rawAt(pg, r))) ctx = t; j--; }
+      const key = ctx.slice(0, 60); if (!groups.has(key)) groups.set(key, []); groups.get(key).push({ pg, r, name });
+    });
+  }
+  if (!groups.size) { panel(`<h2>ป้าย "เร็วๆ นี้"</h2><p class="hint">ไม่มีป้ายเหลือแล้ว</p>`); return; }
+  panel(`<h2>ป้าย "เร็วๆ นี้"</h2><p class="sub">ติ๊กออก = ลบป้ายของสินค้านั้นทุกหน้า</p>` +
+    [...groups].map(([ctx, list], i) => {
+      const removed = list.every((x) => x.pg.E.badge.has(x.r));
+      return `<label class="match" style="font-weight:400;margin:0"><input type="checkbox" data-g="${i}" ${removed ? '' : 'checked'} /><div><b>${h(ctx || 'ไม่มีชื่อ')}</b><div class="pg">${list.length} ที่ · ${h([...new Set(list.map((x) => x.name))].join(', '))}</div></div></label>`;
+    }).join(''));
+  const arr = [...groups.values()];
+  document.querySelectorAll('#panel input[data-g]').forEach((cb) => cb.onchange = () => {
+    for (const x of arr[+cb.dataset.g]) cb.checked ? x.pg.E.badge.delete(x.r) : x.pg.E.badge.add(x.r);
+    saveDraft(); renderFrame(true);
+  });
+}
+async function toolChanges() {
+  if (draftPending()) await loadAll();
+  const ch = listChanges();
+  if (!ch.length) return panel(`<h2>รายการที่แก้ไข</h2><p class="hint">ยังไม่มีการแก้ไข</p>`);
+  const label = { text: 'ข้อความ', en: 'คำแปล EN', href: 'ลิงก์', badge: 'ลบป้ายเร็วๆ นี้', meta: 'คำอธิบาย Google', metaEn: 'คำอธิบาย Google (EN)', img: 'เปลี่ยนรูป', gen: 'คำแปล EN', lay: 'จัดวางกล่อง', move: 'ย้ายตำแหน่ง' };
+  panel(`<h2>รายการที่แก้ไข</h2><p class="sub">${ch.length} รายการ ยังไม่ขึ้นเว็บจนกว่าจะกดเผยแพร่</p>` +
+    ch.map((c, i) => `<div class="change"><div class="what"><div class="pg">${h(c.name)} · ${label[c.kind]}</div>
+      ${c.kind === 'img' ? h(c.path) : c.kind === 'badge' ? '' : c.kind === 'gen' ? h(c.k) + ' → ' + h(c.now) : `${c.old != null ? `<span class="old">${h(c.old)}</span><br>` : ''}${h(c.now)}`}</div>
+      <button class="btn ghost small" data-i="${i}" title="ยกเลิก">↶</button></div>`).join('') +
+    `<div class="actions"><button class="btn danger small" id="clrAll">ยกเลิกทั้งหมด</button></div>`);
+  document.querySelectorAll('#panel .change button').forEach((b) => b.onclick = () => {
+    const c = ch[+b.dataset.i], pg = S.pages[c.p];
+    if (c.kind === 'text') { pg.E.text.delete(c.r); pg.E.en.delete(c.r); }
+    else if (c.kind === 'en') pg.E.en.delete(c.r);
+    else if (c.kind === 'href') pg.E.href.delete(c.k);
+    else if (c.kind === 'badge') pg.E.badge.delete(c.r);
+    else if (c.kind === 'meta') pg.E.meta = null;
+    else if (c.kind === 'metaEn') pg.E.metaEn = null;
+    else if (c.kind === 'img') setImage(c.path, null);
+    else if (c.kind === 'gen') S.globalEn.delete(c.k);
+    else if (c.kind === 'lay') pg.E.lay.delete(c.id);
+    else if (c.kind === 'move') pg.E.moves.splice(c.j, 1);
+    saveDraft(); renderFrame(true); toolChanges();
+  });
+  $('#clrAll').onclick = () => confirmBox('ยกเลิกการแก้ไขทั้งหมด?', 'สิ่งที่แก้ไว้และยังไม่ได้เผยแพร่จะหายทั้งหมด', 'ยกเลิกทั้งหมด', () => {
+    for (const pg of Object.values(S.pages)) pg.E = emptyEdits(); S.globalEn.clear(); for (const p of [...S.images.keys()]) setImage(p, null); S.draftRest = {};
+    saveDraft(); renderFrame(true); toolChanges();
+  });
+}
+function toolHelp() {
+  panel(`<h2>วิธีใช้</h2>
+  <div class="box"><b>1. เลือกหน้า</b> จากเมนูซ้าย<br><b>2. คลิก</b> ตัวหนังสือหรือรูปที่จะแก้<br><b>3. พิมพ์</b> ทางขวา หน้าเว็บจะเปลี่ยนให้ดูทันที<br><b>4. กด เผยแพร่ขึ้นเว็บ</b> เว็บจริงอัปเดตใน 1-2 นาที</div>
+  <div class="box"><b>ภาษาอังกฤษ</b> กดปุ่ม EN ด้านบนเพื่อดูหน้าอังกฤษ ทุกข้อความไทยที่แก้ต้องมีคำแปล ถ้าลืม ระบบจะเตือนก่อนเผยแพร่</div>
+  <div class="box"><b>แก้ผิด?</b> เปิด "รายการที่แก้ไข" แล้วกด ↶ ถ้าเผยแพร่ไปแล้ว ให้แก้กลับแล้วเผยแพร่อีกครั้ง ทุกครั้งที่เผยแพร่มีประวัติเก็บไว้ใน GitHub ย้อนกลับได้</div>
+  <div class="box"><b>จัดหน้า</b> คลิกกล่องใดก็ได้ แล้วปรับขนาดตัวอักษร ระยะห่าง ความกว้าง จัดซ้าย/กลาง/ขวา ซ่อน หรือกดค้างแล้วลากไปวางที่อื่น คอมกับมือถือปรับแยกกันได้ (สลับที่ปุ่มด้านบน)</div>
+  <div class="box"><b>แก้ไม่ได้ในหน้านี้</b> เพิ่มหน้าใหม่ เพิ่มส่วนใหม่ เปลี่ยนวิดีโอ เปลี่ยนสีและฟอนต์ ส่วนเหล่านี้ให้ Claude ทำให้</div>
+  <div class="box">การแก้ไขที่ยังไม่เผยแพร่จะถูกเก็บไว้ในเครื่องนี้ ปิดหน้าแล้วเปิดใหม่ก็ยังอยู่ (ยกเว้นรูปที่เปลี่ยน ต้องเลือกใหม่)</div>`);
+}
+
+/* ---------- publish ---------- */
+function confirmBox(title, body, okText, onOk) {
+  $('#modalRoot').innerHTML = `<div class="modal"><div class="card"><h2>${h(title)}</h2><div style="margin:10px 0 18px;color:var(--muted)">${body}</div><div class="actions"><button class="btn" id="mOk">${h(okText)}</button><button class="btn ghost" id="mNo">ยกเลิก</button></div></div></div>`;
+  $('#mNo').onclick = () => ($('#modalRoot').innerHTML = '');
+  $('#mOk').onclick = async () => { $('#mOk').disabled = true; $('#mNo').disabled = true; try { await onOk(); } finally { if ($('#mOk')) $('#modalRoot').innerHTML = ''; } };
+}
+function summary() {
+  const ch = listChanges(), pages = new Set(ch.filter((c) => c.p).map((c) => c.name));
+  return `${ch.length} รายการ${pages.size ? ' ในหน้า ' + [...pages].join(', ') : ''}${S.images.size ? ` + รูป ${S.images.size} รูป` : ''}`;
+}
+$('#btnPublish').onclick = async () => {
+  if (S.retryBlt) return confirmBox('เผยแพร่ต่อให้เสร็จ', 'รอบก่อนบันทึกซอร์สแล้วแต่ยังไม่ขึ้นเว็บจริง กดเพื่อขึ้นเว็บต่อ', 'ขึ้นเว็บ', publishBuilt);
+  await loadAll();
+  // every Thai string needs English before publishing
+  const D = dictWithEdits(), miss = new Map();
+  for (const [p] of PAGES) { const pg = S.pages[p]; buildEn(renderPage(pg.blt, pg.E), p, D, miss); }
+  if (miss.size) return showMissing(miss);
+  confirmBox('เผยแพร่ขึ้นเว็บ?', h(summary()) + '<br>เว็บจริงจะเปลี่ยนภายใน 1-2 นาที', 'เผยแพร่', publish);
+};
+function showMissing(miss) {
+  const arr = [...miss];
+  panel(`<h2>ขาดคำแปลภาษาอังกฤษ</h2><p class="sub">ใส่คำแปลให้ครบก่อนเผยแพร่ (${arr.length} ข้อความ)</p>` +
+    arr.map(([k, p], i) => `<label for="m${i}">${h(decode(k))} <span class="hint">· ${h(pageName(p))}</span></label><input id="m${i}" type="text" data-k="${h(k)}" value="${h(S.globalEn.get(k) || '')}" />`).join('') +
+    `<div class="actions"><button class="btn" id="mSave">บันทึกคำแปลแล้วเผยแพร่</button></div>`);
+  $('#mSave').onclick = () => {
+    let ok = true;
+    document.querySelectorAll('#panel input[data-k]').forEach((inp) => { const v = inp.value.trim(); if (!v) ok = false; else S.globalEn.set(inp.dataset.k, v); });
+    saveDraft(); if (!ok) return toast('ยังมีช่องว่างอยู่'); $('#btnPublish').click();
+  };
+}
+async function publish() {
+  const msg = 'แก้เว็บจากหน้าแอดมิน: ' + summary();
+  const D = dictWithEdits(), srcFiles = {}, bltFiles = {};
+  for (const [p] of PAGES) {
+    const pg = S.pages[p]; if (!pg.ok) continue;
+    const thai = renderPage(pg.blt, pg.E);
+    if (pg.E.text.size || pg.E.href.size || pg.E.badge.size || pg.E.style.size || hasLay(pg.E) || pg.E.meta != null) { srcFiles[CFG.prefix + p] = renderPage(pg.src, pg.E); bltFiles[p] = thai; }
+    bltFiles['en/' + p] = buildEn(thai, p, D, new Map());
+  }
+  const dictStr = JSON.stringify(D, null, 1);
+  if (dictStr !== JSON.stringify(S.dict, null, 1)) srcFiles[CFG.prefix + 'i18n/en.json'] = dictStr;
+  for (const [path, blob] of S.images) { srcFiles[CFG.prefix + 'public/' + path] = blob; bltFiles[path] = blob; }
+  try {
+    S.srcSha = await commitFiles(CFG.src, S.srcSha, srcFiles, msg);
+  } catch (e) { return publishError(e, 'ซอร์ส (nimitr-camera)'); }
+  S.retryBlt = { files: bltFiles, msg };
+  await publishBuilt();
+}
+async function publishBuilt() {
+  try {
+    S.bltSha = await commitFiles(CFG.blt, S.bltSha, S.retryBlt.files, S.retryBlt.msg);
+  } catch (e) { updateCounts(); return publishError(e, 'เว็บจริง (nimitrsafety.com)'); }
+  S.retryBlt = null;
+  localStorage.removeItem('nx-draft');
+  for (const p of [...S.images.keys()]) setImage(p, null);
+  S.pages = {}; S.globalEn = new Map(); S.draftRest = {};
+  S.srcSha = await headSha(CFG.src); S.bltSha = await headSha(CFG.blt);
+  S.dict = JSON.parse(await getFile(CFG.src, CFG.prefix + 'i18n/en.json', S.srcSha));
+  $('#modalRoot').innerHTML = '';
+  await openPage(S.cur); updateCounts();
+  panel(`<h2>เผยแพร่แล้ว ✓</h2><p class="sub">เว็บจริงจะเปลี่ยนภายใน 1-2 นาที</p><div class="actions"><a class="btn" href="${h(CFG.site)}" target="_blank" rel="noopener">เปิดเว็บจริง ↗</a></div><p class="hint">ถ้ายังเห็นของเดิม กด Ctrl+F5 เพื่อโหลดใหม่</p>`);
+}
+function publishError(e, where) {
+  $('#modalRoot').innerHTML = '';
+  let why = e.message;
+  if (e.conflict) why = 'มีคนแก้ไฟล์บน GitHub ระหว่างนี้ เพื่อไม่ให้งานของกันและกันหาย ให้กด "รายการที่แก้ไข" จดไว้ แล้วโหลดหน้านี้ใหม่และแก้อีกครั้ง';
+  else if (e.status === 403 || e.status === 404) why = 'กุญแจนี้ไม่มีสิทธิ์เขียน ตอนสร้างกุญแจต้องตั้ง Contents เป็น Read and write และเลือกทั้ง 2 repo';
+  panel(`<h2>เผยแพร่ไม่สำเร็จ</h2><div class="box warn">ส่วนที่ล้มเหลว: ${h(where)}<br>${h(why)}</div>${S.retryBlt ? '<p class="hint">ซอร์สบันทึกแล้ว กด "เผยแพร่ขึ้นเว็บ" อีกครั้งเพื่อขึ้นเว็บต่อ</p>' : ''}`);
+}
+
+/* ---------- top bar ---------- */
+$('#btnChanges').onclick = () => openTool('changes');
+$('#btnLogout').onclick = () => confirmBox('ออกจากระบบ?', 'กุญแจจะถูกลบจากเครื่องนี้ การแก้ไขที่ยังไม่เผยแพร่ยังเก็บไว้', 'ออกจากระบบ', () => {
+  localStorage.removeItem('nx-token'); sessionStorage.removeItem('nx-token'); location.reload();
+});
+// desktop preview renders the page at 1280px and scales it down to fit, so the layout matches a real computer screen
+function fitFrame() {
+  const wrap = $('#frameWrap'), fr = $('#frame'), mobile = wrap.classList.contains('mobile');
+  const W = mobile ? 400 : 1280, cw = wrap.clientWidth, ch = wrap.clientHeight, s = Math.min(1, cw / W);
+  S.scale = s;
+  Object.assign(fr.style, { width: W + 'px', height: ch / s + 'px', transform: `scale(${s})`, left: Math.max(0, (cw - W * s) / 2) + 'px' });
+}
+window.addEventListener('resize', fitFrame);
+$('#devSeg').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#devSeg button').forEach((x) => x.classList.toggle('on', x === b)); $('#frameWrap').classList.toggle('mobile', b.dataset.d === 'mobile'); fitFrame(); setTimeout(() => { markSel(); renderLay(); }, 60); };
+$('#langSeg').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.l;
+  document.querySelectorAll('#langSeg button').forEach((x) => x.classList.toggle('on', x === b));
+  $('#viewLive').href = CFG.site + (S.lang === 'en' ? 'en/' : '') + (S.cur === 'index.html' ? '' : S.cur);
+  renderFrame(true);
+  if (S.lang === 'en') setTimeout(() => { if (S.enMissing && S.enMissing.size) toast(`หน้านี้ยังขาดคำแปล ${S.enMissing.size} ข้อความ (แสดงเป็นภาษาไทยอยู่)`); }, 400);
+};
+window.addEventListener('beforeunload', (e) => { if (S.images.size) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- boot ---------- */
+(function boot() {
+  $('#fonts').textContent = [['Plex Thai', 'plexthai-thai-400', '300 400', 'U+0E01-0E5B,U+200C-200D,U+25CC'], ['Plex Thai', 'plexthai-thai-600', '500 700', 'U+0E01-0E5B,U+200C-200D,U+25CC'],
+    ['Inter', 'inter-400', '400'], ['Inter', 'inter-500', '500'], ['Inter', 'inter-600', '600 700'], ['Fraunces', 'fraunces-400', '300 400']]
+    .map(([f, file, w, u]) => `@font-face{font-family:'${f}';src:url(${CFG.site}fonts/${file}.woff2) format('woff2');font-weight:${w};font-display:swap${u ? ';unicode-range:' + u : ''}}`).join('');
+  document.querySelectorAll('[data-logo]').forEach((i) => (i.src = CFG.site + 'images/logo.webp'));
+  $('#mkToken').href = TOKEN_URL;
+  $('#viewLive').href = CFG.site;
+  $('#loginBtn').onclick = () => login($('#token').value, $('#remember').checked);
+  $('#token').onkeydown = (e) => { if (e.key === 'Enter') $('#loginBtn').click(); };
+  const saved = localStorage.getItem('nx-token') || sessionStorage.getItem('nx-token');
+  if (saved) { $('#app').classList.remove('hidden'); login(saved, !!localStorage.getItem('nx-token')); } else showLogin();
+})();
+</script>
+</body>
+</html>
