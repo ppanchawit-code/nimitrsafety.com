@@ -102,6 +102,9 @@ hr.sep{border:0;border-top:1px solid rgba(10,38,13,.12);margin:22px 0 14px}
 .row.nowrap{flex-wrap:nowrap}
 input[type=range]{flex:1;accent-color:var(--btn);min-width:0}
 .seg.wide{display:flex}.seg.wide button{flex:1;padding:6px 8px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer;padding:0}.sw button.on{box-shadow:0 0 0 3px var(--btn)}.sw input[type=color]{width:34px;height:28px;border:0;padding:0;background:none;cursor:pointer}
+.struct{background:var(--sand-1);border-radius:12px;padding:10px 12px;margin:8px 0 4px}.struct .row{flex-wrap:wrap;gap:6px}.struct .btn{margin:0}
+details.more{margin-top:10px}details.more summary{cursor:pointer;font-weight:600;padding:6px 0}
 .devnote{margin-top:12px;background:#eef3ea;border-radius:10px;padding:8px 12px;font-size:13px}
 label.check{display:flex;gap:8px;align-items:center;font-weight:500}
 @media (max-width:1100px){.main{grid-template-columns:1fr;grid-template-rows:auto 70vh auto}.side{max-height:200px}}
@@ -225,6 +228,8 @@ const S = {
   imgUrls: new Map(),    // site path -> blob: URL for preview
   retryBlt: null,        // built files left to publish when the source commit went through but the site one failed
   sel: null,             // current selection in preview
+  theme: null,           // site colours edited this session ({ac,dk,bg}) or null
+  bakedEn: [],           // English kept from edits folded into a page by add/duplicate/delete
 };
 const emptyEdits = () => ({ text: new Map(), en: new Map(), href: new Map(), badge: new Set(), style: new Map(), lay: new Map(), moves: [], meta: null, metaEn: null });
 const serE = (E) => ({ text: [...E.text], en: [...E.en], href: [...E.href], badge: [...E.badge], style: [...E.style], lay: [...E.lay], moves: E.moves.slice(), meta: E.meta, metaEn: E.metaEn });
@@ -289,6 +294,7 @@ function parse(html) {
    and the built page. Box styles live in one <style id="nx-layout"> in <head>, keyed by a
    data-nxl attribute on the element; desktop and mobile rules are separate. Moves are
    replayed on a tree of the page parts, so text edits (by rank) keep working. */
+const HEX = /^#[0-9a-f]{6}$/i;
 const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
 const MOBILE_MAX = 767;
 function parseLayout(doc) {
@@ -317,6 +323,8 @@ function parseLayout(doc) {
   doc.els = els; doc.root = root;
   // current box styles from the existing block
   doc.lay = new Map();
+  doc.theme = null;
+  if (doc.layAt >= 0) { const tm = P[doc.layAt].match(/html:root\{--nxt:"([^"]*)"/); if (tm) { doc.theme = {}; for (const kv of tm[1].split('|')) { const j = kv.indexOf(':'); if (j > 0) doc.theme[kv.slice(0, j)] = kv.slice(j + 1); } } }
   const byKey = new Map(els.filter((e) => e.key).map((e) => [e.key, e.id]));
   if (doc.layAt >= 0) {
     const css = P[doc.layAt];
@@ -335,7 +343,18 @@ const elSig = (d) => d.els.map((e) => e.tag + (e.key ? '#' + e.key : '')).join('
 const LAYP = { fs: (v) => `font-size:${+v}px!important`, ta: (v) => `text-align:${v}!important`, mt: (v) => `margin-top:${+v}px!important`, mb: (v) => `margin-bottom:${+v}px!important`,
   pt: (v) => `padding-top:${+v}px!important`, pb: (v) => `padding-bottom:${+v}px!important`, w: (v) => `width:${+v}%!important;max-width:100%!important`,
   pos: (v) => v === 'center' ? 'margin-left:auto!important;margin-right:auto!important' : v === 'right' ? 'margin-left:auto!important;margin-right:0!important' : 'margin-left:0!important;margin-right:auto!important',
-  hide: (v) => v ? 'display:none!important' : '' };
+  hide: (v) => v ? 'display:none!important' : '',
+  col: (v) => HEX.test(v) ? `color:${v}!important` : '', bg: (v) => HEX.test(v) ? `background:${v}!important` : '',
+  fw: (v) => /^[4-9]00$/.test(v) ? `font-weight:${v}!important` : '', lh: (v) => `line-height:${+v / 100}!important`, rad: (v) => `border-radius:${+v}px!important;overflow:hidden` };
+/* site colours: one html:root rule at the start of nx-layout, the same on every page */
+const THEME = { ac: ['สีเน้น (เขียวสด)', ['--accent', '--accent-2'], '#5bd640'], dk: ['สีเขียวเข้ม (ปุ่ม เมนู)', ['--btn-dark', '--nav-ink'], '#2f4a35'], bg: ['สีพื้นหลังหน้า', ['--cream'], '#fefdfb'] };
+const themeStr = (t) => Object.keys(THEME).filter((k) => t && HEX.test(t[k] || '')).map((k) => k + ':' + t[k]).join('|');
+function themeCss(t) {
+  const s = themeStr(t); if (!s) return '';
+  return `html:root{--nxt:"${s}";` + s.split('|').map((kv) => { const [k, v] = kv.split(':'); return THEME[k][1].map((n) => `${n}:${v}`).join(';'); }).join(';') + '}';
+}
+const themeFor = (doc) => S.theme || doc.theme;
+const themeDirty = (doc) => S.theme != null && themeStr(S.theme) !== themeStr(doc.theme);
 const cleanProps = (o) => { const r = {}; for (const k of Object.keys(LAYP)) if (o && o[k] != null && o[k] !== '') r[k] = String(o[k]); return r; };
 function declsFor(props) {
   const p = cleanProps(props), keys = Object.keys(p); if (!keys.length) return '';
@@ -343,10 +362,10 @@ function declsFor(props) {
 }
 // all box styles of a page: file state, then this session's edits on top
 function layOf(doc, E) { const m = new Map(doc.lay); for (const [id, st] of E.lay) m.set(id, st); return m; }
-function layCss(lay, sel) {
+function layCss(lay, sel, theme) {
   const rules = { d: [], m: [] };
   for (const [id, st] of [...lay].sort((a, b) => a[0] - b[0])) for (const dev of ['d', 'm']) { const dc = declsFor(st[dev]); if (dc) rules[dev].push(`${sel(id)}{${dc}}`); }
-  let css = '';
+  let css = themeCss(theme);
   if (rules.d.length) css += `@media (min-width:${MOBILE_MAX + 1}px){${rules.d.join('')}}`;
   if (rules.m.length) css += `@media (max-width:${MOBILE_MAX}px){${rules.m.join('')}}`;
   return css;
@@ -362,8 +381,7 @@ function layKeys(doc, lay) {
   return keys;
 }
 // replay moves on the element tree and join the page
-function finalize(doc, P, E) {
-  if (!E.moves.length) return P.join('');
+function treeOf(doc, E) {
   const root = clone(doc.root), byId = new Map(), parent = new Map();
   (function walk(n) { for (const k of n.kids) { if (k.id != null) { byId.set(k.id, k); walk(k); } parent.set(k, n); } })(root);
   const inside = (a, b) => { for (let n = b; n; n = parent.get(n)) if (n === a) return true; return false; };
@@ -372,6 +390,11 @@ function finalize(doc, P, E) {
     const pe = parent.get(ne); pe.kids.splice(pe.kids.indexOf(ne), 1);
     const pt = parent.get(nt); pt.kids.splice(pt.kids.indexOf(nt) + (w === 'after' ? 1 : 0), 0, ne); parent.set(ne, pt);
   }
+  return { root, byId, parent };
+}
+function finalize(doc, P, E) {
+  if (!E.moves.length) return P.join('');
+  const { root } = treeOf(doc, E);
   const out = P.slice(0, doc.bodyAt + 1);
   (function ser(n) { for (const k of n.kids) { if (k.leaf != null) out.push(P[k.leaf]); else { out.push(P[k.o]); ser(k); if (k.c >= 0) out.push(P[k.c]); } } })(root);
   for (let i = doc.bodyEnd; i < P.length; i++) out.push(P[i]);
@@ -379,6 +402,68 @@ function finalize(doc, P, E) {
 }
 function clone(n) { return n.leaf != null ? { leaf: n.leaf } : { ...n, kids: n.kids.map(clone) }; }
 const renderPage = (doc, E) => finalize(doc, applyEdits(doc, E), E);
+
+/* ---------- structure: duplicate, delete, add ----------
+   These change which elements exist, so text ranks and box ids shift. The page's edits so far
+   are folded into new source and built documents (the same operation on both, so they keep
+   the same shape), and editing goes on from there. Box styles are copied to duplicates and
+   every styled box gets a fresh data-nxl key in page order (the same in both documents). */
+const ADD = {
+  h2: () => '<h2>หัวข้อใหม่</h2>',
+  p: () => '<p>พิมพ์ข้อความใหม่ที่นี่</p>',
+  btn: () => '<p><a class="btn is-primary" href="/company.html#contact">ติดต่อเรา</a></p>',
+  img: (op, which, p) => `<img src="${which === 'src' ? '/' : '../'.repeat(p.split('/').length - 1) || './'}${escAttr(op.path)}" alt="" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px" />`,
+};
+function bakeDoc(doc, E, which, p, op) {
+  const lay = layOf(doc, E), P = applyEdits(doc, E, true), { root, byId, parent } = treeOf(doc, E);
+  const t = byId.get(op.id); if (!t) throw new Error('box');
+  const par = parent.get(t), at = par.kids.indexOf(t);
+  let mark = null;
+  if (op.kind === 'dup') { mark = clone(t); par.kids.splice(at + 1, 0, mark); }
+  else if (op.kind === 'del') par.kids.splice(at, 1);
+  else { mark = { raw: ADD[op.kind](op, which, p) }; par.kids.splice(at + 1, 0, mark); }
+  const body = [], rules = { d: [], m: [] }; let key = 0, count = 0, newId = null;
+  (function ser(n) {
+    for (const k of n.kids) {
+      if (k === mark) newId = count;
+      if (k.raw != null) { body.push(k.raw); count += (k.raw.match(/<[a-zA-Z]/g) || []).length; continue; }
+      if (k.leaf != null) { body.push(P[k.leaf]); continue; }
+      let tag = P[k.o].replace(/\sdata-nxl="[^"]*"/i, ''); count++;
+      const st = lay.get(k.id), dd = st ? declsFor(st.d) : '', dm = st ? declsFor(st.m) : '';
+      if (dd || dm) {
+        const kk = 'n' + (++key); tag = tag.replace(/^<([\w-]+)/, (m) => `${m} data-nxl="${kk}"`);
+        if (dd) rules.d.push(`[data-nxl="${kk}"]{${dd}}`); if (dm) rules.m.push(`[data-nxl="${kk}"]{${dm}}`);
+      }
+      body.push(tag); ser(k); if (k.c >= 0) body.push(P[k.c]);
+    }
+  })(root);
+  let css = themeCss(doc.theme);
+  if (rules.d.length) css += `@media (min-width:${MOBILE_MAX + 1}px){${rules.d.join('')}}`;
+  if (rules.m.length) css += `@media (max-width:${MOBILE_MAX}px){${rules.m.join('')}}`;
+  const H = P.slice(0, doc.bodyAt + 1), tag = css ? `<style id="nx-layout">${css}</style>` : '';
+  if (doc.layAt >= 0) H[doc.layAt] = tag; else if (tag && doc.titleEnd >= 0 && doc.titleEnd < doc.headEnd) H[doc.titleEnd] += '\n  ' + tag;
+  else if (tag && doc.headEnd >= 0) H[doc.headEnd] = tag + '\n' + H[doc.headEnd];
+  return { html: H.join('') + body.join('') + P.slice(doc.bodyEnd).join(''), newId };
+}
+function bake(pg, op) {
+  let a, b;
+  try { a = bakeDoc(pg.src, pg.E, 'src', pg.p, op); b = bakeDoc(pg.blt, pg.E, 'blt', pg.p, op); } catch (e) { toast('ทำกับกล่องนี้ไม่ได้'); return null; }
+  const ns = parse(a.html), nb = parse(b.html);
+  if (!sameShape(ns, nb)) { toast('ทำกับกล่องนี้ไม่ได้ ลองเลือกกล่องที่ใหญ่ขึ้น'); return null; }
+  pushUndo();
+  for (const [r, en] of pg.E.en) { const k = rawAt(pg, r); if (THAI.test(k) && en.trim()) S.bakedEn.push([k, en]); }
+  const metaEn = pg.E.metaEn;
+  pg.src = ns; pg.blt = nb; pg.E = emptyEdits(); pg.E.metaEn = metaEn; pg.baked = (pg.baked || 0) + 1;
+  saveDraft();
+  return { newId: b.newId };
+}
+async function structOp(kind, extra) {
+  const pg = S.pages[S.cur], el = S.selBlock; if (!pg || !el) return;
+  const id = +el.dataset.nxE, res = bake(pg, { kind, id, ...extra }); if (!res) return false; const newId = res.newId;
+  if (kind === 'del') { S.selId = null; S.selBlock = null; panelIntro(); toast('ลบแล้ว · กด Ctrl+Z ถ้าลบผิด', 2600); }
+  else { S.selId = newId; S.reopenBox = true; toast(kind === 'dup' ? 'ทำซ้ำแล้ว · คลิกข้อความในกล่องใหม่เพื่อแก้' : 'เพิ่มแล้ว · คลิกที่ของใหม่เพื่อแก้', 2600); }
+  renderFrame(true);
+}
 
 function sameShape(a, b) {
   if (elSig(a) !== elSig(b)) return false;
@@ -391,7 +476,7 @@ async function loadPage(p) {
   if (S.pages[p]) return S.pages[p];
   const [src, blt] = await Promise.all([getFile(CFG.src, CFG.prefix + p, S.srcSha), getFile(CFG.blt, p, S.bltSha)]);
   const pg = { p, src: parse(src), blt: parse(blt), E: emptyEdits() };
-  pg.ok = sameShape(pg.src, pg.blt);
+  pg.ok = sameShape(pg.src, pg.blt); pg.orig = [pg.src, pg.blt, pg.ok]; pg.baked = 0;
   S.pages[p] = pg; restoreDraftFor(pg);
   return pg;
 }
@@ -421,17 +506,17 @@ function enFor(pg, r) {
   }
   return k in S.dict ? decode(S.dict[k]) : (S.dict[origRaw(pg, r)] != null ? decode(S.dict[origRaw(pg, r)]) : '');
 }
-function applyEdits(doc, E) {
+function applyEdits(doc, E, noLay) {
   const P = doc.parts.slice();
   for (const [r, raw] of E.text) { const i = doc.tx[r], o = P[i]; P[i] = o.match(/^\s*/)[0] + raw + o.match(/\s*$/)[0]; }
   for (const [k, v] of E.href) P[doc.as[k]] = setAttr(P[doc.as[k]], 'href', v);
   for (const r of E.badge) { const i = doc.tx[r]; P[i - 1] = ''; P[i] = ''; P[i + 1] = ''; }
   for (const [r, st] of E.style) { const i = doc.tx[r]; if (i > 0 && /^<[a-z][\w-]*[\s>]/i.test(P[i - 1])) P[i - 1] = setStyle(P[i - 1], st); }
   if (E.meta != null && doc.metaAt >= 0) P[doc.metaAt] = setAttr(P[doc.metaAt], 'content', E.meta);
-  if (E.lay.size) {
+  if (!noLay && (E.lay.size || themeDirty(doc))) {
     const lay = layOf(doc, E), keys = layKeys(doc, lay);
     for (const [id, key] of keys) if (!doc.els[id].key) P[doc.els[id].o] = P[doc.els[id].o].replace(/^<([\w-]+)/, (m) => `${m} data-nxl="${key}"`);
-    const css = layCss(new Map([...lay].filter(([id]) => keys.has(id))), (id) => `[data-nxl="${keys.get(id)}"]`);
+    const css = layCss(new Map([...lay].filter(([id]) => keys.has(id))), (id) => `[data-nxl="${keys.get(id)}"]`, themeFor(doc));
     const tag = css ? `<style id="nx-layout">${css}</style>` : '';
     if (doc.layAt >= 0) P[doc.layAt] = tag; else if (tag && doc.titleEnd >= 0 && doc.titleEnd < doc.headEnd) P[doc.titleEnd] += '\n  ' + tag;
     else if (tag && doc.headEnd >= 0) P[doc.headEnd] = tag + '\n' + P[doc.headEnd];
@@ -439,7 +524,7 @@ function applyEdits(doc, E) {
   return P;
 }
 const hasLay = (E) => E.lay.size || E.moves.length;
-const hasEdits = (pg) => pg.E.text.size || pg.E.en.size || pg.E.href.size || pg.E.badge.size || pg.E.style.size || hasLay(pg.E) || pg.E.meta != null || pg.E.metaEn != null;
+const hasEdits = (pg) => pg.baked || pg.E.text.size || pg.E.en.size || pg.E.href.size || pg.E.badge.size || pg.E.style.size || hasLay(pg.E) || pg.E.meta != null || pg.E.metaEn != null;
 
 /* ---------- English page builder (same rules as i18n/build-en.mjs) ---------- */
 function buildEn(html, page, DICT, missing) {
@@ -481,6 +566,7 @@ function putEn(D, k, en) {
 }
 function dictWithEdits() {
   const D = { ...S.dict };
+  for (const [k, en] of S.bakedEn) putEn(D, k, en);
   for (const pg of Object.values(S.pages)) {
     for (const [r, en] of pg.E.en) { const k = rawAt(pg, r); if (THAI.test(k) && en.trim()) putEn(D, k, en); }
     // only line breaks added: keep the old translation
@@ -495,8 +581,8 @@ function dictWithEdits() {
 /* ---------- draft (survives a page reload) ---------- */
 function saveDraft() {
   const pages = {};
-  for (const pg of Object.values(S.pages)) if (hasEdits(pg)) pages[pg.p] = serE(pg.E);
-  const d = { srcSha: S.srcSha, bltSha: S.bltSha, pages: { ...(S.draftRest || {}), ...pages }, globalEn: [...S.globalEn] };
+  for (const pg of Object.values(S.pages)) if (hasEdits(pg)) pages[pg.p] = { ...serE(pg.E), ...(pg.baked ? { bake: { src: pg.src.parts.join(''), blt: pg.blt.parts.join(''), n: pg.baked } } : {}) };
+  const d = { srcSha: S.srcSha, bltSha: S.bltSha, pages: { ...(S.draftRest || {}), ...pages }, globalEn: [...S.globalEn], theme: S.theme, bakedEn: S.bakedEn };
   for (const p of Object.keys(S.pages)) if (!pages[p]) delete d.pages[p];
   localStorage.setItem('nx-draft', JSON.stringify(d));
   updateCounts();
@@ -505,11 +591,12 @@ function loadDraft() {
   try {
     const d = JSON.parse(localStorage.getItem('nx-draft') || 'null');
     if (!d || d.srcSha !== S.srcSha || d.bltSha !== S.bltSha) { localStorage.removeItem('nx-draft'); return; }
-    S.draftRest = d.pages || {}; S.globalEn = new Map(d.globalEn || []);
+    S.draftRest = d.pages || {}; S.globalEn = new Map(d.globalEn || []); S.theme = d.theme || null; S.bakedEn = d.bakedEn || [];
   } catch (e) {}
 }
 function restoreDraftFor(pg) {
   const d = S.draftRest && S.draftRest[pg.p]; if (!d) return;
+  if (d.bake) { pg.src = parse(d.bake.src); pg.blt = parse(d.bake.blt); pg.baked = d.bake.n; pg.ok = sameShape(pg.src, pg.blt); }
   pg.E = deE(d);
   delete S.draftRest[pg.p];
 }
@@ -520,6 +607,7 @@ function listChanges() {
   const out = [];
   for (const [p, name] of PAGES) {
     const pg = S.pages[p]; if (!pg) continue;
+    if (pg.baked) out.push({ p, name, kind: 'struct', now: `เพิ่ม/ทำซ้ำ/ลบกล่อง ${pg.baked} ครั้ง (กด ↶ = คืนหน้านี้เป็นแบบเดิมทั้งหน้า)` });
     for (const [r, raw] of pg.E.text) out.push({ p, name, kind: 'text', r, old: decode(origRaw(pg, r)), now: rawToText(raw) });
     for (const [r, en] of pg.E.en) if (!pg.E.text.has(r)) out.push({ p, name, kind: 'en', r, old: enFor({ ...pg, E: emptyEdits() }, r), now: en });
     for (const [k, v] of pg.E.href) out.push({ p, name, kind: 'href', k, old: getAttr(pg.blt.parts[pg.blt.as[k]], 'href'), now: v });
@@ -529,6 +617,7 @@ function listChanges() {
     for (const [id] of pg.E.lay) out.push({ p, name, kind: 'lay', id, now: boxName(pg.blt.els[id].tag) });
     pg.E.moves.forEach((m, j) => out.push({ p, name, kind: 'move', j, now: boxName(pg.blt.els[m[0]].tag) }));
   }
+  if (S.theme != null) out.push({ kind: 'theme', name: 'ทั้งเว็บ', now: Object.entries(S.theme).map(([k, v]) => THEME[k][0] + ' ' + v).join(', ') || 'สีเดิม' });
   for (const [path] of S.images) out.push({ kind: 'img', path, name: 'รูปภาพ' });
   for (const [k, en] of S.globalEn) out.push({ kind: 'gen', k, now: en, name: 'คำแปล' });
   return out;
@@ -574,6 +663,7 @@ function renderSide() {
     return `<button class="nav-item ${S.cur === p && S.mode === 'page' ? 'on' : ''}" data-page="${p}"><span>${h(name)}</span>${dirty ? '<span class="dot"></span>' : ''}</button>`;
   }).join('');
   $('#side').innerHTML = `<h3>หน้าเว็บ</h3>${pageBtns}<hr><h3>เครื่องมือ</h3>
+    <button class="nav-item" data-tool="theme"><span>สีทั้งเว็บ</span></button>
     <button class="nav-item" data-tool="seo"><span>ชื่อหน้า + คำอธิบาย Google</span></button>
     <button class="nav-item" data-tool="replace"><span>ค้นหาและแทนที่ทุกหน้า</span></button>
     <button class="nav-item" data-tool="badges"><span>ป้าย "เร็วๆ นี้"</span></button>
@@ -589,7 +679,7 @@ $('#side').addEventListener('click', (e) => {
 /* ---------- preview ---------- */
 const pageName = (p) => (PAGES.find((x) => x[0] === p) || [p, p])[1];
 function previewHtml(pg) {
-  const B = pg.blt, P = applyEdits(B, { ...pg.E, lay: new Map() });
+  const B = pg.blt, P = applyEdits(B, pg.E, true);
   if (B.layAt >= 0) P[B.layAt] = '';
   const rankOf = new Map(B.tx.map((i, r) => [i, r])), aOf = new Map(B.as.map((i, k) => [i, k])), elOf = new Map(B.els.map((e) => [e.o, e.id]));
   const P2 = P.map((p, i) => {
@@ -610,7 +700,7 @@ function previewHtml(pg) {
   }
   const dir = pg.p.includes('/') ? pg.p.slice(0, pg.p.lastIndexOf('/') + 1) : '';
   const base = CFG.site + (S.lang === 'en' ? 'en/' : '') + dir;
-  const inject = `<base href="${base}"><style>nx-t{display:contents}#nx-ov,#nx-sel,#nx-drop,#nx-tag{position:fixed;pointer-events:none;z-index:2147483647;border-radius:4px;display:none}#nx-ov{outline:2px dashed #5bd640;background:rgba(91,214,64,.08)}#nx-sel{outline:3px solid #2f4a35;background:rgba(91,214,64,.12)}#nx-drop{background:#e0452b;box-shadow:0 0 0 2px #fff;border-radius:3px}#nx-tag{background:#2f4a35;color:#fff;font:600 12px/1 'Inter',Arial,sans-serif;padding:5px 8px;border-radius:6px;white-space:nowrap}.nx-dragging{opacity:.35!important}*{cursor:pointer!important}html.nx-drag *{cursor:grabbing!important}.cookie-banner{display:none!important}</style><style id="nx-live">${layCss(layOf(B, pg.E), (id) => `[data-nx-e="${id}"]`)}</style>`;
+  const inject = `<base href="${base}"><style>nx-t{display:contents}#nx-ov,#nx-sel,#nx-drop,#nx-tag{position:fixed;pointer-events:none;z-index:2147483647;border-radius:4px;display:none}#nx-ov{outline:2px dashed #5bd640;background:rgba(91,214,64,.08)}#nx-sel{outline:3px solid #2f4a35;background:rgba(91,214,64,.12)}#nx-drop{background:#e0452b;box-shadow:0 0 0 2px #fff;border-radius:3px}#nx-tag{background:#2f4a35;color:#fff;font:600 12px/1 'Inter',Arial,sans-serif;padding:5px 8px;border-radius:6px;white-space:nowrap}.nx-dragging{opacity:.35!important}*{cursor:pointer!important}html.nx-drag *{cursor:grabbing!important}.cookie-banner{display:none!important}</style><style id="nx-live">${layCss(layOf(B, pg.E), (id) => `[data-nx-e="${id}"]`, themeFor(B))}</style>`;
   const out = html.join('');
   return out.replace(/<head(\s[^>]*)?>/i, (m) => m + inject);
 }
@@ -785,13 +875,13 @@ function pushUndo(key) {
   const now = Date.now();
   if (key && key === S.lastKey && now - S.lastT < 1200) { S.lastT = now; return; }
   S.lastKey = key || null; S.lastT = now;
-  S.undo.push({ p: S.cur, E: serE(S.pages[S.cur].E) }); if (S.undo.length > 300) S.undo.shift(); S.redo = [];
+  const pg = S.pages[S.cur]; S.undo.push({ p: S.cur, E: serE(pg.E), docs: [pg.src, pg.blt, pg.baked, pg.ok] }); if (S.undo.length > 300) S.undo.shift(); S.redo = [];
 }
 async function undoRedo(back) {
   const from = back ? S.undo : S.redo, to = back ? S.redo : S.undo;
   const st = from.pop(); if (!st) return toast(back ? 'ไม่มีอะไรให้เลิกทำ' : 'ไม่มีอะไรให้ทำซ้ำ', 1500);
   const pg = await loadPage(st.p);
-  to.push({ p: st.p, E: serE(pg.E) }); pg.E = deE(st.E); S.lastKey = null;
+  to.push({ p: st.p, E: serE(pg.E), docs: [pg.src, pg.blt, pg.baked, pg.ok] }); pg.E = deE(st.E); if (st.docs) [pg.src, pg.blt, pg.baked, pg.ok] = st.docs; S.lastKey = null;
   saveDraft();
   if (S.cur !== st.p) { S.selId = null; await openPage(st.p); } else { S.reopenBox = true; renderFrame(true); }
 }
@@ -815,7 +905,7 @@ function setBoxProp(pg, id, k, v, undoKey) {
 }
 function liveCss() {
   const doc = S.frameDoc, pg = S.pages[S.cur]; if (!doc) return;
-  const s = doc.getElementById('nx-live'); if (s) s.textContent = layCss(layOf(pg.blt, pg.E), (id) => `[data-nx-e="${id}"]`);
+  const s = doc.getElementById('nx-live'); if (s) s.textContent = layCss(layOf(pg.blt, pg.E), (id) => `[data-nx-e="${id}"]`, themeFor(pg.blt));
 }
 function panelBox() {
   const el = S.selBlock; if (!el) return panelIntro();
@@ -830,7 +920,8 @@ function renderLay() {
   const win = el.ownerDocument.defaultView, cs = win.getComputedStyle(el), par = el.parentElement;
   const px = (v) => Math.round(parseFloat(v) || 0);
   const cur = {
-    fs: st.fs != null ? +st.fs : px(cs.fontSize), mt: st.mt != null ? +st.mt : Math.max(0, px(cs.marginTop)), mb: st.mb != null ? +st.mb : Math.max(0, px(cs.marginBottom)),
+    fs: st.fs != null ? +st.fs : px(cs.fontSize), rad: st.rad != null ? +st.rad : px(cs.borderTopLeftRadius),
+    lh: st.lh != null ? +st.lh : Math.round((parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2) / (parseFloat(cs.fontSize) || 16) * 100), mt: st.mt != null ? +st.mt : Math.max(0, px(cs.marginTop)), mb: st.mb != null ? +st.mb : Math.max(0, px(cs.marginBottom)),
     pt: st.pt != null ? +st.pt : px(cs.paddingTop), pb: st.pb != null ? +st.pb : px(cs.paddingBottom),
     w: st.w != null ? +st.w : Math.min(100, Math.max(10, Math.round(el.getBoundingClientRect().width / Math.max(1, par.getBoundingClientRect().width) * 100))),
   };
@@ -838,7 +929,14 @@ function renderLay() {
   const rng = (k, label, min, max, unit) => `<label>${label} <span class="val" id="v_${k}">${cur[k]}${unit}</span>${st[k] != null ? ` <button class="lnk" data-clr="${k}">ค่าเดิม</button>` : ''}</label>
     <div class="row nowrap"><button class="btn ghost small" data-step="${k}" data-d="-1">−</button><input type="range" data-k="${k}" min="${min}" max="${max}" value="${cur[k]}" /><button class="btn ghost small" data-step="${k}" data-d="1">+</button></div>`;
   const hasOwn = pg.E.lay.has(id) || pg.blt.lay.has(id);
+  const SW = ['#1d3324', '#2f4a35', '#5bd640', '#e2fbdb', '#fefdfb', '#ffffff', '#ecebe3', '#232820', '#5f645d', '#140b75', '#e0452b'];
+  const hex = (c) => { const m = String(c).match(/\d+/g); return m && m.length >= 3 ? '#' + m.slice(0, 3).map((x) => (+x).toString(16).padStart(2, '0')).join('') : '#000000'; };
+  const col = (k, label, now) => `<label>${label}${st[k] ? ` <button class="lnk" data-clr="${k}">ค่าเดิม</button>` : ''}</label>
+    <div class="sw" data-k="${k}">${SW.map((c) => `<button data-v="${c}" style="background:${c}" class="${st[k] === c ? 'on' : ''}" title="${c}"></button>`).join('')}<input type="color" data-k="${k}" value="${st[k] || hex(now)}" title="เลือกสีเอง" /></div>`;
+  const big = /^(SECTION|HEADER|FOOTER|NAV|MAIN)$/.test(el.tagName);
   box.innerHTML = `<div class="laybox">
+    <div class="struct"><div class="row"><button class="btn small" id="stDup">⧉ ทำซ้ำกล่องนี้</button><button class="btn ghost small" id="stDel">🗑 ลบกล่องนี้</button></div>
+    <label style="margin-top:8px">เพิ่มต่อจากกล่องนี้</label><div class="row"><button class="btn ghost small" data-add="h2">+ หัวข้อ</button><button class="btn ghost small" data-add="p">+ ข้อความ</button><button class="btn ghost small" data-add="btn">+ ปุ่ม</button><label class="btn ghost small" style="margin:0">+ รูป<input type="file" id="addImg" accept="image/*" hidden /></label></div></div>
     <div class="row"><button class="btn ghost small" id="lyParent" ${blockOf(par) ? '' : 'disabled'}>⬆ เลือกกล่องที่ใหญ่ขึ้น</button><button class="btn ghost small" id="lyChild" ${firstChildBox(el) ? '' : 'disabled'}>⬇ กล่องข้างใน</button></div>
     <div class="devnote">กำลังปรับสำหรับ <b>${dev === 'm' ? '📱 มือถือ' : '🖥 หน้าจอคอม'}</b> · สลับ "${dev === 'm' ? 'คอม' : 'มือถือ'}" ด้านบนเพื่อปรับแยก</div>
     <label>ย้ายตำแหน่ง</label><div class="row"><button class="btn small" id="mvUp" ${sibBox(el, -1) ? '' : 'disabled'}>↑ เลื่อนขึ้น</button><button class="btn small" id="mvDown" ${sibBox(el, 1) ? '' : 'disabled'}>↓ เลื่อนลง</button></div>
@@ -852,18 +950,36 @@ function renderLay() {
     ${rng('w', 'ความกว้างกล่อง', 10, 100, '%')}
     <label>ตำแหน่งกล่อง</label>${seg('pos', [['', 'เดิม'], ['left', 'ชิดซ้าย'], ['center', 'กลาง'], ['right', 'ชิดขวา']])}
     <label class="check"><input type="checkbox" id="lyHide" ${st.hide ? 'checked' : ''} /> ซ่อนกล่องนี้บน${dev === 'm' ? 'มือถือ' : 'หน้าจอคอม'}</label>
+    <details class="more" ${S.moreOpen ? 'open' : ''}><summary>สีและรูปแบบ</summary>
+    ${col('col', 'สีตัวอักษร', cs.color)}
+    ${col('bg', 'สีพื้นหลังกล่อง', cs.backgroundColor)}
+    <label>ความหนาตัวอักษร</label>${seg('fw', [['', 'เดิม'], ['400', 'ปกติ'], ['600', 'หนา'], ['800', 'หนามาก']])}
+    ${rng('lh', 'ระยะห่างบรรทัด', 80, 250, '%')}
+    ${rng('rad', 'มุมโค้ง', 0, 60, 'px')}</details>
     <div class="actions"><button class="btn ghost small" id="lyUndo">↶ เลิกทำ</button><button class="btn ghost small" id="lyRedo">↷ ทำซ้ำ</button>${hasOwn ? '<button class="btn ghost small" id="lyReset">คืนค่าเดิมของกล่องนี้</button>' : ''}</div>
     <p class="hint">ทางลัด: Ctrl+Z เลิกทำ · Ctrl+Y ทำซ้ำ</p></div>`;
-  const unit = { fs: 'px', mt: 'px', mb: 'px', pt: 'px', pb: 'px', w: '%' };
+  const unit = { fs: 'px', mt: 'px', mb: 'px', pt: 'px', pb: 'px', w: '%', lh: '%', rad: 'px' };
   box.querySelectorAll('input[type=range]').forEach((r) => r.addEventListener('input', () => {
     const k = r.dataset.k; setBoxProp(pg, id, k, r.value, 'r' + id + k); $('#v_' + k).textContent = r.value + unit[k];
   }));
   box.querySelectorAll('[data-step]').forEach((b) => b.onclick = () => {
-    const k = b.dataset.step, r = box.querySelector(`input[data-k="${k}"]`); r.value = +r.value + +b.dataset.d * (k === 'fs' ? 1 : k === 'w' ? 5 : 4);
+    const k = b.dataset.step, r = box.querySelector(`input[data-k="${k}"]`); r.value = +r.value + +b.dataset.d * (k === 'fs' || k === 'rad' ? 1 : k === 'w' || k === 'lh' ? 5 : 4);
     r.dispatchEvent(new Event('input'));
   });
   box.querySelectorAll('[data-clr]').forEach((b) => b.onclick = () => { setBoxProp(pg, id, b.dataset.clr, null); renderLay(); });
   box.querySelectorAll('.seg[data-k] button').forEach((b) => b.onclick = () => { setBoxProp(pg, id, b.parentElement.dataset.k, b.dataset.v); renderLay(); });
+  box.querySelectorAll('.sw button').forEach((b) => b.onclick = () => { setBoxProp(pg, id, b.parentElement.dataset.k, b.dataset.v); renderLay(); });
+  box.querySelectorAll('.sw input[type=color]').forEach((c) => { c.oninput = () => setBoxProp(pg, id, c.dataset.k, c.value, 'c' + id + c.dataset.k); c.onchange = () => renderLay(); });
+  $('details.more', box).ontoggle = (e) => { S.moreOpen = e.target.open; };
+  $('#stDup').onclick = () => structOp('dup');
+  $('#stDel').onclick = () => big ? confirmBox('ลบทั้งส่วนนี้?', 'ทุกอย่างในส่วนนี้จะหายจากหน้าเว็บ (กด Ctrl+Z เพื่อเอาคืนได้)', 'ลบ', () => structOp('del')) : structOp('del');
+  box.querySelectorAll('[data-add]').forEach((b) => b.onclick = () => structOp(b.dataset.add));
+  $('#addImg').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const path = 'images/u/' + Date.now().toString(36) + '.webp';
+    try { setImage(path, await convertImage(f, path)); } catch (err) { return toast('เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG'); }
+    if (await structOp('img', { path }) === false) setImage(path, null);
+  };
   $('#lyHide').onchange = (e) => { setBoxProp(pg, id, 'hide', e.target.checked ? '1' : null); if (e.target.checked) toast('ซ่อนแล้ว · เปิดคืนได้ที่ "รายการที่แก้ไข" หรือ Ctrl+Z', 2600); renderLay(); };
   $('#lyParent').onclick = () => { const p = blockOf(par); if (p) { selectBlock(p); panelBox(); } };
   $('#lyChild').onclick = () => { const c = firstChildBox(el); if (c) { selectBlock(c); panelBox(); } };
@@ -890,7 +1006,7 @@ const panel = (html) => { $('#panel').innerHTML = html; };
 function panelIntro() {
   const pg = S.pages[S.cur], hidden = pg ? [...layOf(pg.blt, pg.E)].filter(([, st]) => st.d.hide || st.m.hide) : [];
   panel(`<h2>${h(pageName(S.cur))}</h2><p class="sub">คลิกอะไรก็ได้ในหน้าเว็บด้านซ้ายเพื่อแก้</p>
-  <div class="box">• <b>ข้อความ</b> คลิกแล้วพิมพ์ใหม่ทางขวา (มีช่องภาษาอังกฤษให้ด้วย)<br>• <b>ย้ายกล่อง</b> กดค้างที่กล่องแล้วลากไปวางตรงเส้นสีแดง หรือกด ↑ ↓<br>• <b>ขนาด ระยะห่าง ความกว้าง จัดซ้าย/กลาง/ขวา</b> คลิกกล่องแล้วเลื่อนแถบทางขวา<br>• <b>กล่องใหญ่ขึ้น</b> กด "⬆ เลือกกล่องที่ใหญ่ขึ้น" เพื่อย้ายทั้งส่วน<br>• <b>รูปถ่าย</b> คลิกรูปแล้วกดเปลี่ยนรูป<br>• สลับ <b>คอม/มือถือ</b> ด้านบน เพื่อจัดหน้าแยกกัน<br>• พลาด กด <b>Ctrl+Z</b></div>
+  <div class="box">• <b>ข้อความ</b> คลิกแล้วพิมพ์ใหม่ทางขวา (มีช่องภาษาอังกฤษให้ด้วย)<br>• <b>ย้ายกล่อง</b> กดค้างที่กล่องแล้วลากไปวางตรงเส้นสีแดง หรือกด ↑ ↓<br>• <b>ขนาด ระยะห่าง ความกว้าง จัดซ้าย/กลาง/ขวา</b> คลิกกล่องแล้วเลื่อนแถบทางขวา<br>• <b>กล่องใหญ่ขึ้น</b> กด "⬆ เลือกกล่องที่ใหญ่ขึ้น" เพื่อย้ายทั้งส่วน<br>• <b>รูปถ่าย</b> คลิกรูปแล้วกดเปลี่ยนรูป<br>• สลับ <b>คอม/มือถือ</b> ด้านบน เพื่อจัดหน้าแยกกัน<br>• <b>เพิ่ม/ทำซ้ำ/ลบ</b> คลิกกล่องแล้วใช้ปุ่มด้านบนของแผงขวา<br>• <b>สี</b> ทั้งเว็บที่เมนู "สีทั้งเว็บ" หรือเฉพาะกล่องที่ "สีและรูปแบบ"<br>• พลาด กด <b>Ctrl+Z</b></div>
   ${hidden.length ? `<div class="box warn"><b>กล่องที่ซ่อนไว้ในหน้านี้</b>${hidden.map(([id, st]) => `<div class="row" style="justify-content:space-between;margin-top:6px"><span>${h(boxName(pg.blt.els[id].tag))} · ซ่อนบน${st.d.hide && st.m.hide ? 'คอมและมือถือ' : st.d.hide ? 'คอม' : 'มือถือ'}</span><button class="btn ghost small" data-unhide="${id}">แสดงกลับ</button></div>`).join('')}</div>` : ''}
   <div class="box">แก้ได้หลายหน้าก่อน แล้วกด <b>เผยแพร่ขึ้นเว็บ</b> ครั้งเดียว เว็บจริงจะอัปเดตภายใน 1-2 นาที</div>`);
   document.querySelectorAll('[data-unhide]').forEach((b) => b.onclick = () => {
@@ -996,11 +1112,27 @@ function convertImage(file, path) {
 async function openTool(t) {
   S.mode = t; renderSide();
   document.querySelectorAll('.nav-item[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
+  if (t === 'theme') return toolTheme();
   if (t === 'seo') return toolSeo();
   if (t === 'replace') return toolReplace();
   if (t === 'badges') return toolBadges();
   if (t === 'changes') return toolChanges();
   if (t === 'help') return toolHelp();
+}
+async function toolTheme() {
+  const home = await loadPage('index.html'), base = home.blt.theme || {}, cur = S.theme || base;
+  panel(`<h2>สีทั้งเว็บ</h2><p class="sub">เปลี่ยนครั้งเดียว ทุกหน้าเปลี่ยนตาม ดูผลได้ทันทีทางซ้าย</p>` +
+    Object.entries(THEME).map(([k, [label, , def]]) => `<label>${h(label)}${cur[k] ? ` <button class="lnk" data-tclr="${k}">ค่าเดิม</button>` : ''}</label>
+      <div class="row nowrap"><input type="color" data-tk="${k}" value="${cur[k] || def}" style="width:60px;height:36px" /><span class="hint">${h(cur[k] || def)}</span></div>`).join('') +
+    `<p class="hint">ใช้กับปุ่ม เส้นเน้น เมนู และพื้นหลังทั้งเว็บ ส่วนสีเฉพาะกล่อง ให้คลิกกล่องแล้วเปิด "สีและรูปแบบ"</p>
+    ${S.theme != null ? '<div class="actions"><button class="btn ghost small" id="tReset">คืนสีเดิมทั้งหมด</button></div>' : ''}`);
+  const set = (k, v) => {
+    const t = { ...(S.theme || base) }; if (v) t[k] = v; else delete t[k];
+    S.theme = themeStr(t) === themeStr(base) ? null : t; liveCss(); saveDraft();
+  };
+  document.querySelectorAll('[data-tk]').forEach((c) => { c.oninput = () => { set(c.dataset.tk, c.value); c.nextElementSibling.textContent = c.value; }; c.onchange = () => toolTheme(); });
+  document.querySelectorAll('[data-tclr]').forEach((b) => b.onclick = () => { set(b.dataset.tclr, null); toolTheme(); });
+  const r = $('#tReset'); if (r) r.onclick = () => { S.theme = null; liveCss(); saveDraft(); toolTheme(); };
 }
 async function toolSeo() {
   const pg = await loadPage(S.cur);
@@ -1099,7 +1231,7 @@ async function toolChanges() {
   if (draftPending()) await loadAll();
   const ch = listChanges();
   if (!ch.length) return panel(`<h2>รายการที่แก้ไข</h2><p class="hint">ยังไม่มีการแก้ไข</p>`);
-  const label = { text: 'ข้อความ', en: 'คำแปล EN', href: 'ลิงก์', badge: 'ลบป้ายเร็วๆ นี้', meta: 'คำอธิบาย Google', metaEn: 'คำอธิบาย Google (EN)', img: 'เปลี่ยนรูป', gen: 'คำแปล EN', lay: 'จัดวางกล่อง', move: 'ย้ายตำแหน่ง' };
+  const label = { text: 'ข้อความ', en: 'คำแปล EN', href: 'ลิงก์', badge: 'ลบป้ายเร็วๆ นี้', meta: 'คำอธิบาย Google', metaEn: 'คำอธิบาย Google (EN)', img: 'เปลี่ยนรูป', gen: 'คำแปล EN', lay: 'จัดวางกล่อง', move: 'ย้ายตำแหน่ง', struct: 'โครงหน้า', theme: 'สีทั้งเว็บ' };
   panel(`<h2>รายการที่แก้ไข</h2><p class="sub">${ch.length} รายการ ยังไม่ขึ้นเว็บจนกว่าจะกดเผยแพร่</p>` +
     ch.map((c, i) => `<div class="change"><div class="what"><div class="pg">${h(c.name)} · ${label[c.kind]}</div>
       ${c.kind === 'img' ? h(c.path) : c.kind === 'badge' ? '' : c.kind === 'gen' ? h(c.k) + ' → ' + h(c.now) : `${c.old != null ? `<span class="old">${h(c.old)}</span><br>` : ''}${h(c.now)}`}</div>
@@ -1117,10 +1249,12 @@ async function toolChanges() {
     else if (c.kind === 'gen') S.globalEn.delete(c.k);
     else if (c.kind === 'lay') pg.E.lay.delete(c.id);
     else if (c.kind === 'move') pg.E.moves.splice(c.j, 1);
+    else if (c.kind === 'struct') { [pg.src, pg.blt, pg.ok] = pg.orig; pg.baked = 0; pg.E = emptyEdits(); S.selId = null; }
+    else if (c.kind === 'theme') S.theme = null;
     saveDraft(); renderFrame(true); toolChanges();
   });
   $('#clrAll').onclick = () => confirmBox('ยกเลิกการแก้ไขทั้งหมด?', 'สิ่งที่แก้ไว้และยังไม่ได้เผยแพร่จะหายทั้งหมด', 'ยกเลิกทั้งหมด', () => {
-    for (const pg of Object.values(S.pages)) pg.E = emptyEdits(); S.globalEn.clear(); for (const p of [...S.images.keys()]) setImage(p, null); S.draftRest = {};
+    for (const pg of Object.values(S.pages)) { pg.E = emptyEdits(); if (pg.baked) { [pg.src, pg.blt, pg.ok] = pg.orig; pg.baked = 0; } } S.globalEn.clear(); S.theme = null; S.bakedEn = []; S.selId = null; for (const p of [...S.images.keys()]) setImage(p, null); S.draftRest = {};
     saveDraft(); renderFrame(true); toolChanges();
   });
 }
@@ -1130,7 +1264,9 @@ function toolHelp() {
   <div class="box"><b>ภาษาอังกฤษ</b> กดปุ่ม EN ด้านบนเพื่อดูหน้าอังกฤษ ทุกข้อความไทยที่แก้ต้องมีคำแปล ถ้าลืม ระบบจะเตือนก่อนเผยแพร่</div>
   <div class="box"><b>แก้ผิด?</b> เปิด "รายการที่แก้ไข" แล้วกด ↶ ถ้าเผยแพร่ไปแล้ว ให้แก้กลับแล้วเผยแพร่อีกครั้ง ทุกครั้งที่เผยแพร่มีประวัติเก็บไว้ใน GitHub ย้อนกลับได้</div>
   <div class="box"><b>จัดหน้า</b> คลิกกล่องใดก็ได้ แล้วปรับขนาดตัวอักษร ระยะห่าง ความกว้าง จัดซ้าย/กลาง/ขวา ซ่อน หรือกดค้างแล้วลากไปวางที่อื่น คอมกับมือถือปรับแยกกันได้ (สลับที่ปุ่มด้านบน)</div>
-  <div class="box"><b>แก้ไม่ได้ในหน้านี้</b> เพิ่มหน้าใหม่ เพิ่มส่วนใหม่ เปลี่ยนวิดีโอ เปลี่ยนสีและฟอนต์ ส่วนเหล่านี้ให้ Claude ทำให้</div>
+  <div class="box"><b>เพิ่ม ทำซ้ำ ลบ</b> คลิกกล่อง แล้วกด ⧉ ทำซ้ำ (เช่น เพิ่มการ์ดอีกใบ) 🗑 ลบ หรือ + หัวข้อ/ข้อความ/ปุ่ม/รูป ของใหม่จะไปอยู่ต่อจากกล่องที่เลือก แล้วคลิกแก้ข้อความได้เลย</div>
+  <div class="box"><b>สี</b> สีทั้งเว็บ: เมนูซ้าย "สีทั้งเว็บ" · สีเฉพาะกล่อง: คลิกกล่อง แล้วเปิด "สีและรูปแบบ" (สีตัวอักษร พื้นหลัง ตัวหนา ระยะบรรทัด มุมโค้ง)</div>
+  <div class="box"><b>แก้ไม่ได้ในหน้านี้</b> เพิ่มหน้าใหม่ เปลี่ยนวิดีโอ เปลี่ยนฟอนต์ ส่วนเหล่านี้ให้ Claude ทำให้</div>
   <div class="box">การแก้ไขที่ยังไม่เผยแพร่จะถูกเก็บไว้ในเครื่องนี้ ปิดหน้าแล้วเปิดใหม่ก็ยังอยู่ (ยกเว้นรูปที่เปลี่ยน ต้องเลือกใหม่)</div>`);
 }
 
@@ -1170,7 +1306,7 @@ async function publish() {
   for (const [p] of PAGES) {
     const pg = S.pages[p]; if (!pg.ok) continue;
     const thai = renderPage(pg.blt, pg.E);
-    if (pg.E.text.size || pg.E.href.size || pg.E.badge.size || pg.E.style.size || hasLay(pg.E) || pg.E.meta != null) { srcFiles[CFG.prefix + p] = renderPage(pg.src, pg.E); bltFiles[p] = thai; }
+    if (pg.baked || themeDirty(pg.blt) || pg.E.text.size || pg.E.href.size || pg.E.badge.size || pg.E.style.size || hasLay(pg.E) || pg.E.meta != null) { srcFiles[CFG.prefix + p] = renderPage(pg.src, pg.E); bltFiles[p] = thai; }
     bltFiles['en/' + p] = buildEn(thai, p, D, new Map());
   }
   const dictStr = JSON.stringify(D, null, 1);
@@ -1189,7 +1325,7 @@ async function publishBuilt() {
   S.retryBlt = null;
   localStorage.removeItem('nx-draft');
   for (const p of [...S.images.keys()]) setImage(p, null);
-  S.pages = {}; S.globalEn = new Map(); S.draftRest = {};
+  S.pages = {}; S.globalEn = new Map(); S.draftRest = {}; S.theme = null; S.bakedEn = [];
   S.srcSha = await headSha(CFG.src); S.bltSha = await headSha(CFG.blt);
   S.dict = JSON.parse(await getFile(CFG.src, CFG.prefix + 'i18n/en.json', S.srcSha));
   $('#modalRoot').innerHTML = '';
