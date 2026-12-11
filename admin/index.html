@@ -11,7 +11,7 @@
   --sand-1:#e8e6e1;--sand-2:#f2efea;--sand-5:#e1dfd3;--cream:#fefdfb;--nav-cream:#edebe1;
   --ink:#0a260d;--ink-2:#1d3324;--muted:#5b6b5c;--btn:#2f4a35;--btn-h:#183129;
   --green-100:#dfe6db;--green-300:#8ca97f;--accent:#5bd640;--danger:#b4412f;--warn:#a5741b;
-  --serif:'Fraunces','Plex Thai',Georgia,serif;--sans:'Inter','Plex Thai',Arial,sans-serif;
+  --serif:'Plex Thai',Tahoma,sans-serif;--sans:'Plex Thai',Tahoma,sans-serif;
   --r:16px;--shadow:0 8px 28px rgba(6,22,2,.12);
 }
 *{box-sizing:border-box}
@@ -108,6 +108,43 @@ details.more{margin-top:10px}details.more summary{cursor:pointer;font-weight:600
 .devnote{margin-top:12px;background:#eef3ea;border-radius:10px;padding:8px 12px;font-size:13px}
 label.check{display:flex;gap:8px;align-items:center;font-weight:500}
 @media (max-width:1100px){.main{grid-template-columns:1fr;grid-template-rows:auto 70vh auto}.side{max-height:200px}}
+/* ---------- phone: preview fills the screen, menu + edit panel are bottom sheets ---------- */
+.m-only{display:none!important}
+.sheet-bar{display:none}
+@media (max-width:760px){
+  .m-only{display:inline-flex!important}
+  .d-only{display:none!important}
+  body{font-size:16px}
+  #app{height:100dvh}
+  .top{margin:6px 8px 0;padding:6px 8px;gap:6px;border-radius:14px}
+  .top .brand b,.top .brand .pill{display:none}
+  .top .brand img{width:28px;height:28px}
+  .top .btn{padding:8px 12px;font-size:14px}
+  .top .btn.small{padding:7px 10px;font-size:13px}
+  .main{display:block;padding:6px 8px 8px;min-height:0;position:relative}
+  .stage{height:100%}
+  .stage-bar{padding:6px 8px;gap:6px}
+  .stage-bar .grow{font-size:12px}
+  .side,.panel{position:fixed;left:0;right:0;bottom:0;z-index:40;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(6,22,2,.25);transform:translateY(105%);transition:transform .22s ease;overscroll-behavior:contain}
+  .side{max-height:75dvh;padding:0 10px 18px}
+  .panel{height:56dvh;padding:0 16px 24px}
+  .panel.tall{height:88dvh}
+  body.m-side .side,body.m-panel .panel{transform:none}
+  .sheet-bar{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:2;background:var(--cream);padding:10px 0 8px;margin-bottom:4px}
+  .sheet-bar::before{content:'';position:absolute;left:50%;top:4px;width:40px;height:4px;border-radius:2px;background:rgba(10,38,13,.2);transform:translateX(-50%)}
+  .sheet-bar b{flex:1;font-size:14px;color:var(--muted);font-weight:600}
+  .nav-item{padding:12px 14px;font-size:16px}
+  .btn.small{padding:9px 14px;font-size:14px}
+  input[type=text],input[type=password],input[type=search],textarea,select{font-size:16px}
+  input[type=range]{height:32px}
+  .sw button{width:32px;height:32px}
+  .modal .card{padding:22px}
+  .toast{bottom:calc(16px + env(safe-area-inset-bottom))}
+  #login .card{padding:24px 20px}
+  #login h1{font-size:24px}
+}
+.scrim{display:none}
+@media (max-width:760px){body.m-side .scrim,body.m-panel.m-scrim .scrim{display:block;position:fixed;inset:0;z-index:39;background:rgba(6,22,2,.25)}}
 </style>
 </head>
 <body>
@@ -137,10 +174,11 @@ label.check{display:flex;gap:8px;align-items:center;font-weight:500}
 <section id="app" class="hidden">
   <header class="top">
     <div class="brand"><img data-logo alt="" /><b>Nimitr Safety</b> <span class="pill">ผู้ดูแลเว็บไซต์</span></div>
+    <button class="btn ghost small m-only" id="btnSide" aria-label="เปิดเมนูหน้าและเครื่องมือ">☰ หน้า</button>
     <div class="grow"></div>
-    <a class="btn ghost small" id="viewLive" target="_blank" rel="noopener">ดูเว็บจริง ↗</a>
-    <button class="btn ghost small" id="btnChanges">การแก้ไข <span class="badge" id="nChanges">0</span></button>
-    <button class="btn accent" id="btnPublish" disabled>เผยแพร่ขึ้นเว็บ</button>
+    <a class="btn ghost small d-only" id="viewLive" target="_blank" rel="noopener">ดูเว็บจริง ↗</a>
+    <button class="btn ghost small" id="btnChanges"><span class="d-only">การแก้ไข</span><span class="m-only">แก้</span> <span class="badge" id="nChanges">0</span></button>
+    <button class="btn accent" id="btnPublish" disabled>เผยแพร่<span class="d-only">ขึ้นเว็บ</span></button>
     <button class="btn ghost small" id="btnLogout" title="ออกจากระบบ">ออก</button>
   </header>
   <div class="main">
@@ -148,7 +186,6 @@ label.check{display:flex;gap:8px;align-items:center;font-weight:500}
     <div class="stage card">
       <div class="stage-bar">
         <div class="grow" id="stageTitle"></div>
-        <div class="seg" id="langSeg"><button data-l="th" class="on">ไทย</button><button data-l="en">EN</button></div>
         <div class="seg" id="devSeg"><button data-d="desk" class="on">คอม</button><button data-d="mobile">มือถือ</button></div>
       </div>
       <div class="frame-wrap" id="frameWrap">
@@ -158,6 +195,7 @@ label.check{display:flex;gap:8px;align-items:center;font-weight:500}
     </div>
     <aside class="panel card" id="panel"></aside>
   </div>
+  <div class="scrim" id="scrim"></div>
 </section>
 
 <div id="modalRoot"></div>
@@ -168,9 +206,8 @@ label.check{display:flex;gap:8px;align-items:center;font-weight:500}
    Nimitr Safety site admin
    Thai HTML in nimitr-camera/website is the source; nimitrsafety.com
    holds the built site. Edits are applied to both by text-segment rank
-   (the two files have the same text segments), English pages are
-   regenerated in the browser with the same rules as i18n/build-en.mjs,
-   and each publish is one commit per repository via the GitHub API.
+   (the two files have the same text segments), and each publish is
+   one commit per repository via the GitHub API. The site is Thai only.
    ===================================================================== */
 const Q = new URLSearchParams(location.search);
 const CFG = {
@@ -231,7 +268,7 @@ const S = {
 };
 const emptyEdits = () => ({ text: new Map(), en: new Map(), href: new Map(), badge: new Set(), style: new Map(), lay: new Map(), moves: [], meta: null, metaEn: null });
 const serE = (E) => ({ text: [...E.text], en: [...E.en], href: [...E.href], badge: [...E.badge], style: [...E.style], lay: [...E.lay], moves: E.moves.slice(), meta: E.meta, metaEn: E.metaEn });
-const deE = (d) => ({ text: new Map(d.text), en: new Map(d.en), href: new Map(d.href), badge: new Set(d.badge), style: new Map(d.style || []), lay: new Map(d.lay || []), moves: d.moves || [], meta: d.meta, metaEn: d.metaEn });
+const deE = (d) => ({ text: new Map(d.text), en: new Map(), href: new Map(d.href), badge: new Set(d.badge), style: new Map(d.style || []), lay: new Map(d.lay || []), moves: d.moves || [], meta: d.meta, metaEn: null });
 /* style per text block: {align, size}; written as inline style on the element that holds the text */
 function setStyle(tag, st) {
   const m = tag.match(/\sstyle="([^"]*)"/i);
@@ -449,7 +486,6 @@ function bake(pg, op) {
   const ns = parse(a.html), nb = parse(b.html);
   if (!sameShape(ns, nb)) { toast('ทำกับกล่องนี้ไม่ได้ ลองเลือกกล่องที่ใหญ่ขึ้น'); return null; }
   pushUndo();
-  for (const [r, en] of pg.E.en) { const k = rawAt(pg, r); if (THAI.test(k) && en.trim()) S.bakedEn.push([k, en]); }
   const metaEn = pg.E.metaEn;
   pg.src = ns; pg.blt = nb; pg.E = emptyEdits(); pg.E.metaEn = metaEn; pg.baked = (pg.baked || 0) + 1;
   saveDraft();
@@ -489,21 +525,10 @@ function isBadge(pg, r) {
   const i = pg.blt.tx[r], P = pg.blt.parts;
   return /class="[^"]*\bsoon-badge\b/.test(P[i - 1] || '') && P[i + 1] === '</span>';
 }
-/* line breaks typed in a text box are stored as <br> (each line is its own text for the English dictionary) */
+/* line breaks typed in a text box are stored as <br> */
 const textLines = (v) => v.split('\n').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
 const textToRaw = (v) => textLines(v).map(escText).join('<br>');
 const rawToText = (raw) => raw.split('<br>').map(decode).join('\n');
-function enFor(pg, r) {
-  if (pg.E.en.has(r)) return pg.E.en.get(r);
-  const k = rawAt(pg, r); if (S.globalEn.has(k)) return S.globalEn.get(k);
-  if (k.includes('<br>')) {
-    const parts = k.split('<br>').map((x) => (x in S.dict ? decode(S.dict[x]) : ''));
-    if (parts.some(Boolean)) return parts.join('\n');
-    const whole = norm(k.split('<br>').join(' '));
-    return whole in S.dict ? decode(S.dict[whole]) : '';
-  }
-  return k in S.dict ? decode(S.dict[k]) : (S.dict[origRaw(pg, r)] != null ? decode(S.dict[origRaw(pg, r)]) : '');
-}
 function applyEdits(doc, E, noLay) {
   const P = doc.parts.slice();
   for (const [r, raw] of E.text) { const i = doc.tx[r], o = P[i]; P[i] = o.match(/^\s*/)[0] + raw + o.match(/\s*$/)[0]; }
@@ -524,58 +549,6 @@ function applyEdits(doc, E, noLay) {
 const hasLay = (E) => E.lay.size || E.moves.length;
 const hasEdits = (pg) => pg.baked || pg.E.text.size || pg.E.en.size || pg.E.href.size || pg.E.badge.size || pg.E.style.size || hasLay(pg.E) || pg.E.meta != null || pg.E.metaEn != null;
 
-/* ---------- English page builder (same rules as i18n/build-en.mjs) ---------- */
-function buildEn(html, page, DICT, missing) {
-  const ATTRS = ['alt', 'title', 'placeholder', 'aria-label', 'content'];
-  const trText = (s) => {
-    const k = norm(s); if (!k || !THAI.test(k)) return s;
-    const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0];
-    if (k in DICT) return lead + DICT[k] + trail;
-    if (!missing.has(k)) missing.set(k, page); return s;
-  };
-  const LINK = /(href=")\/((?:products\/)?[\w-]+\.html(?:#[\w-]*)?|#[\w-]*|)"/g;
-  const convertTag = (tag) => {
-    for (const a of ATTRS) tag = tag.replace(new RegExp(`(\\s${a}=")([^"]*)(")`, 'g'), (m, p1, v, p3) => {
-      if (!THAI.test(v)) return m; const k = norm(unescAttr(v));
-      if (k in DICT) return p1 + escAttr(DICT[k]) + p3; if (!missing.has(k)) missing.set(k, page); return m;
-    });
-    return tag.replace(LINK, (m, p1, rest) => `${p1}/en/${rest}"`);
-  };
-  const path = page === 'index.html' ? '' : page;
-  html = html.replace('<html lang="th">', '<html lang="en">');
-  const out = html.split(SPLIT).map((p, i) => {
-    if (i % 2 === 0) return trText(p);
-    if (p.startsWith('<!--')) return THAI.test(p) ? '' : p;
-    if (p.startsWith('<script') || p.startsWith('<style')) return p;
-    if (p.startsWith('<svg')) return p.replace(/>([^<]*[฀-๿][^<]*)</g, (m, t) => `>${trText(t)}<`);
-    return convertTag(p);
-  }).join('').replace(/<div class="lang-switch"[\s\S]*?<\/div>/g, `<div class="lang-switch" role="group" aria-label="Language"><a href="/${path}" lang="th" hreflang="th">TH</a><span aria-current="true">EN</span></div>`);
-  // en/ pages sit one folder deeper than the Thai page
-  return out.replace(/((?:src|href|poster)=")(\.\/|\.\.\/)/g, (m, a, r) => a + (r === './' ? '../' : '../../'));
-}
-function putEn(D, k, en) {
-  if (!k.includes('<br>')) { D[k] = escText(norm(en)); return; }
-  const th = k.split('<br>'), el = textLines(en);
-  th.forEach((t, i) => {
-    if (!THAI.test(t)) return;
-    const v = i < el.length ? (i === th.length - 1 ? el.slice(i).join(' ') : el[i]) : '';
-    if (v || !(t in D)) D[t] = escText(v);
-  });
-}
-function dictWithEdits() {
-  const D = { ...S.dict };
-  for (const [k, en] of S.bakedEn) putEn(D, k, en);
-  for (const pg of Object.values(S.pages)) {
-    for (const [r, en] of pg.E.en) { const k = rawAt(pg, r); if (THAI.test(k) && en.trim()) putEn(D, k, en); }
-    // only line breaks added: keep the old translation
-    for (const [r, raw] of pg.E.text) if (raw.includes('<br>') && !pg.E.en.has(r)) { const w = norm(raw.split('<br>').join(' ')); if (w in S.dict) putEn(D, raw, decode(S.dict[w])); }
-    if (pg.E.metaEn != null && pg.E.metaEn.trim()) { const k = norm(metaAt(pg)); if (THAI.test(k)) D[k] = norm(pg.E.metaEn); }
-  }
-  // values from the "missing" step may be used in text or in attributes, so keep them free of markup
-  for (const [k, en] of S.globalEn) if (en.trim()) D[k] = norm(en).replace(/[<>]/g, '');
-  return D;
-}
-
 /* ---------- draft (survives a page reload) ---------- */
 function saveDraft() {
   const pages = {};
@@ -589,7 +562,7 @@ function loadDraft() {
   try {
     const d = JSON.parse(localStorage.getItem('nx-draft') || 'null');
     if (!d || d.srcSha !== S.srcSha || d.bltSha !== S.bltSha) { localStorage.removeItem('nx-draft'); return; }
-    S.draftRest = d.pages || {}; S.globalEn = new Map(d.globalEn || []); S.theme = d.theme || null; S.bakedEn = d.bakedEn || [];
+    S.draftRest = d.pages || {}; S.globalEn = new Map(); S.theme = d.theme || null; S.bakedEn = [];
   } catch (e) {}
 }
 function restoreDraftFor(pg) {
@@ -607,17 +580,14 @@ function listChanges() {
     const pg = S.pages[p]; if (!pg) continue;
     if (pg.baked) out.push({ p, name, kind: 'struct', now: `เพิ่ม/ทำซ้ำ/ลบกล่อง ${pg.baked} ครั้ง (กด ↶ = คืนหน้านี้เป็นแบบเดิมทั้งหน้า)` });
     for (const [r, raw] of pg.E.text) out.push({ p, name, kind: 'text', r, old: decode(origRaw(pg, r)), now: rawToText(raw) });
-    for (const [r, en] of pg.E.en) if (!pg.E.text.has(r)) out.push({ p, name, kind: 'en', r, old: enFor({ ...pg, E: emptyEdits() }, r), now: en });
     for (const [k, v] of pg.E.href) out.push({ p, name, kind: 'href', k, old: getAttr(pg.blt.parts[pg.blt.as[k]], 'href'), now: v });
     for (const r of pg.E.badge) out.push({ p, name, kind: 'badge', r });
     if (pg.E.meta != null) out.push({ p, name, kind: 'meta', old: getAttr(pg.blt.parts[pg.blt.metaAt], 'content'), now: pg.E.meta });
-    if (pg.E.metaEn != null) out.push({ p, name, kind: 'metaEn', now: pg.E.metaEn });
     for (const [id] of pg.E.lay) out.push({ p, name, kind: 'lay', id, now: boxName(pg.blt.els[id].tag) });
     pg.E.moves.forEach((m, j) => out.push({ p, name, kind: 'move', j, now: boxName(pg.blt.els[m[0]].tag) }));
   }
   if (S.theme != null) out.push({ kind: 'theme', name: 'ทั้งเว็บ', now: Object.entries(S.theme).map(([k, v]) => THEME[k][0] + ' ' + v).join(', ') || 'สีเดิม' });
   for (const [path] of S.images) out.push({ kind: 'img', path, name: 'รูปภาพ' });
-  for (const [k, en] of S.globalEn) out.push({ kind: 'gen', k, now: en, name: 'คำแปล' });
   return out;
 }
 function updateCounts() {
@@ -640,7 +610,6 @@ async function login(tok, remember) {
     await gh('GET', '/user');
     try { S.srcSha = await headSha(CFG.src); } catch (e) { throw new Error('กุญแจนี้ยังไม่ได้เลือก repo nimitr-camera (ขั้นที่ 2)'); }
     try { S.bltSha = await headSha(CFG.blt); } catch (e) { throw new Error('กุญแจนี้ยังไม่ได้เลือก repo nimitrsafety.com (ขั้นที่ 2)'); }
-    S.dict = JSON.parse(await getFile(CFG.src, CFG.prefix + 'i18n/en.json', S.srcSha));
     (remember ? localStorage : sessionStorage).setItem('nx-token', TOKEN);
     loadDraft();
     $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
@@ -692,13 +661,9 @@ function previewHtml(pg) {
     return p;
   });
   let html = finalize(B, P2, pg.E).split(SPLIT);
-  if (S.lang === 'en') {
-    // English preview: translate the edited Thai page with the edited dictionary
-    const miss = new Map(); html = buildEn(html.join(''), pg.p, dictWithEdits(), miss).split(SPLIT); S.enMissing = miss;
-  }
   const dir = pg.p.includes('/') ? pg.p.slice(0, pg.p.lastIndexOf('/') + 1) : '';
-  const base = CFG.site + (S.lang === 'en' ? 'en/' : '') + dir;
-  const inject = `<base href="${base}"><style>nx-t{display:contents}#nx-ov,#nx-sel,#nx-drop,#nx-tag{position:fixed;pointer-events:none;z-index:2147483647;border-radius:4px;display:none}#nx-ov{outline:2px dashed #5bd640;background:rgba(91,214,64,.08)}#nx-sel{outline:3px solid #2f4a35;background:rgba(91,214,64,.12)}#nx-drop{background:#e0452b;box-shadow:0 0 0 2px #fff;border-radius:3px}#nx-tag{background:#2f4a35;color:#fff;font:600 12px/1 'Inter',Arial,sans-serif;padding:5px 8px;border-radius:6px;white-space:nowrap}.nx-dragging{opacity:.35!important}*{cursor:pointer!important}html.nx-drag *{cursor:grabbing!important}.cookie-banner{display:none!important}</style><style id="nx-live">${layCss(layOf(B, pg.E), (id) => `[data-nx-e="${id}"]`, themeFor(B))}</style>`;
+  const base = CFG.site + dir;
+  const inject = `<base href="${base}"><style>nx-t{display:contents}#nx-ov,#nx-sel,#nx-drop,#nx-tag{position:fixed;pointer-events:none;z-index:2147483647;border-radius:4px;display:none}#nx-ov{outline:2px dashed #5bd640;background:rgba(91,214,64,.08)}#nx-sel{outline:3px solid #2f4a35;background:rgba(91,214,64,.12)}#nx-drop{background:#e0452b;box-shadow:0 0 0 2px #fff;border-radius:3px}#nx-tag{background:#2f4a35;color:#fff;font:600 12px/1 'Plex Thai',Tahoma,sans-serif;padding:5px 8px;border-radius:6px;white-space:nowrap}.nx-dragging{opacity:.35!important}*{cursor:pointer!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}html.nx-drag *{cursor:grabbing!important}.cookie-banner{display:none!important}</style><style id="nx-live">${layCss(layOf(B, pg.E), (id) => `[data-nx-e="${id}"]`, themeFor(B))}</style>`;
   const out = html.join('');
   return out.replace(/<head(\s[^>]*)?>/i, (m) => m + inject);
 }
@@ -757,7 +722,7 @@ function wireFrame() {
   let down = null, drag = null, swallowClick = false;
   doc.addEventListener('dragstart', (e) => e.preventDefault(), true);
   doc.addEventListener('mousedown', (e) => {
-    if (e.button !== 0 || S.lang === 'en') return;
+    if (e.button !== 0) return;
     e.preventDefault();
     down = { x: e.clientX, y: e.clientY, block: blockOf(e.target) };
   }, true);
@@ -782,13 +747,48 @@ function wireFrame() {
     }
     down = null; drag = null;
   }, true);
+  // phones: press and hold half a second on a box, then drag it (a quick swipe still scrolls)
+  let lp = null;
+  const endDrag = () => {
+    drag.el.classList.remove('nx-dragging'); doc.documentElement.classList.remove('nx-drag'); drop.style.display = 'none';
+    if (drag.to) moveBox(drag.el, drag.to.el, drag.to.where);
+  };
+  doc.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { if (lp) clearTimeout(lp.timer); lp = null; return; }
+    const t = e.touches[0];
+    lp = { x: t.clientX, y: t.clientY };
+    lp.timer = setTimeout(() => {
+      if (!lp) return;
+      const blk = blockOf(doc.elementFromPoint(lp.x, lp.y));
+      const el = S.selBlock && S.selBlock.isConnected && blk && S.selBlock.contains(blk) ? S.selBlock : blk;
+      if (!el) return;
+      drag = { el, touch: true }; el.classList.add('nx-dragging'); doc.documentElement.classList.add('nx-drag');
+      if (navigator.vibrate) navigator.vibrate(15);
+    }, 450);
+  }, { passive: true, capture: true });
+  doc.addEventListener('touchmove', (e) => {
+    const t = e.touches[0];
+    if (drag && drag.touch) {
+      e.preventDefault();
+      const vh = doc.defaultView.innerHeight;
+      if (t.clientY < 60) doc.defaultView.scrollBy(0, -24); else if (t.clientY > vh - 60) doc.defaultView.scrollBy(0, 24);
+      drag.to = dropTarget(doc, drag.el, t.clientX, t.clientY, drop); return;
+    }
+    if (lp && Math.hypot(t.clientX - lp.x, t.clientY - lp.y) > 8) { clearTimeout(lp.timer); lp = null; }
+  }, { passive: false, capture: true });
+  const endTouch = () => {
+    if (lp) { clearTimeout(lp.timer); lp = null; }
+    if (drag && drag.touch) { endDrag(); drag = null; swallowClick = true; setTimeout(() => (swallowClick = false), 450); }
+  };
+  doc.addEventListener('touchend', endTouch, true);
+  doc.addEventListener('touchcancel', endTouch, true);
+  doc.addEventListener('contextmenu', (e) => e.preventDefault(), true);
   doc.addEventListener('keydown', undoKeys, true);
   doc.addEventListener('scroll', () => { ov.style.display = 'none'; markSel(); }, true);
   doc.addEventListener('submit', (e) => e.preventDefault(), true);
   doc.addEventListener('click', (e) => {
     e.preventDefault(); e.stopPropagation();
     if (swallowClick) return;
-    if (S.lang === 'en') return toast('ตัวอย่างภาษาอังกฤษดูได้อย่างเดียว ให้คลิกแก้ที่หน้าไทย แล้วกรอกคำแปลในช่อง English');
     const t = textHit(doc, e.clientX, e.clientY);
     if (t) { selectBlock(blockOf(t)); editText(+t.dataset.i, t); return renderLay(); }
     const im = imgHit(doc, e.clientX, e.clientY);
@@ -822,10 +822,10 @@ function markSel() {
   if (!el || !el.isConnected) { sel.style.display = 'none'; tg.style.display = 'none'; return; }
   const b = el.getBoundingClientRect();
   Object.assign(sel.style, { display: 'block', left: b.left - 2 + 'px', top: b.top - 2 + 'px', width: b.width + 4 + 'px', height: b.height + 4 + 'px' });
-  tg.textContent = boxName(el.tagName) + ' · กดค้างแล้วลากเพื่อย้าย';
+  tg.textContent = boxName(el.tagName) + (isPhone() ? ' · แตะค้างแล้วลากเพื่อย้าย' : ' · กดค้างแล้วลากเพื่อย้าย');
   Object.assign(tg.style, { display: 'block', left: Math.max(4, b.left - 2) + 'px', top: (b.top > 30 ? b.top - 26 : b.bottom + 6) + 'px' });
 }
-function selectBlock(el) { S.selBlock = el; S.selId = el ? +el.dataset.nxE : null; S.selEl = el; markSel(); }
+function selectBlock(el) { S.selBlock = el; S.selId = el ? +el.dataset.nxE : null; S.selEl = el; markSel(); setTimeout(revealSel, 30); }
 // where a dragged box would land: next to a box under the pointer (a sibling of the dragged box when there is one)
 function dropTarget(doc, dragEl, x, y, line) {
   let deepest = null, pick = null;
@@ -990,7 +990,7 @@ function firstChildBox(el) { for (const c of el.querySelectorAll('[data-nx-e]'))
 async function openPage(p) {
   S.cur = p; S.mode = 'page'; S.selEl = null; S.selBlock = null; S.selId = null;
   $('#stageTitle').textContent = pageName(p) + '  ·  ' + CFG.site.replace(/^https?:\/\//, '') + (p === 'index.html' ? '' : p);
-  $('#viewLive').href = CFG.site + (S.lang === 'en' ? 'en/' : '') + (p === 'index.html' ? '' : p);
+  $('#viewLive').href = CFG.site + (p === 'index.html' ? '' : p);
   $('#frameLoading').classList.remove('hidden');
   renderSide();
   let pg;
@@ -1000,13 +1000,21 @@ async function openPage(p) {
 }
 
 /* ---------- panels ---------- */
-const panel = (html) => { $('#panel').innerHTML = html; };
+const isPhone = () => window.matchMedia('(max-width:760px)').matches;
+const SHEET_BAR = '<div class="sheet-bar"><b>แก้ไข</b><button class="btn ghost small" data-sheet="tall">ขยาย</button><button class="btn ghost small" data-sheet="close">ปิด</button></div>';
+const panel = (html, intro) => {
+  $('#panel').innerHTML = SHEET_BAR + html; $('#panel').scrollTop = 0;
+  if (!isPhone()) return;
+  document.body.classList.remove('m-side');
+  document.body.classList.toggle('m-panel', !intro);
+};
+function closeSheets() { document.body.classList.remove('m-side', 'm-panel', 'm-scrim'); $('#panel').classList.remove('tall'); }
 function panelIntro() {
   const pg = S.pages[S.cur], hidden = pg ? [...layOf(pg.blt, pg.E)].filter(([, st]) => st.d.hide || st.m.hide) : [];
-  panel(`<h2>${h(pageName(S.cur))}</h2><p class="sub">คลิกอะไรก็ได้ในหน้าเว็บด้านซ้ายเพื่อแก้</p>
-  <div class="box">• <b>ข้อความ</b> คลิกแล้วพิมพ์ใหม่ทางขวา (มีช่องภาษาอังกฤษให้ด้วย)<br>• <b>ย้ายกล่อง</b> กดค้างที่กล่องแล้วลากไปวางตรงเส้นสีแดง หรือกด ↑ ↓<br>• <b>ขนาด ระยะห่าง ความกว้าง จัดซ้าย/กลาง/ขวา</b> คลิกกล่องแล้วเลื่อนแถบทางขวา<br>• <b>กล่องใหญ่ขึ้น</b> กด "⬆ เลือกกล่องที่ใหญ่ขึ้น" เพื่อย้ายทั้งส่วน<br>• <b>รูปถ่าย</b> คลิกรูปแล้วกดเปลี่ยนรูป<br>• สลับ <b>คอม/มือถือ</b> ด้านบน เพื่อจัดหน้าแยกกัน<br>• <b>เพิ่ม/ทำซ้ำ/ลบ</b> คลิกกล่องแล้วใช้ปุ่มด้านบนของแผงขวา<br>• <b>สี</b> ทั้งเว็บที่เมนู "สีทั้งเว็บ" หรือเฉพาะกล่องที่ "สีและรูปแบบ"<br>• พลาด กด <b>Ctrl+Z</b></div>
+  panel(`<h2>${h(pageName(S.cur))}</h2><p class="sub">คลิกหรือแตะอะไรก็ได้ในหน้าเว็บเพื่อแก้</p>
+  <div class="box">• <b>ข้อความ</b> คลิกแล้วพิมพ์ใหม่ในแผงแก้ไข<br>• <b>ย้ายกล่อง</b> กดค้างที่กล่องแล้วลากไปวางตรงเส้นสีแดง (มือถือ: แตะค้างครึ่งวินาทีแล้วลาก) หรือกด ↑ ↓<br>• <b>ขนาด ระยะห่าง ความกว้าง จัดซ้าย/กลาง/ขวา</b> คลิกกล่องแล้วเลื่อนแถบทางขวา<br>• <b>กล่องใหญ่ขึ้น</b> กด "⬆ เลือกกล่องที่ใหญ่ขึ้น" เพื่อย้ายทั้งส่วน<br>• <b>รูปถ่าย</b> คลิกรูปแล้วกดเปลี่ยนรูป<br>• สลับ <b>คอม/มือถือ</b> ด้านบน เพื่อจัดหน้าแยกกัน<br>• <b>เพิ่ม/ทำซ้ำ/ลบ</b> คลิกกล่องแล้วใช้ปุ่มด้านบนของแผงขวา<br>• <b>สี</b> ทั้งเว็บที่เมนู "สีทั้งเว็บ" หรือเฉพาะกล่องที่ "สีและรูปแบบ"<br>• พลาด กด <b>Ctrl+Z</b></div>
   ${hidden.length ? `<div class="box warn"><b>กล่องที่ซ่อนไว้ในหน้านี้</b>${hidden.map(([id, st]) => `<div class="row" style="justify-content:space-between;margin-top:6px"><span>${h(boxName(pg.blt.els[id].tag))} · ซ่อนบน${st.d.hide && st.m.hide ? 'คอมและมือถือ' : st.d.hide ? 'คอม' : 'มือถือ'}</span><button class="btn ghost small" data-unhide="${id}">แสดงกลับ</button></div>`).join('')}</div>` : ''}
-  <div class="box">แก้ได้หลายหน้าก่อน แล้วกด <b>เผยแพร่ขึ้นเว็บ</b> ครั้งเดียว เว็บจริงจะอัปเดตภายใน 1-2 นาที</div>`);
+  <div class="box">แก้ได้หลายหน้าก่อน แล้วกด <b>เผยแพร่ขึ้นเว็บ</b> ครั้งเดียว เว็บจริงจะอัปเดตภายใน 1-2 นาที</div>`, true);
   document.querySelectorAll('[data-unhide]').forEach((b) => b.onclick = () => {
     const id = +b.dataset.unhide, st = boxState(pg, id); pushUndo(); delete st.d.hide; delete st.m.hide;
     pg.E.lay.set(id, st); liveCss(); saveDraft(); panelIntro();
@@ -1024,45 +1032,35 @@ function editText(r, el) {
   const pg = S.pages[S.cur], orig = decode(origRaw(pg, r)), now = rawToText(rawAt(pg, r));
   const a = el.closest('a[data-nx-a]'), k = a ? +a.dataset.nxA : null;
   const badge = isBadge(pg, r);
-  const thaiNow = THAI.test(now), en = enFor(pg, r);
-  const changedTh = pg.E.text.has(r), staleEn = changedTh && !pg.E.en.has(r) && thaiNow;
+  const changedTh = pg.E.text.has(r);
   const same = pg.blt.tx.filter((i, rr) => rr !== r && norm(pg.blt.parts[i]) === origRaw(pg, r)).length;
   panel(`<h2>แก้${h(tagName(el))}</h2><p class="sub">${h(pageName(S.cur))}</p>
     ${badge ? `<div class="box">นี่คือป้าย "เร็วๆ นี้" ถ้าสินค้านี้เปิดขายแล้ว กดลบป้ายได้เลย<div class="actions"><button class="btn small" id="rmBadge">ลบป้ายนี้</button><button class="btn ghost small" id="goBadges">จัดการป้ายทุกหน้า</button></div></div>` : ''}
-    <label for="th">ภาษาไทย</label><textarea id="th" rows="3">${h(now)}</textarea><p class="hint">กด Enter เพื่อขึ้นบรรทัดใหม่</p>
-    <div id="enWrap" class="${thaiNow ? '' : 'hidden'}"><label for="en">English</label><textarea id="en" rows="3">${h(en)}</textarea>
-    <p class="hint" id="enHint">${staleEn ? '⚠ แก้ภาษาไทยแล้ว อย่าลืมแก้คำแปลให้ตรงกัน' : 'หน้า /en/ จะใช้คำแปลนี้'}</p></div>
+    <label for="th">ข้อความ</label><textarea id="th" rows="3">${h(now)}</textarea><p class="hint" id="thHint">กด Enter เพื่อขึ้นบรรทัดใหม่</p>
     ${k != null ? `<label for="href">ลิงก์ของปุ่ม/ลิงก์นี้</label><input id="href" type="text" value="${h(hrefAt(pg, k))}" spellcheck="false" />
       <p class="hint">เช่น <span class="kbd">/company.html#contact</span> <span class="kbd">tel:0801456391</span> <span class="kbd">https://line.me/ti/p/~ไอดี</span></p>` : ''}
     ${same ? `<p class="hint">ข้อความเดียวกันนี้มีอีก ${same} ที่ในหน้านี้ ถ้าจะแก้ทุกที่ ใช้ "ค้นหาและแทนที่ทุกหน้า"</p>` : ''}
-    <div class="actions">${changedTh || pg.E.en.has(r) || pg.E.style.has(r) || (k != null && pg.E.href.has(k)) ? '<button class="btn ghost small" id="revert">↶ คืนค่าเดิม</button>' : ''}<button class="btn small" id="done">เสร็จ</button></div>
+    <div class="actions">${changedTh || pg.E.style.has(r) || (k != null && pg.E.href.has(k)) ? '<button class="btn ghost small" id="revert">↶ คืนค่าเดิม</button>' : ''}<button class="btn small" id="done">เสร็จ</button></div>
     ${changedTh ? `<p class="hint">เดิม: <span style="text-decoration:line-through">${h(orig)}</span></p>` : ''}
     <hr class="sep"><h2 style="font-size:18px">จัดวาง: ${h(boxName(S.selBlock ? S.selBlock.tagName : 'div'))}</h2><div id="laySec"></div>`);
-  const th = $('#th'), enEl = $('#en');
-  th.focus({ preventScroll: true }); th.setSelectionRange(th.value.length, th.value.length);
+  const th = $('#th');
+  if (!isPhone()) { th.focus({ preventScroll: true }); th.setSelectionRange(th.value.length, th.value.length); }
   th.addEventListener('input', () => {
     const lines = textLines(th.value), v = lines.join('\n');
-    if (!v) { $('#enHint').textContent = 'ห้ามเว้นว่าง ถ้าจะลบข้อความ ให้ใส่ข้อความสั้นๆ แทน'; return; }
+    if (!v) { $('#thHint').textContent = 'ห้ามเว้นว่าง ถ้าจะลบข้อความ ให้ใส่ข้อความสั้นๆ แทน'; return; }
+    $('#thHint').textContent = 'กด Enter เพื่อขึ้นบรรทัดใหม่';
     pushUndo('t' + r);
     if (v === orig) pg.E.text.delete(r); else pg.E.text.set(r, textToRaw(v));
     el.innerHTML = lines.map(h).join('<br>');
-    const isThai = THAI.test(v); $('#enWrap').classList.toggle('hidden', !isThai);
-    if (isThai && !pg.E.en.has(r) && v !== orig) $('#enHint').textContent = '⚠ แก้ภาษาไทยแล้ว อย่าลืมแก้คำแปลให้ตรงกัน';
     markSel();
     saveDraft();
-  });
-  enEl.addEventListener('input', () => {
-    pushUndo('e' + r);
-    const v = enEl.value; const base = enFor({ ...pg, E: { ...emptyEdits(), text: pg.E.text } }, r);
-    if (v === base && !pg.E.text.has(r)) pg.E.en.delete(r); else pg.E.en.set(r, v);
-    $('#enHint').textContent = 'หน้า /en/ จะใช้คำแปลนี้'; saveDraft();
   });
   if (k != null) $('#href').addEventListener('input', (e) => {
     const v = e.target.value.trim(), o = getAttr(pg.blt.parts[pg.blt.as[k]], 'href') || '';
     if (v === o) pg.E.href.delete(k); else pg.E.href.set(k, v); saveDraft();
   });
   const rv = $('#revert'); if (rv) rv.onclick = () => { pushUndo(); pg.E.text.delete(r); pg.E.en.delete(r); pg.E.style.delete(r); if (k != null) pg.E.href.delete(k); el.textContent = orig; saveDraft(); editText(r, el); renderLay(); };
-  $('#done').onclick = () => { const s = frameDoc() && frameDoc().getElementById('nx-sel'); if (s) s.style.display = 'none'; panelIntro(); };
+  $('#done').onclick = () => { const s = frameDoc() && frameDoc().getElementById('nx-sel'); if (s) s.style.display = 'none'; panelIntro(); closeSheets(); };
   if (badge) { $('#rmBadge').onclick = () => { pg.E.badge.add(r); saveDraft(); renderFrame(true); panelIntro(); toast('ลบป้ายแล้ว (ยังไม่ขึ้นเว็บจนกว่าจะกดเผยแพร่)'); }; $('#goBadges').onclick = () => openTool('badges'); }
 }
 function editImage(path, img) {
@@ -1135,22 +1133,16 @@ async function toolTheme() {
 async function toolSeo() {
   const pg = await loadPage(S.cur);
   const tr = pg.blt.titleRank, title = tr >= 0 ? decode(rawAt(pg, tr)) : '', desc = metaAt(pg);
-  const enT = tr >= 0 ? enFor(pg, tr) : '';
-  const enD = pg.E.metaEn != null ? pg.E.metaEn : (S.dict[norm(desc)] || S.dict[norm(getAttr(pg.blt.parts[pg.blt.metaAt], 'content') || '')] || '');
   const url = CFG.site.replace(/^https?:\/\//, '') + (S.cur === 'index.html' ? '' : S.cur);
   panel(`<h2>ชื่อหน้า + คำอธิบาย</h2><p class="sub">${h(pageName(S.cur))} · ที่แสดงบนแท็บเบราว์เซอร์และผลค้นหา Google</p>
     <div class="serp"><div class="u">${h(url)}</div><div class="t" id="sT">${h(title)}</div><div class="d" id="sD">${h(desc)}</div></div>
-    <label for="st">ชื่อหน้า (ไทย) <span class="hint" id="stN"></span></label><input id="st" type="text" value="${h(title)}" />
-    <label for="ste">ชื่อหน้า (English)</label><input id="ste" type="text" value="${h(enT)}" />
-    <label for="sd">คำอธิบาย (ไทย) <span class="hint" id="sdN"></span></label><textarea id="sd" rows="3">${h(desc)}</textarea>
-    <label for="sde">คำอธิบาย (English)</label><textarea id="sde" rows="3">${h(enD)}</textarea>
+    <label for="st">ชื่อหน้า <span class="hint" id="stN"></span></label><input id="st" type="text" value="${h(title)}" />
+    <label for="sd">คำอธิบาย <span class="hint" id="sdN"></span></label><textarea id="sd" rows="3">${h(desc)}</textarea>
     <p class="hint">ชื่อหน้าควรยาวไม่เกิน 60 ตัวอักษร คำอธิบายไม่เกิน 155 ตัวอักษร</p>`);
   const cnt = () => { $('#stN').textContent = `(${$('#st').value.length})`; $('#sdN').textContent = `(${$('#sd').value.length})`; };
   cnt();
   $('#st').oninput = (e) => { const v = norm(e.target.value); if (!v) return; const o = decode(origRaw(pg, tr)); if (v === o) pg.E.text.delete(tr); else pg.E.text.set(tr, escText(v)); $('#sT').textContent = v; cnt(); saveDraft(); };
-  $('#ste').oninput = (e) => { pg.E.en.set(tr, e.target.value); saveDraft(); };
   $('#sd').oninput = (e) => { const v = norm(e.target.value); const o = getAttr(pg.blt.parts[pg.blt.metaAt], 'content') || ''; pg.E.meta = v === o ? null : v; $('#sD').textContent = v; cnt(); saveDraft(); };
-  $('#sde').oninput = (e) => { pg.E.metaEn = e.target.value; saveDraft(); };
 }
 async function toolReplace() {
   panel(`<h2>ค้นหาและแทนที่ทุกหน้า</h2><p class="sub">เหมาะกับเบอร์โทร อีเมล LINE ID ชื่อสินค้า ที่อยู่หลายหน้า</p>
@@ -1176,10 +1168,9 @@ async function toolReplace() {
       pg.blt.as.forEach((_, k) => { const v = hrefAt(pg, k); if (v.includes(find) || digitHit(v)) items.push({ p, name, kind: 'href', k, t: v }); });
       const m = metaAt(pg); if (m.includes(find)) items.push({ p, name, kind: 'meta', t: m });
     }
-    const enHits = Object.entries(S.dict).filter(([k, v]) => decode(v).includes(find) && !THAI.test(find)).length;
     if (!items.length) { $('#fRes').innerHTML = '<p class="hint">ไม่พบในหน้าไหนเลย</p>'; return; }
     const mk = (t) => h(t).split(h(find)).join(`<mark>${h(find)}</mark>`);
-    $('#fRes').innerHTML = `<p class="hint">พบ ${items.length} ที่${enHits ? ` (และในคำแปลอังกฤษ ${enHits} ที่ จะแทนที่ให้ด้วย)` : ''} ติ๊กออกตัวที่ไม่ต้องการ</p>` +
+    $('#fRes').innerHTML = `<p class="hint">พบ ${items.length} ที่ ติ๊กออกตัวที่ไม่ต้องการ</p>` +
       items.map((it, i) => `<label class="match" style="font-weight:400;margin:0"><input type="checkbox" data-i="${i}" checked /><div><div class="pg">${h(it.name)} · ${it.kind === 'href' ? 'ลิงก์' : it.kind === 'meta' ? 'คำอธิบาย Google' : 'ข้อความ'}</div>${mk(it.t)}</div></label>`).join('') +
       `<div class="actions"><button class="btn small" id="fApply">แทนที่ที่เลือก</button></div>`;
     $('#fApply').onclick = () => {
@@ -1187,16 +1178,13 @@ async function toolReplace() {
       document.querySelectorAll('#fRes input[type=checkbox]').forEach((cb) => {
         if (!cb.checked) return; const it = items[+cb.dataset.i], pg = S.pages[it.p]; n++;
         if (it.kind === 'text') {
-          const oldEn = enFor(pg, it.r), v = textLines(it.t.split(find).join(rep)).join('\n'), o = decode(origRaw(pg, it.r));
+          const v = textLines(it.t.split(find).join(rep)).join('\n'), o = decode(origRaw(pg, it.r));
           if (v === o) pg.E.text.delete(it.r); else pg.E.text.set(it.r, textToRaw(v));
-          if (THAI.test(v) && oldEn && !pg.E.en.has(it.r)) pg.E.en.set(it.r, oldEn.split(find).join(rep));
         } else if (it.kind === 'href') {
           let v = it.t.split(find).join(rep); if (digits) for (const [f, t] of digits) v = v.split(f).join(t);
           const o = getAttr(pg.blt.parts[pg.blt.as[it.k]], 'href') || ''; if (v === o) pg.E.href.delete(it.k); else pg.E.href.set(it.k, v);
         } else { pg.E.meta = it.t.split(find).join(rep); }
       });
-      // English strings that contain the same text (e.g. a phone number inside a Thai sentence)
-      if (!THAI.test(find)) for (const [k, v] of Object.entries(S.dict)) if (decode(v).includes(find) && !S.globalEn.has(k)) S.globalEn.set(k, decode(v).split(find).join(rep));
       saveDraft(); renderFrame(true); toast(`แทนที่ ${n} ที่แล้ว (ยังไม่ขึ้นเว็บจนกว่าจะกดเผยแพร่)`); toolReplace();
     };
   };
@@ -1259,7 +1247,6 @@ async function toolChanges() {
 function toolHelp() {
   panel(`<h2>วิธีใช้</h2>
   <div class="box"><b>1. เลือกหน้า</b> จากเมนูซ้าย<br><b>2. คลิก</b> ตัวหนังสือหรือรูปที่จะแก้<br><b>3. พิมพ์</b> ทางขวา หน้าเว็บจะเปลี่ยนให้ดูทันที<br><b>4. กด เผยแพร่ขึ้นเว็บ</b> เว็บจริงอัปเดตใน 1-2 นาที</div>
-  <div class="box"><b>ภาษาอังกฤษ</b> กดปุ่ม EN ด้านบนเพื่อดูหน้าอังกฤษ ทุกข้อความไทยที่แก้ต้องมีคำแปล ถ้าลืม ระบบจะเตือนก่อนเผยแพร่</div>
   <div class="box"><b>แก้ผิด?</b> เปิด "รายการที่แก้ไข" แล้วกด ↶ ถ้าเผยแพร่ไปแล้ว ให้แก้กลับแล้วเผยแพร่อีกครั้ง ทุกครั้งที่เผยแพร่มีประวัติเก็บไว้ใน GitHub ย้อนกลับได้</div>
   <div class="box"><b>จัดหน้า</b> คลิกกล่องใดก็ได้ แล้วปรับขนาดตัวอักษร ระยะห่าง ความกว้าง จัดซ้าย/กลาง/ขวา ซ่อน หรือกดค้างแล้วลากไปวางที่อื่น คอมกับมือถือปรับแยกกันได้ (สลับที่ปุ่มด้านบน)</div>
   <div class="box"><b>เพิ่ม ทำซ้ำ ลบ</b> คลิกกล่อง แล้วกด ⧉ ทำซ้ำ (เช่น เพิ่มการ์ดอีกใบ) 🗑 ลบ หรือ + หัวข้อ/ข้อความ/ปุ่ม/รูป ของใหม่จะไปอยู่ต่อจากกล่องที่เลือก แล้วคลิกแก้ข้อความได้เลย</div>
@@ -1281,34 +1268,16 @@ function summary() {
 $('#btnPublish').onclick = async () => {
   if (S.retryBlt) return confirmBox('เผยแพร่ต่อให้เสร็จ', 'รอบก่อนบันทึกซอร์สแล้วแต่ยังไม่ขึ้นเว็บจริง กดเพื่อขึ้นเว็บต่อ', 'ขึ้นเว็บ', publishBuilt);
   await loadAll();
-  // every Thai string needs English before publishing
-  const D = dictWithEdits(), miss = new Map();
-  for (const [p] of PAGES) { const pg = S.pages[p]; buildEn(renderPage(pg.blt, pg.E), p, D, miss); }
-  if (miss.size) return showMissing(miss);
   confirmBox('เผยแพร่ขึ้นเว็บ?', h(summary()) + '<br>เว็บจริงจะเปลี่ยนภายใน 1-2 นาที', 'เผยแพร่', publish);
 };
-function showMissing(miss) {
-  const arr = [...miss];
-  panel(`<h2>ขาดคำแปลภาษาอังกฤษ</h2><p class="sub">ใส่คำแปลให้ครบก่อนเผยแพร่ (${arr.length} ข้อความ)</p>` +
-    arr.map(([k, p], i) => `<label for="m${i}">${h(decode(k))} <span class="hint">· ${h(pageName(p))}</span></label><input id="m${i}" type="text" data-k="${h(k)}" value="${h(S.globalEn.get(k) || '')}" />`).join('') +
-    `<div class="actions"><button class="btn" id="mSave">บันทึกคำแปลแล้วเผยแพร่</button></div>`);
-  $('#mSave').onclick = () => {
-    let ok = true;
-    document.querySelectorAll('#panel input[data-k]').forEach((inp) => { const v = inp.value.trim(); if (!v) ok = false; else S.globalEn.set(inp.dataset.k, v); });
-    saveDraft(); if (!ok) return toast('ยังมีช่องว่างอยู่'); $('#btnPublish').click();
-  };
-}
 async function publish() {
   const msg = 'แก้เว็บจากหน้าแอดมิน: ' + summary();
-  const D = dictWithEdits(), srcFiles = {}, bltFiles = {};
+  const srcFiles = {}, bltFiles = {};
   for (const [p] of PAGES) {
     const pg = S.pages[p]; if (!pg.ok) continue;
     const thai = renderPage(pg.blt, pg.E);
     if (pg.baked || themeDirty(pg.blt) || pg.E.text.size || pg.E.href.size || pg.E.badge.size || pg.E.style.size || hasLay(pg.E) || pg.E.meta != null) { srcFiles[CFG.prefix + p] = renderPage(pg.src, pg.E); bltFiles[p] = thai; }
-    bltFiles['en/' + p] = buildEn(thai, p, D, new Map());
   }
-  const dictStr = JSON.stringify(D, null, 1);
-  if (dictStr !== JSON.stringify(S.dict, null, 1)) srcFiles[CFG.prefix + 'i18n/en.json'] = dictStr;
   for (const [path, blob] of S.images) { srcFiles[CFG.prefix + 'public/' + path] = blob; bltFiles[path] = blob; }
   try {
     S.srcSha = await commitFiles(CFG.src, S.srcSha, srcFiles, msg);
@@ -1325,7 +1294,6 @@ async function publishBuilt() {
   for (const p of [...S.images.keys()]) setImage(p, null);
   S.pages = {}; S.globalEn = new Map(); S.draftRest = {}; S.theme = null; S.bakedEn = [];
   S.srcSha = await headSha(CFG.src); S.bltSha = await headSha(CFG.blt);
-  S.dict = JSON.parse(await getFile(CFG.src, CFG.prefix + 'i18n/en.json', S.srcSha));
   $('#modalRoot').innerHTML = '';
   await openPage(S.cur); updateCounts();
   panel(`<h2>เผยแพร่แล้ว ✓</h2><p class="sub">เว็บจริงจะเปลี่ยนภายใน 1-2 นาที</p><div class="actions"><a class="btn" href="${h(CFG.site)}" target="_blank" rel="noopener">เปิดเว็บจริง ↗</a></div><p class="hint">ถ้ายังเห็นของเดิม กด Ctrl+F5 เพื่อโหลดใหม่</p>`);
@@ -1352,23 +1320,34 @@ function fitFrame() {
 }
 window.addEventListener('resize', fitFrame);
 $('#devSeg').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#devSeg button').forEach((x) => x.classList.toggle('on', x === b)); $('#frameWrap').classList.toggle('mobile', b.dataset.d === 'mobile'); fitFrame(); setTimeout(() => { markSel(); renderLay(); }, 60); };
-$('#langSeg').onclick = (e) => {
-  const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.l;
-  document.querySelectorAll('#langSeg button').forEach((x) => x.classList.toggle('on', x === b));
-  $('#viewLive').href = CFG.site + (S.lang === 'en' ? 'en/' : '') + (S.cur === 'index.html' ? '' : S.cur);
-  renderFrame(true);
-  if (S.lang === 'en') setTimeout(() => { if (S.enMissing && S.enMissing.size) toast(`หน้านี้ยังขาดคำแปล ${S.enMissing.size} ข้อความ (แสดงเป็นภาษาไทยอยู่)`); }, 400);
-};
 window.addEventListener('beforeunload', (e) => { if (S.images.size) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- phone sheets ---------- */
+$('#btnSide').onclick = () => { const open = !document.body.classList.contains('m-side'); closeSheets(); document.body.classList.toggle('m-side', open); };
+$('#scrim').onclick = closeSheets;
+$('#panel').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-sheet]'); if (!b) return;
+  if (b.dataset.sheet === 'close') { closeSheets(); return; }
+  const tall = $('#panel').classList.toggle('tall'); b.textContent = tall ? 'ย่อ' : 'ขยาย';
+});
+$('#side').addEventListener('click', (e) => { if (isPhone() && e.target.closest('[data-page]')) closeSheets(); });
+// keep the picked box above the edit sheet on a phone
+function revealSel() {
+  if (!isPhone() || !S.selBlock || !S.frameDoc) return;
+  const win = S.frameDoc.defaultView, b = S.selBlock.getBoundingClientRect(), vh = win.innerHeight, sheetTop = vh * 0.40;
+  if (b.top < 8 || b.top > sheetTop) win.scrollBy({ top: b.top - 24, behavior: 'smooth' });
+}
 
 /* ---------- boot ---------- */
 (function boot() {
+  const LAT = 'U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212';
   $('#fonts').textContent = [['Plex Thai', 'plexthai-thai-400', '300 400', 'U+0E01-0E5B,U+200C-200D,U+25CC'], ['Plex Thai', 'plexthai-thai-600', '500 700', 'U+0E01-0E5B,U+200C-200D,U+25CC'],
-    ['Inter', 'inter-400', '400'], ['Inter', 'inter-500', '500'], ['Inter', 'inter-600', '600 700'], ['Fraunces', 'fraunces-400', '300 400']]
+    ['Plex Thai', 'plexthai-latin-400', '300 400', LAT], ['Plex Thai', 'plexthai-latin-500', '500', LAT], ['Plex Thai', 'plexthai-latin-600', '600 700', LAT]]
     .map(([f, file, w, u]) => `@font-face{font-family:'${f}';src:url(${CFG.site}fonts/${file}.woff2) format('woff2');font-weight:${w};font-display:swap${u ? ';unicode-range:' + u : ''}}`).join('');
   document.querySelectorAll('[data-logo]').forEach((i) => (i.src = CFG.site + 'images/logo.webp'));
   $('#mkToken').href = TOKEN_URL;
   $('#viewLive').href = CFG.site;
+  if (isPhone()) { document.querySelectorAll('#devSeg button').forEach((x) => x.classList.toggle('on', x.dataset.d === 'mobile')); $('#frameWrap').classList.add('mobile'); }
   $('#loginBtn').onclick = () => login($('#token').value, $('#remember').checked);
   $('#token').onkeydown = (e) => { if (e.key === 'Enter') $('#loginBtn').click(); };
   const saved = localStorage.getItem('nx-token') || sessionStorage.getItem('nx-token');
