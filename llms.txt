@@ -16,7 +16,17 @@
 - [กล้องอ่านป้ายทะเบียน (LPR)](https://nimitrsafety.com/products/lpr-cameras.html)
 - [NimitrOS](https://nimitrsafety.com/products/nimitr-os.html): แพลตฟอร์มรวมกล้อง แจ้งเตือน และค้นหารถ
 - [โซลูชัน](https://nimitrsafety.com/solutions.html): หมู่บ้าน ธุรกิจ โรงเรียน ท้องถิ่น
-- [ความเป็นส่วนตัวและความปลอดภัย](https://nimitrsafety.com/trust.html)
+  - [ตำรวจและหน่วยงานบังคับใช้กฎหมาย](https://nimitrsafety.com/solutions/law-enforcement.html)
+  - [หน่วยงานรัฐและท้องถิ่น](https://nimitrsafety.com/solutions/government.html)
+  - [หมู่บ้านจัดสรรและคอนโดมิเนียม](https://nimitrsafety.com/solutions/housing.html)
+  - [ธุรกิจหลายสาขา โรงงาน และโลจิสติกส์](https://nimitrsafety.com/solutions/business.html)
+  - [โรงเรียนและสถานศึกษา](https://nimitrsafety.com/solutions/education.html)
+- [ความเป็นส่วนตัวและความปลอดภัย](https://nimitrsafety.com/privacy/trust.html)
+  - [ความเป็นส่วนตัวและความไว้วางใจ](https://nimitrsafety.com/privacy/trust.html)
+  - [ความปลอดภัยของข้อมูล](https://nimitrsafety.com/privacy/data-security.html)
+  - [เปิดเผยโปร่งใส](https://nimitrsafety.com/privacy/transparency.html)
+  - [ทำงานเพื่อชื่อเสียง](https://nimitrsafety.com/privacy/accountability.html)
+  - [เครื่องมือเพื่อการปฏิบัติตามข้อกำหนด](https://nimitrsafety.com/privacy/compliance.html)
 - [คำถามที่พบบ่อย](https://nimitrsafety.com/resources.html#faq)
 - [ติดต่อ](https://nimitrsafety.com/company.html#contact)
 

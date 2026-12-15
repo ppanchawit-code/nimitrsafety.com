@@ -4,20 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>โซลูชัน | Nimitr Safety</title>
-  <meta name="description" content="โซลูชันความปลอดภัยของ Nimitr สำหรับตำรวจ ท้องถิ่น หมู่บ้าน ธุรกิจ และโรงเรียน" />
+  <meta name="description" content="โซลูชันความปลอดภัยของ Nimitr สำหรับตำรวจ หน่วยงานรัฐ หมู่บ้าน ธุรกิจ และโรงเรียน" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nimitr Safety" />
   <meta property="og:title" content="โซลูชัน | Nimitr Safety" />
-  <meta property="og:description" content="โซลูชันความปลอดภัยของ Nimitr สำหรับตำรวจ ท้องถิ่น หมู่บ้าน ธุรกิจ และโรงเรียน" />
+  <meta property="og:description" content="โซลูชันความปลอดภัยของ Nimitr สำหรับตำรวจ หน่วยงานรัฐ หมู่บ้าน ธุรกิจ และโรงเรียน" />
   <meta property="og:image" content="https://nimitrsafety.com/images/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <script type="module" crossorigin src="./assets/main-DQvMLaMC.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-B7IS7xjr.css">
+  <script>
+    (() => {
+      const map = {
+        police: '/solutions/law-enforcement.html',
+        'local-gov': '/solutions/government.html',
+        housing: '/solutions/housing.html',
+        business: '/solutions/business.html',
+        schools: '/solutions/education.html',
+      };
+      const target = map[location.hash.slice(1)];
+      if (target) location.replace(target);
+    })();
+  </script>
+  <script type="module" crossorigin src="./assets/main-CdGKqo2r.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-QLR8hJED.css">
 </head>
-<body class="page-info">
+<body class="page-info page-hub">
   <header class="header">
     <div class="header-inner">
       <a href="/" class="header__brand" aria-label="กลับหน้าแรก">
@@ -38,21 +51,22 @@
             <button type="button" class="navlink" aria-haspopup="menu" aria-expanded="false">โซลูชัน <svg class="caret" viewBox="0 0 9 9"><path d="M1 3 L4.5 6.5 L8 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
             <button type="button" class="dd-proxy" aria-haspopup="menu" aria-expanded="false" tabindex="-1"><span aria-hidden="true"></span></button>
             <div class="nav__dd-panel" role="menu">
-              <a role="menuitem" class="nav__dd-link" href="/solutions.html#police"><span>ตำรวจและหน่วยงานบังคับใช้กฎหมาย</span></a>
-              <a role="menuitem" class="nav__dd-link" href="/solutions.html#local-gov"><span>หน่วยงานรัฐและท้องถิ่น</span></a>
-              <a role="menuitem" class="nav__dd-link" href="/solutions.html#housing"><span>หมู่บ้านจัดสรรและคอนโดมิเนียม</span></a>
-              <a role="menuitem" class="nav__dd-link" href="/solutions.html#business"><span>ธุรกิจหลายสาขา โรงงาน และโลจิสติกส์</span></a>
-              <a role="menuitem" class="nav__dd-link" href="/solutions.html#schools"><span>โรงเรียนและสถานศึกษา</span></a>
+              <a role="menuitem" class="nav__dd-link" href="/solutions/law-enforcement.html"><span>ตำรวจและหน่วยงานบังคับใช้กฎหมาย</span></a>
+              <a role="menuitem" class="nav__dd-link" href="/solutions/government.html"><span>หน่วยงานรัฐและท้องถิ่น</span></a>
+              <a role="menuitem" class="nav__dd-link" href="/solutions/housing.html"><span>หมู่บ้านจัดสรรและคอนโดมิเนียม</span></a>
+              <a role="menuitem" class="nav__dd-link" href="/solutions/business.html"><span>ธุรกิจหลายสาขา โรงงาน และโลจิสติกส์</span></a>
+              <a role="menuitem" class="nav__dd-link" href="/solutions/education.html"><span>โรงเรียนและสถานศึกษา</span></a>
             </div>
           </li>
           <li class="nav__dd">
             <button type="button" class="navlink" aria-haspopup="menu" aria-expanded="false">ความเป็นส่วนตัวและความปลอดภัย <svg class="caret" viewBox="0 0 9 9"><path d="M1 3 L4.5 6.5 L8 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
             <button type="button" class="dd-proxy" aria-haspopup="menu" aria-expanded="false" tabindex="-1"><span aria-hidden="true"></span></button>
             <div class="nav__dd-panel" role="menu">
-              <a role="menuitem" class="nav__dd-link" href="/trust.html#privacy"><span>ความเป็นส่วนตัวและความไว้วางใจ</span></a>
-              <a role="menuitem" class="nav__dd-link" href="/trust.html#security"><span>ความปลอดภัยของข้อมูล</span></a>
-              <a role="menuitem" class="nav__dd-link" href="/trust.html#myths"><span>ตำนานกับข้อเท็จจริง</span></a>
-              <a role="menuitem" class="nav__dd-link" href="/trust.html#compliance"><span>เครื่องมือการปฏิบัติตามข้อกำหนด</span></a>
+              <a role="menuitem" class="nav__dd-link" href="/privacy/trust.html"><span>ความเป็นส่วนตัวและความไว้วางใจ</span></a>
+              <a role="menuitem" class="nav__dd-link" href="/privacy/data-security.html"><span>ความปลอดภัยของข้อมูล</span></a>
+              <a role="menuitem" class="nav__dd-link" href="/privacy/transparency.html"><span>เปิดเผยโปร่งใส</span></a>
+              <a role="menuitem" class="nav__dd-link" href="/privacy/accountability.html"><span>ทำงานเพื่อชื่อเสียง</span></a>
+              <a role="menuitem" class="nav__dd-link" href="/privacy/compliance.html"><span>เครื่องมือเพื่อการปฏิบัติตามข้อกำหนด</span></a>
             </div>
           </li>
           <li class="nav__dd">
@@ -99,18 +113,19 @@
       </div></li>
       <li><button class="mobile-menu__item" aria-expanded="false" aria-controls="mm-solutions">โซลูชัน <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M3 5.5 L7 9.5 L11 5.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="mobile-menu__sub" id="mm-solutions">
-        <a href="/solutions.html#police">ตำรวจและหน่วยงานบังคับใช้กฎหมาย</a>
-        <a href="/solutions.html#local-gov">หน่วยงานรัฐและท้องถิ่น</a>
-        <a href="/solutions.html#housing">หมู่บ้านจัดสรรและคอนโดมิเนียม</a>
-        <a href="/solutions.html#business">ธุรกิจหลายสาขา โรงงาน และโลจิสติกส์</a>
-        <a href="/solutions.html#schools">โรงเรียนและสถานศึกษา</a>
+        <a href="/solutions/law-enforcement.html">ตำรวจและหน่วยงานบังคับใช้กฎหมาย</a>
+        <a href="/solutions/government.html">หน่วยงานรัฐและท้องถิ่น</a>
+        <a href="/solutions/housing.html">หมู่บ้านจัดสรรและคอนโดมิเนียม</a>
+        <a href="/solutions/business.html">ธุรกิจหลายสาขา โรงงาน และโลจิสติกส์</a>
+        <a href="/solutions/education.html">โรงเรียนและสถานศึกษา</a>
       </div></li>
       <li><button class="mobile-menu__item" aria-expanded="false" aria-controls="mm-trust">ความเป็นส่วนตัวและความปลอดภัย <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M3 5.5 L7 9.5 L11 5.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="mobile-menu__sub" id="mm-trust">
-        <a href="/trust.html#privacy">ความเป็นส่วนตัวและความไว้วางใจ</a>
-        <a href="/trust.html#security">ความปลอดภัยของข้อมูล</a>
-        <a href="/trust.html#myths">ตำนานกับข้อเท็จจริง</a>
-        <a href="/trust.html#compliance">เครื่องมือการปฏิบัติตามข้อกำหนด</a>
+        <a href="/privacy/trust.html">ความเป็นส่วนตัวและความไว้วางใจ</a>
+        <a href="/privacy/data-security.html">ความปลอดภัยของข้อมูล</a>
+        <a href="/privacy/transparency.html">เปิดเผยโปร่งใส</a>
+        <a href="/privacy/accountability.html">ทำงานเพื่อชื่อเสียง</a>
+        <a href="/privacy/compliance.html">เครื่องมือเพื่อการปฏิบัติตามข้อกำหนด</a>
       </div></li>
       <li><button class="mobile-menu__item" aria-expanded="false" aria-controls="mm-resources">คลังความรู้ <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M3 5.5 L7 9.5 L11 5.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="mobile-menu__sub" id="mm-resources">
@@ -128,7 +143,9 @@
     </div>
   </div>
 
+
   <main>
+
     <section class="page-hero">
       <div class="container">
         <p class="eyebrow-label">โซลูชัน</p>
@@ -137,39 +154,58 @@
       </div>
     </section>
 
-    <section class="page-sec" id="police">
+    <section class="subpage-section" aria-labelledby="hub-title">
       <div class="container">
-        <h2>ตำรวจและหน่วยงานบังคับใช้กฎหมาย</h2>
-        <p>รับแจ้งเตือนเมื่อรถในรายการเฝ้าระวังผ่านจุดตรวจ ค้นหาเบาะแสจากป้ายทะเบียนหรือลักษณะรถ และทำงานร่วมกับชุมชนในพื้นที่ โดยการค้นหาข้ามพื้นที่ต้องระบุเหตุผลทุกครั้ง</p>
-        <div class="card-grid"><a class="info-card" href="/products/lpr-cameras.html"><h3>กล้องอ่านป้ายทะเบียน</h3><p>อ่านป้ายทะเบียนไทย พร้อมแจ้งเตือนรายการเฝ้าระวัง</p><span class="more">ดูเพิ่มเติม →</span></a><a class="info-card" href="/products/nimitr-os.html"><h3>NimitrOS</h3><p>แผนที่สดเดียวสำหรับเหตุการณ์ หน่วย และคดี</p><span class="more">ดูเพิ่มเติม →</span></a><a class="info-card" href="/products/nimitr-os.html"><h3>ห้องคดีร่วม</h3><p>แชร์เส้นทางรถกับ รปภ. หมู่บ้านและกู้ภัยได้ในคลิกเดียว</p><span class="more">ดูเพิ่มเติม →</span></a></div>
+        <div class="section-head">
+          <p class="eyebrow-label">เลือกตามบทบาทของคุณ</p>
+          <h2 id="hub-title">ห้าบริบทการใช้งาน ที่ออกแบบมาให้เหมาะกับคุณ</h2>
+          <p>แต่ละพื้นที่มีความเสี่ยงและวิธีทำงานต่างกัน เลือกกลุ่มที่ใกล้กับคุณที่สุดเพื่อดูว่า Nimitr ช่วยได้อย่างไร</p>
+        </div>
+        <div class="hub-grid">
+          <a class="hub-card" href="/solutions/law-enforcement.html">
+            <span class="hub-card__top"><span class="hub-card__num">01</span><span class="hub-card__arrow"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <h3>ตำรวจและหน่วยงานบังคับใช้กฎหมาย</h3>
+            <p>รับแจ้งเตือนรถในรายการเฝ้าระวังผ่านจุดตรวจ ค้นหาเบาะแสจากป้ายทะเบียนหรือลักษณะรถ และทำงานร่วมกับชุมชนในพื้นที่</p>
+            <span class="hub-card__link">ดูโซลูชัน <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="hub-card" href="/solutions/government.html">
+            <span class="hub-card__top"><span class="hub-card__num">02</span><span class="hub-card__arrow"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <h3>หน่วยงานรัฐและท้องถิ่น</h3>
+            <p>เพิ่มการมองเห็นในจุดสำคัญ เช่น ทางเข้าออกเมือง ถนนสายหลัก ตลาด และสถานที่ราชการ โดยไม่ต้องสร้างห้องควบคุมใหม่</p>
+            <span class="hub-card__link">ดูโซลูชัน <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="hub-card" href="/solutions/housing.html">
+            <span class="hub-card__top"><span class="hub-card__num">03</span><span class="hub-card__arrow"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <h3>หมู่บ้านจัดสรรและคอนโดมิเนียม</h3>
+            <p>ประตูหมู่บ้านที่รู้ว่ารถคันไหนเป็นของลูกบ้าน รถที่ไม่รู้จักหรือถูกเฝ้าระวังจะถูกบันทึกและแจ้งเตือน รปภ. ทันที</p>
+            <span class="hub-card__link">ดูโซลูชัน <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="hub-card" href="/solutions/business.html">
+            <span class="hub-card__top"><span class="hub-card__num">04</span><span class="hub-card__arrow"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <h3>ธุรกิจหลายสาขา โรงงาน และโลจิสติกส์</h3>
+            <p>บันทึกรถเข้าออกทุกสาขา คลังสินค้า และศูนย์กระจายสินค้า พร้อมภาพและเวลา ใช้เป็นหลักฐานเมื่อมีข้อโต้แย้ง</p>
+            <span class="hub-card__link">ดูโซลูชัน <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="hub-card" href="/solutions/education.html">
+            <span class="hub-card__top"><span class="hub-card__num">05</span><span class="hub-card__arrow"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <h3>โรงเรียนและสถานศึกษา</h3>
+            <p>ดูแลทางเข้าออกและลานจอดรถช่วงรับส่งนักเรียน รู้ทันทีเมื่อมีรถที่ถูกเฝ้าระวังเข้าใกล้ และประสานกับตำรวจในพื้นที่ได้เร็วขึ้น</p>
+            <span class="hub-card__link">ดูโซลูชัน <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
       </div>
     </section>
-    <section class="page-sec" id="local-gov">
-      <div class="container">
-        <h2>หน่วยงานรัฐและท้องถิ่น</h2>
-        <p>เพิ่มการมองเห็นในจุดสำคัญ เช่น ทางเข้าออกเมือง ถนนสายหลัก ตลาด และสถานที่ราชการ โดยไม่ต้องสร้างห้องควบคุมใหม่ ใช้งานผ่านเบราว์เซอร์และมือถือ</p>
-        <div class="card-grid"><a class="info-card" href="/products/nimitr-os.html"><h3>NimitrOS</h3><p>เห็นทุกจุดบนแผนที่เดียว ใช้งานผ่านเบราว์เซอร์และมือถือ</p><span class="more">ดูเพิ่มเติม →</span></a><a class="info-card" href="/products/lpr-cameras.html"><h3>กล้องอ่านป้ายทะเบียน</h3><p>บันทึกรถเข้าออกพื้นที่ ช่วยตามรถหายและสนับสนุนตำรวจ</p><span class="more">ดูเพิ่มเติม →</span></a></div>
-      </div>
-    </section>
-    <section class="page-sec" id="housing">
-      <div class="container">
-        <h2>หมู่บ้านจัดสรรและคอนโดมิเนียม</h2>
-        <p>ประตูหมู่บ้านที่รู้ว่ารถคันไหนเป็นของลูกบ้าน รถที่ไม่รู้จักหรือถูกเฝ้าระวังจะถูกบันทึกและแจ้งเตือน รปภ. ทันที นิติบุคคลเป็นผู้ควบคุมข้อมูลของตนเอง</p>
-        <div class="card-grid"><a class="info-card" href="/products/lpr-cameras.html"><h3>บันทึกรถเข้าออก</h3><p>ทุกคันมีเวลา ป้าย และภาพ ค้นย้อนหลังได้ทันที</p><span class="more">ดูเพิ่มเติม →</span></a><a class="info-card" href="/products/nimitr-os.html"><h3>แจ้งเตือนในแอป</h3><p>รปภ. และนิติบุคคลได้รับแจ้งเตือนผ่านแอป Nimitr</p><span class="more">ดูเพิ่มเติม →</span></a><a class="info-card" href="/trust.html#privacy"><h3>ความเป็นส่วนตัว</h3><p>ลบข้อมูลอัตโนมัติเมื่อครบ 30 วัน และไม่แชร์ข้อมูลโดยไม่ยินยอม</p><span class="more">ดูเพิ่มเติม →</span></a></div>
-      </div>
-    </section>
-    <section class="page-sec" id="business">
-      <div class="container">
-        <h2>ธุรกิจหลายสาขา โรงงาน และโลจิสติกส์</h2>
-        <p>บันทึกรถเข้าออกทุกสาขา คลังสินค้า และศูนย์กระจายสินค้า พร้อมภาพและเวลา ใช้เป็นหลักฐานเมื่อมีข้อโต้แย้ง และแจ้งเตือนเมื่อรถที่ถูกเฝ้าระวังเข้าพื้นที่</p>
-        <div class="card-grid"><a class="info-card" href="/products/lpr-cameras.html"><h3>บันทึกรถบรรทุก</h3><p>ป้าย เวลา และภาพของรถทุกคัน พร้อมใช้ทำรายงาน</p><span class="more">ดูเพิ่มเติม →</span></a><a class="info-card" href="/products/nimitr-os.html"><h3>ดูทุกสาขาในที่เดียว</h3><p>ผู้บริหารและ รปภ. ดูรถเข้าออกทุกสาขาจากแอปเดียว</p><span class="more">ดูเพิ่มเติม →</span></a></div>
-      </div>
-    </section>
-    <section class="page-sec" id="schools">
-      <div class="container">
-        <h2>โรงเรียนและสถานศึกษา</h2>
-        <p>ดูแลทางเข้าออกและลานจอดรถช่วงรับส่งนักเรียน รู้ทันทีเมื่อมีรถที่ถูกเฝ้าระวังเข้าใกล้ และประสานกับตำรวจในพื้นที่ได้เร็วขึ้น</p>
-        <div class="card-grid"><a class="info-card" href="/products/nimitr-os.html"><h3>แจ้งเตือนที่ประตู</h3><p>แจ้งเตือน รปภ. ทันทีเมื่อรถที่ถูกเฝ้าระวังเข้าใกล้</p><span class="more">ดูเพิ่มเติม →</span></a><a class="info-card" href="/products/lpr-cameras.html"><h3>กล้องอ่านป้ายทะเบียน</h3><p>บันทึกรถเข้าออกช่วงรับส่งนักเรียน</p><span class="more">ดูเพิ่มเติม →</span></a><a class="info-card" href="/products/nimitr-os.html"><h3>ประสานงานกับตำรวจ</h3><p>แชร์ข้อมูลที่เกี่ยวข้องเฉพาะเมื่อโรงเรียนยินยอม</p><span class="more">ดูเพิ่มเติม →</span></a></div>
+    <section class="page-cta" aria-labelledby="cta-title">
+      <div class="container page-cta__inner">
+        <div class="page-cta__copy">
+          <p class="eyebrow-label">เริ่มต้นกับ Nimitr</p>
+          <h2 id="cta-title">พร้อมออกแบบความปลอดภัยให้พื้นที่ของคุณหรือยัง</h2>
+          <p>เล่าบริบทพื้นที่ให้เราฟัง ทีมงานจะช่วยแนะนำอุปกรณ์และแนวทางติดตั้งที่เหมาะกับงบประมาณและการดูแลของคุณ</p>
+        </div>
+        <div class="page-cta__actions">
+          <a class="button is-dark" href="/company.html#contact">นัดสาธิต</a>
+          <a class="button is-secondary" href="/solutions.html">ดูโซลูชันทั้งหมด</a>
+        </div>
       </div>
     </section>
   </main>
@@ -183,9 +219,9 @@
         <div class="footer__cols">
           <div class="footer__col">
             <h4>บริษัท</h4>
-            <a class="footer-5_link" href="/trust.html">ความเป็นส่วนตัวและความไว้วางใจ</a>
+            <a class="footer-5_link" href="/privacy/trust.html">ความเป็นส่วนตัวและความไว้วางใจ</a>
             <a class="footer-5_link" href="/company.html#about">เกี่ยวกับเรา</a>
-            <a class="footer-5_link" href="/trust.html#compliance">กฎหมายและนโยบาย</a>
+            <a class="footer-5_link" href="/privacy/compliance.html">กฎหมายและนโยบาย</a>
           </div>
           <div class="footer__col">
             <h4>ช่วยเหลือ</h4>
@@ -197,12 +233,14 @@
         <div class="footer__bottom">
           <span class="footer__copyright">© 2026 Nimitr Safety สงวนลิขสิทธิ์</span>
           <div class="legal">
-            <a class="footer-5_link" href="/trust.html#privacy">นโยบายความเป็นส่วนตัว</a>
+            <a class="footer-5_link" href="/privacy/trust.html">นโยบายความเป็นส่วนตัว</a>
           </div>
         </div>
       </div>
     </div>
   </footer>
+
+
 
 </body>
 </html>
