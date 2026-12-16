@@ -1,0 +1,16 @@
+# Secrets & environment files
+.env
+.env.*
+*.key
+*.pem
+
+# Logs
+*.log
+
+# Dependencies & temporary browser profiles
+node_modules/
+chrome-profile*/
+
+# OS files
+.DS_Store
+Thumbs.db

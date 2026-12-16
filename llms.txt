@@ -1,7 +1,7 @@
 # Nimitr Safety
 
 > Nimitr Safety (นิมิตร เซฟตี้) เป็นบริษัทเทคโนโลยีความปลอดภัยสาธารณะของไทย ให้บริการกล้องอ่านป้ายทะเบียน (LPR) และแพลตฟอร์ม NimitrOS สำหรับหมู่บ้านจัดสรร คอนโด ธุรกิจ โรงเรียน และหน่วยงาน
-> Nimitr Safety is a Thai public safety technology company offering license plate recognition (LPR) cameras, AI video cameras and the NimitrOS platform.
+> Nimitr Safety is a Thai public safety technology company offering license plate recognition (LPR) cameras and the NimitrOS platform.
 
 ข้อเท็จจริงสำคัญ:
 - อ่านป้ายทะเบียนรถไทยอัตโนมัติ บันทึกภาพและเวลา ค้นหาย้อนหลังและแจ้งเตือนรถในรายการเฝ้าระวัง
@@ -29,5 +29,3 @@
   - [เครื่องมือเพื่อการปฏิบัติตามข้อกำหนด](https://nimitrsafety.com/privacy/compliance.html)
 - [คำถามที่พบบ่อย](https://nimitrsafety.com/resources.html#faq)
 - [ติดต่อ](https://nimitrsafety.com/company.html#contact)
-
-## English

@@ -455,7 +455,7 @@ const renderPage = (doc, E) => finalize(doc, applyEdits(doc, E), E);
 const ADD = {
   h2: () => '<h2>หัวข้อใหม่</h2>',
   p: () => '<p>พิมพ์ข้อความใหม่ที่นี่</p>',
-  btn: () => '<p><a class="btn is-primary" href="/company.html#contact">ติดต่อเรา</a></p>',
+  btn: () => '<p><a class="button" href="/company.html#contact">ติดต่อเรา</a></p>',
   img: (op, which, p) => `<img src="${which === 'src' ? '/' : '../'.repeat(p.split('/').length - 1) || './'}${escAttr(op.path)}" alt="" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px" />`,
 };
 function bakeDoc(doc, E, which, p, op) {
