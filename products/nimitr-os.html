@@ -16,8 +16,8 @@
   <meta property="og:image" content="https://nimitrsafety.com/images/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"NimitrOS แพลตฟอร์มศูนย์ความปลอดภัย","serviceType":"Security Management Platform","description":"แพลตฟอร์มรวมกล้อง การแจ้งเตือน การค้นหารถ และบันทึกตรวจสอบไว้ที่เดียว ใช้ผ่านเว็บและมือถือ","url":"https://nimitrsafety.com/products/nimitr-os.html","provider":{"@id":"https://nimitrsafety.com/#org","@type":"Organization","name":"Nimitr Safety","url":"https://nimitrsafety.com/"},"areaServed":{"@type":"Country","name":"Thailand"}}</script>
-  <script type="module" crossorigin src="../assets/main-BjYTpDCr.js"></script>
-  <link rel="stylesheet" crossorigin href="../assets/main-BIASDgYg.css">
+  <script type="module" crossorigin src="../assets/main-CTKGjp-y.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-D0VwhFKj.css">
 </head>
 <body class="page-product">
   <header class="header">
@@ -144,34 +144,94 @@
     .os-hero .ghost { display: inline-flex; align-items: center; gap: 8px; color: var(--cream); font-family: var(--font-sans); font-weight: 600; font-size: 14px; padding: 12px 18px; border: 1px solid rgba(254,253,251,.35); border-radius: var(--r-full); }
     .os-hero .ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* motion composition: one-map story, 14s loop */
-    .os-stage { position: relative; margin: 48px auto 0; max-width: 1280px; aspect-ratio: 16/8.2; border-radius: 18px; overflow: hidden; border: 1px solid rgba(254,253,251,.12); background: #0b1a0e; box-shadow: 0 40px 120px rgba(0,0,0,.45); }
+    /* motion composition: one-map tactical command center, 14s loop */
+    .os-stage {
+      position: relative;
+      margin: 48px auto 0;
+      max-width: 1280px;
+      aspect-ratio: 16/8.4;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(91,214,64,.22);
+      background: radial-gradient(circle at 50% 45%, #0d2415 0%, #07140c 68%, #040c07 100%);
+      box-shadow: 0 40px 120px rgba(0,0,0,.55), inset 0 1px 0 rgba(254,253,251,.12);
+    }
     .os-stage svg.map { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .os-stage .road { fill: none; stroke: #1f3a25; stroke-width: 10; stroke-linecap: round; }
-    .os-stage .road.minor { stroke: #17301c; stroke-width: 5; }
-    .os-stage .river { fill: none; stroke: #12304a; stroke-width: 14; opacity: .8; }
-    .os-stage .pin { transform-box: fill-box; transform-origin: center; }
+    .os-stage .block { fill: rgba(24,56,34,.34); stroke: rgba(91,214,64,.08); stroke-width: 1; }
+    .os-stage .contour { fill: none; stroke: rgba(91,214,64,.06); stroke-width: 1; }
+    .os-stage .river-glow { fill: none; stroke: rgba(45,140,210,.18); stroke-width: 28; stroke-linecap: round; }
+    .os-stage .river { fill: none; stroke: #113552; stroke-width: 15; stroke-linecap: round; opacity: .9; }
+    .os-stage .road-casing { fill: none; stroke: rgba(4,12,7,.9); stroke-width: 15; stroke-linecap: round; }
+    .os-stage .road { fill: none; stroke: #1e3b26; stroke-width: 10; stroke-linecap: round; }
+    .os-stage .road-dash { fill: none; stroke: rgba(254,253,251,.1); stroke-width: 1.2; stroke-dasharray: 10 14; stroke-linecap: round; }
+    .os-stage .road.minor { stroke: #152b1b; stroke-width: 5; }
+    .os-stage .map-lbl { fill: rgba(215,236,220,.46); font-family: var(--font-sans); font-size: 11px; letter-spacing: .04em; }
+    .os-stage .fov { fill: url(#osFov); opacity: .72; }
+    .os-stage .radar-sweep { transform-origin: 610px 300px; animation: osRadar 9s linear infinite; }
     .os-stage .pulse { transform-box: fill-box; transform-origin: center; animation: osPulse 2.4s ease-out infinite; }
-    .os-stage .route { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 900; stroke-dashoffset: 900; animation: osRoute 14s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(91,214,64,.7)); }
+    .os-stage .route-glow { fill: none; stroke: rgba(91,214,64,.35); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 950; stroke-dashoffset: 950; animation: osRoute 14s ease-in-out infinite; }
+    .os-stage .route { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 950; stroke-dashoffset: 950; animation: osRoute 14s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(91,214,64,.85)); }
     .os-stage .car { animation: osCar 14s ease-in-out infinite; offset-path: path('M 140 470 C 330 440, 420 300, 610 300 S 900 210, 1060 170'); offset-rotate: auto; }
     .os-stage .hit { transform-box: fill-box; transform-origin: center; opacity: 0; animation: osHit 14s ease-out infinite; }
-    .os-chrome { position: absolute; top: 0; left: 0; right: 0; height: 42px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: rgba(6,22,2,.75); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(254,253,251,.08); font-family: var(--font-sans); font-size: 12px; color: rgba(254,253,251,.7); z-index: 3; }
-    .os-chrome img { width: 22px; height: 22px; border-radius: 5px; object-fit: contain; background: #fff; }
+    .os-stage .hit-ring { transform-box: fill-box; transform-origin: center; animation: osPulse 1.8s ease-out infinite; }
+    .os-chrome {
+      position: absolute; top: 0; left: 0; right: 0; height: 46px;
+      display: flex; align-items: center; gap: 10px; padding: 0 18px;
+      background: rgba(5,16,9,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(254,253,251,.09);
+      font-family: var(--font-sans); font-size: 12px; color: rgba(254,253,251,.72); z-index: 5;
+    }
+    .os-chrome img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; }
     .os-chrome b { color: var(--cream); font-weight: 600; }
-    .os-chrome .live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--accent); }
-    .os-chrome .live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: osBlink 1.2s infinite; }
-    .os-card { position: absolute; z-index: 4; width: 290px; padding: 14px 16px; border-radius: 12px; background: rgba(16,52,20,.92); border: 1px solid rgba(91,214,64,.35); color: var(--cream); font-family: var(--font-sans); font-size: 13px; line-height: 1.4; opacity: 0; transform: translateY(14px); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
-    .os-card .k { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
-    .os-card .plate { display: inline-block; margin-top: 6px; padding: 3px 10px; background: #fff; color: #111; border: 2px solid #111; border-radius: 4px; font-weight: 700; font-size: 15px; }
-    .os-card.alert { border-color: rgba(255,92,72,.6); background: rgba(58,14,10,.92); }
-    .os-card.alert .k { color: #ff7b63; }
-    .os-card.c1 { left: 3%; top: 16%; animation: osCard1 14s ease infinite; }
-    .os-card.c2 { right: 3%; top: 16%; animation: osCard2 14s ease infinite; }
-    .os-card.c3 { right: 3%; bottom: 8%; animation: osCard3 14s ease infinite; }
-    .os-card.c4 { left: 3%; bottom: 8%; animation: osCard4 14s ease infinite; }
-    @keyframes osPulse { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(2.6); opacity: 0 } }
+    .os-chrome__pills { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+    .os-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: rgba(254,253,251,.06); border: 1px solid rgba(254,253,251,.1); font-size: 11px; color: rgba(254,253,251,.82); white-space: nowrap; }
+    .os-pill.is-case { border-color: rgba(255,92,72,.35); color: #ffb3a6; background: rgba(255,92,72,.1); }
+    .os-chrome .live { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(91,214,64,.14); border: 1px solid rgba(91,214,64,.32); color: var(--accent); font-weight: 600; font-size: 11px; }
+    .os-chrome .live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: osBlink 1.2s infinite; }
+    .os-legend {
+      position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 4;
+      display: flex; align-items: center; gap: 14px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(5,16,9,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(254,253,251,.1); font-family: var(--font-sans); font-size: 11px; color: rgba(254,253,251,.75); white-space: nowrap;
+    }
+    .os-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .os-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .os-legend i.lpr { background: #5bd640; box-shadow: 0 0 6px #5bd640; }
+    .os-legend i.vid { background: #7fb6ff; }
+    .os-legend i.pat { background: #ffc861; border-radius: 2px; }
+    .os-legend i.trk { width: 14px; height: 3px; border-radius: 2px; background: #5bd640; }
+    .os-card {
+      position: absolute; z-index: 4; width: 300px; padding: 14px 16px; border-radius: 14px;
+      background: linear-gradient(155deg, rgba(13,44,22,.92) 0%, rgba(7,24,12,.94) 100%);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(91,214,64,.36); color: var(--cream);
+      font-family: var(--font-sans); font-size: 13px; line-height: 1.48;
+      opacity: 0; transform: translateY(14px);
+      box-shadow: 0 20px 54px rgba(0,0,0,.48), inset 0 1px 0 rgba(254,253,251,.1);
+    }
+    .os-card .k { font-size: 11.5px; letter-spacing: .06em; font-weight: 600; color: var(--accent); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .os-card .conf { padding: 1px 7px; border-radius: 999px; background: rgba(91,214,64,.16); color: #a5f592; font-size: 10.5px; font-weight: 600; }
+    .os-card .plate {
+      display: inline-flex; flex-direction: column; align-items: center; margin-top: 8px; padding: 4px 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f4f1 100%); color: #111;
+      border: 2px solid #1a241d; border-radius: 6px; font-weight: 700; font-size: 16px; line-height: 1.15;
+      box-shadow: 0 4px 12px rgba(0,0,0,.35);
+    }
+    .os-card .plate small { font-size: 10.5px; font-weight: 600; color: #334138; letter-spacing: .02em; }
+    .os-card.alert {
+      border-color: rgba(255,92,72,.58);
+      background: linear-gradient(155deg, rgba(66,18,12,.94) 0%, rgba(34,9,7,.95) 100%);
+      box-shadow: 0 20px 54px rgba(0,0,0,.52), 0 0 28px rgba(255,92,72,.18), inset 0 1px 0 rgba(255,180,170,.16);
+    }
+    .os-card.alert .k { color: #ff8470; }
+    .os-card.c1 { left: 2.5%; top: 14%; animation: osCard1 14s ease infinite; }
+    .os-card.c2 { right: 2.5%; top: 14%; animation: osCard2 14s ease infinite; }
+    .os-card.c3 { right: 2.5%; bottom: 11%; animation: osCard3 14s ease infinite; }
+    .os-card.c4 { left: 2.5%; bottom: 11%; animation: osCard4 14s ease infinite; }
+    @keyframes osRadar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes osPulse { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(2.8); opacity: 0 } }
     @keyframes osBlink { 50% { opacity: .2 } }
-    @keyframes osRoute { 0%,8% { stroke-dashoffset: 900 } 60%,92% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 900; opacity: 0 } }
+    @keyframes osRoute { 0%,8% { stroke-dashoffset: 950 } 60%,92% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 950; opacity: 0 } }
     @keyframes osCar { 0%,8% { offset-distance: 0%; opacity: 0 } 10% { opacity: 1 } 60% { offset-distance: 100% } 92% { offset-distance: 100%; opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
     @keyframes osHit { 0%,22% { opacity: 0; transform: scale(.4) } 26% { opacity: 1; transform: scale(1.4) } 32%,90% { opacity: 1; transform: scale(1) } 100% { opacity: 0 } }
     @keyframes osCard1 { 0%,12% { opacity: 0; transform: translateY(14px) } 16%,90% { opacity: 1; transform: none } 100% { opacity: 0 } }
@@ -216,7 +276,9 @@
       .os-stage { margin-top: 28px; aspect-ratio: 3/4.4; min-height: 410px; border-radius: 14px; }
       .os-chrome { height: auto; min-height: 36px; padding: 6px 10px; gap: 6px; font-size: 11px; flex-wrap: nowrap; }
       .os-chrome img { width: 18px; height: 18px; flex-shrink: 0; }
-      .os-chrome .live { flex-shrink: 0; }
+      .os-pill { display: none; }
+      .os-chrome .live { flex-shrink: 0; padding: 2px 8px; }
+      .os-legend { display: none; }
       .os-card { width: min(86%, 260px); padding: 10px 12px; font-size: 11.5px; line-height: 1.45; }
       .os-card .k { font-size: 10.5px; margin-bottom: 4px; }
       .os-card .plate { font-size: 12.5px; padding: 2px 8px; margin-top: 4px; }
@@ -257,37 +319,138 @@
         </div>
 
         <div class="os-stage" role="img" aria-label="ภาพเคลื่อนไหวตัวอย่าง: กล้องอ่านป้ายตรวจพบรถที่ต้องการตัว ศูนย์ติดตามบนแผนที่ แจ้งเตือนหน่วยงานพันธมิตร และหน่วยออกตอบสนอง">
-          <div class="os-chrome"><img src="../images/logo.webp" alt="" /><b>NimitrOS</b> · ศูนย์ปฏิบัติการตัวอย่าง · ข้อมูลจำลอง<span class="live">สด</span></div>
+          <div class="os-chrome">
+            <img src="../images/logo.webp" alt="" />
+            <b>NimitrOS</b> · ศูนย์ปฏิบัติการตัวอย่าง · ข้อมูลจำลอง
+            <div class="os-chrome__pills">
+              <span class="os-pill">กล้องออนไลน์ 12/12</span>
+              <span class="os-pill is-case">คดี #NM-2570-014</span>
+              <span class="live">สด</span>
+            </div>
+          </div>
           <svg class="map" viewBox="0 0 1200 615" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
-              <pattern id="osGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10261a" stroke-width="1"/></pattern>
-              <radialGradient id="osGlow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#143820" stop-opacity=".9"/><stop offset="1" stop-color="#0b1a0e" stop-opacity="0"/></radialGradient>
+              <pattern id="osGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+                <path d="M48 0H0V48" fill="none" stroke="rgba(91,214,64,.065)" stroke-width="1"/>
+                <path d="M24 0V48M0 24H48" fill="none" stroke="rgba(91,214,64,.025)" stroke-width="1"/>
+              </pattern>
+              <radialGradient id="osGlow" cx="50%" cy="48%" r="58%">
+                <stop offset="0%" stop-color="#174525" stop-opacity=".75"/>
+                <stop offset="55%" stop-color="#0b1e11" stop-opacity=".35"/>
+                <stop offset="100%" stop-color="#040c07" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="osFov" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#5bd640" stop-opacity=".34"/>
+                <stop offset="100%" stop-color="#5bd640" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="osRadarGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5bd640" stop-opacity=".18"/>
+                <stop offset="100%" stop-color="#5bd640" stop-opacity="0"/>
+              </linearGradient>
             </defs>
             <rect width="1200" height="615" fill="url(#osGrid)"/>
             <rect width="1200" height="615" fill="url(#osGlow)"/>
+            <!-- subtle city blocks & topography -->
+            <g>
+              <rect class="block" x="150" y="210" width="90" height="58" rx="6"/>
+              <rect class="block" x="260" y="245" width="70" height="44" rx="5"/>
+              <rect class="block" x="455" y="135" width="95" height="62" rx="6"/>
+              <rect class="block" x="655" y="130" width="115" height="58" rx="6"/>
+              <rect class="block" x="670" y="340" width="98" height="60" rx="6"/>
+              <rect class="block" x="450" y="375" width="84" height="54" rx="6"/>
+              <rect class="block" x="890" y="275" width="110" height="64" rx="6"/>
+              <rect class="block" x="195" y="365" width="76" height="48" rx="5"/>
+            </g>
+            <path class="contour" d="M -20 120 Q 320 75 620 125 T 1220 95"/>
+            <path class="contour" d="M -20 495 Q 340 445 640 485 T 1220 450"/>
+            <!-- rotating tactical radar sweep -->
+            <g class="radar-sweep">
+              <path d="M 610 300 L 820 190 A 240 240 0 0 1 850 300 Z" fill="url(#osRadarGrad)"/>
+            </g>
+            <!-- river -->
+            <path class="river-glow" d="M -20 560 C 200 520, 260 600, 480 560 S 820 470, 1220 520"/>
             <path class="river" d="M -20 560 C 200 520, 260 600, 480 560 S 820 470, 1220 520"/>
+            <!-- roads with casing & center dashes -->
+            <path class="road-casing" d="M 60 480 C 330 440, 420 300, 610 300 S 900 210, 1140 150"/>
+            <path class="road-casing" d="M 600 40 C 590 200, 620 420, 580 600"/>
             <path class="road" d="M 60 480 C 330 440, 420 300, 610 300 S 900 210, 1140 150"/>
             <path class="road" d="M 600 40 C 590 200, 620 420, 580 600"/>
+            <path class="road-dash" d="M 60 480 C 330 440, 420 300, 610 300 S 900 210, 1140 150"/>
+            <path class="road-dash" d="M 600 40 C 590 200, 620 420, 580 600"/>
             <path class="road minor" d="M 200 120 C 360 180, 420 240, 610 300"/>
             <path class="road minor" d="M 610 300 C 760 360, 900 420, 1160 430"/>
             <path class="road minor" d="M 330 600 C 360 520, 420 420, 470 360"/>
+            <!-- camera FOV cones -->
+            <polygon class="fov" points="300,440 370,395 385,445"/>
+            <polygon class="fov" points="610,300 695,260 695,330"/>
+            <polygon class="fov" points="900,222 985,175 985,235"/>
+            <!-- map area labels -->
+            <text class="map-lbl" x="255" y="472">ประตูทางเข้า 2</text>
+            <text class="map-lbl" x="628" y="334">แยกกลางเมือง · LPR-04</text>
+            <text class="map-lbl" x="855" y="254">ทางออกทิศเหนือ</text>
+            <!-- animated vehicle route -->
+            <path class="route-glow" d="M 140 470 C 330 440, 420 300, 610 300 S 900 210, 1060 170"/>
             <path class="route" d="M 140 470 C 330 440, 420 300, 610 300 S 900 210, 1060 170"/>
-            <!-- devices -->
-            <g fill="#5bd640"><circle class="pulse" cx="300" cy="440" r="14" fill="none" stroke="#5bd640" stroke-width="2"/><circle cx="300" cy="440" r="6"/></g>
-            <g fill="#5bd640"><circle class="pulse" cx="610" cy="300" r="14" fill="none" stroke="#5bd640" stroke-width="2" style="animation-delay:.6s"/><circle cx="610" cy="300" r="6"/></g>
-            <g fill="#5bd640"><circle class="pulse" cx="900" cy="222" r="14" fill="none" stroke="#5bd640" stroke-width="2" style="animation-delay:1.2s"/><circle cx="900" cy="222" r="6"/></g>
-            <g fill="#7fb6ff"><circle cx="590" cy="120" r="6"/><circle cx="820" cy="400" r="6"/><circle cx="420" cy="250" r="6"/></g>
-            <g fill="#ffc861"><rect x="1000" y="410" width="12" height="12" rx="2"/><rect x="250" y="160" width="12" height="12" rx="2"/></g>
-            <!-- wanted-vehicle hit -->
-            <g class="hit"><circle cx="610" cy="300" r="26" fill="none" stroke="#ff5c48" stroke-width="3"/><circle cx="610" cy="300" r="40" fill="none" stroke="#ff5c48" stroke-width="1.5" opacity=".5"/></g>
-            <!-- responding unit -->
-            <g class="car"><rect x="-13" y="-7" width="26" height="14" rx="4" fill="#ff5c48"/><rect x="2" y="-5" width="7" height="10" rx="2" fill="#2a0c08"/></g>
+            <!-- LPR checkpoints -->
+            <g fill="#5bd640">
+              <circle class="pulse" cx="300" cy="440" r="14" fill="none" stroke="#5bd640" stroke-width="2"/>
+              <circle cx="300" cy="440" r="8" fill="#071a0e" stroke="#5bd640" stroke-width="2.2"/>
+              <circle cx="300" cy="440" r="3.5"/>
+            </g>
+            <g fill="#5bd640">
+              <circle class="pulse" cx="610" cy="300" r="14" fill="none" stroke="#5bd640" stroke-width="2" style="animation-delay:.6s"/>
+              <circle cx="610" cy="300" r="8" fill="#071a0e" stroke="#5bd640" stroke-width="2.2"/>
+              <circle cx="610" cy="300" r="3.5"/>
+            </g>
+            <g fill="#5bd640">
+              <circle class="pulse" cx="900" cy="222" r="14" fill="none" stroke="#5bd640" stroke-width="2" style="animation-delay:1.2s"/>
+              <circle cx="900" cy="222" r="8" fill="#071a0e" stroke="#5bd640" stroke-width="2.2"/>
+              <circle cx="900" cy="222" r="3.5"/>
+            </g>
+            <!-- secondary video cameras & patrol units -->
+            <g fill="#7fb6ff" stroke="#071a0e" stroke-width="2"><circle cx="590" cy="120" r="6.5"/><circle cx="820" cy="400" r="6.5"/><circle cx="420" cy="250" r="6.5"/></g>
+            <g fill="#ffc861" stroke="#071a0e" stroke-width="1.8"><rect x="996" y="406" width="13" height="13" rx="3"/><rect x="246" y="156" width="13" height="13" rx="3"/></g>
+            <!-- wanted-vehicle hit reticle -->
+            <g class="hit">
+              <circle class="hit-ring" cx="610" cy="300" r="24" fill="none" stroke="#ff5c48" stroke-width="2"/>
+              <circle cx="610" cy="300" r="28" fill="rgba(255,92,72,.12)" stroke="#ff5c48" stroke-width="2.5"/>
+              <circle cx="610" cy="300" r="44" fill="none" stroke="#ff5c48" stroke-width="1.2" stroke-dasharray="6 6" opacity=".65"/>
+              <path d="M 610 250 V 264 M 610 336 V 350 M 560 300 H 574 M 646 300 H 660" stroke="#ff7b63" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+            <!-- tracked vehicle with headlight cone & alert glow -->
+            <g class="car">
+              <polygon points="14,-5 44,-14 44,14 14,5" fill="rgba(255,244,196,.22)"/>
+              <circle cx="0" cy="0" r="18" fill="rgba(255,92,72,.26)"/>
+              <rect x="-14" y="-8" width="28" height="16" rx="5" fill="#ff5c48" stroke="#fff" stroke-width="1.4"/>
+              <rect x="2" y="-5.5" width="7" height="11" rx="2" fill="#2a0c08"/>
+              <circle cx="12" cy="-4.5" r="1.5" fill="#fff7cc"/>
+              <circle cx="12" cy="4.5" r="1.5" fill="#fff7cc"/>
+            </g>
           </svg>
 
-          <div class="os-card c1"><div class="k">LPR · ประตูทางเข้า 2</div>กระบะ สีขาว · 07:42<br/><span class="plate">1กข 4821 กรุงเทพมหานคร</span></div>
-          <div class="os-card alert c2"><div class="k">ตรงกับรายการเฝ้าระวัง</div>แจ้งหายเมื่อ 2 ชม. ก่อนโดยหมู่บ้านพันธมิตร พบล่าสุดมุ่งหน้าทิศเหนือ</div>
-          <div class="os-card c3"><div class="k">แชร์เข้าห้องคดีแล้ว</div>ตำรวจในพื้นที่ รปภ. หมู่บ้าน และทีมกู้ภัยเห็นเส้นทางสดเดียวกัน</div>
-          <div class="os-card c4"><div class="k">แจ้งทีมแล้ว</div>แจ้งเตือนส่งถึงแอปของทุกคนในห้องคดี · ทุกการค้นหาถูกบันทึก</div>
+          <div class="os-card c1">
+            <div class="k"><span>LPR · ประตูทางเข้า 2</span><span class="conf">98.4%</span></div>
+            กระบะ สีขาว · 07:42:18<br/>
+            <span class="plate">1กข 4821<small>กรุงเทพมหานคร</small></span>
+          </div>
+          <div class="os-card alert c2">
+            <div class="k"><span>⚠ ตรงกับรายการเฝ้าระวัง</span><span>HOTLIST</span></div>
+            แจ้งหายเมื่อ 2 ชม. ก่อนโดยหมู่บ้านพันธมิตร พบล่าสุดมุ่งหน้าทิศเหนือ
+          </div>
+          <div class="os-card c3">
+            <div class="k"><span>แชร์เข้าห้องคดีแล้ว</span><span>3 ทีม</span></div>
+            ตำรวจในพื้นที่ รปภ. หมู่บ้าน และทีมกู้ภัยเห็นเส้นทางสดเดียวกัน
+          </div>
+          <div class="os-card c4">
+            <div class="k"><span>แจ้งทีมผ่านแอปแล้ว</span><span>PDPA LOG</span></div>
+            แจ้งเตือนส่งถึงแอปของทุกคนในห้องคดี · ทุกการค้นหาถูกบันทึกตรวจสอบได้
+          </div>
+          <div class="os-legend" aria-hidden="true">
+            <span><i class="lpr"></i>กล้อง LPR</span>
+            <span><i class="vid"></i>กล้องวิดีโอ</span>
+            <span><i class="pat"></i>หน่วยตอบสนอง</span>
+            <span><i class="trk"></i>เส้นทางติดตามสด</span>
+          </div>
         </div>
       </div>
     </section>
