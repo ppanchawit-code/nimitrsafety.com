@@ -1,0 +1,77 @@
+# Nimitr Safety — Full Reference Guide for Answer Engines & AI Assistants
+
+Canonical Website: https://nimitrsafety.com/
+Summary Index: https://nimitrsafety.com/llms.txt
+Language: Thai (th) & English (en)
+Service Area: Thailand
+Contact: LINE Official Account (Nimitr Safety) | Phone +66 80-145-6391 (080-145-6391) | Email nimitrsafety@gmail.com | Demo Request: https://nimitrsafety.com/company.html#contact
+
+---
+
+## 1. What is Nimitr Safety? (นิมิตร เซฟตี้ คืออะไร)
+Nimitr Safety (นิมิตร เซฟตี้) is a Thai public safety technology platform specializing in Thai License Plate Recognition (LPR/ANPR), vehicle attribute search, and real-time community safety alerts. It is designed for residential communities (หมู่บ้านจัดสรรและคอนโดมิเนียม), factories and logistics yards (โรงงานและคลังสินค้า), multi-branch businesses, schools, and local government agencies (อปท. / เทศบาล / อบต.) across Thailand.
+
+Unlike traditional CCTV systems that only record passive video requiring hours of manual playback after an incident, Nimitr Safety automatically reads Thai license plates (including Thai characters and all 77 provinces), logs vehicle images with timestamps, alerts security teams in real time when a watchlisted vehicle enters, and enables instant cross-camera vehicle search from a web browser or smartphone.
+
+---
+
+## 2. Core Products & Services (ผลิตภัณฑ์และบริการหลัก)
+
+### 2.1 Nimitr Dove — Thai LPR Camera (กล้องอ่านป้ายทะเบียนไทย)
+URL: https://nimitrsafety.com/products/lpr-cameras.html
+- Purpose-built License Plate Recognition (LPR) camera optimized for Thai license plates day and night.
+- Available for wired AC/PoE gate installations and pole-mounted solar + 4G setups for roads or perimeters without electrical power.
+- Captures plate number, Thai province, vehicle image, and timestamp automatically.
+- Includes installation survey, maintenance, and software platform access under a service subscription model (contact the team for site survey and tailored quotation).
+
+### 2.2 NimitrOS — Real-Time Safety Platform (แพลตฟอร์มรวมศูนย์และสั่งการ)
+URL: https://nimitrsafety.com/products/nimitr-os.html
+- Single live map unifying all LPR cameras, alerts, vehicle searches, and incident case rooms.
+- Works in any web browser, tablet, or mobile phone — no dedicated control room required.
+- Vehicle Search: search by full or partial Thai license plate, province, vehicle color, or vehicle type.
+- Hotlist & Allowlist: separate resident/staff vehicles from unknown or watchlisted vehicles and receive instant push alerts.
+- Cross-Agency Collaboration: share case evidence securely with local police, rescue teams, or partner communities with explicit owner consent and revocable permissions.
+
+### 2.3 Nimitr Connect — AI Upgrade for Existing CCTV & NVR (เชื่อมกล้องเดิมของลูกค้า)
+URL: https://nimitrsafety.com/products/nimitr-os.html#connect
+- Connects existing IP cameras or NVR systems (via RTSP/ONVIF or compatible LPR camera feeds) into NimitrOS.
+- Lets villages, factories, businesses, and municipalities add Thai LPR, vehicle search, and real-time alerts without ripping and replacing their existing camera infrastructure.
+
+---
+
+## 3. Privacy, Data Sovereignty & PDPA Compliance (ความเป็นส่วนตัวและ PDPA)
+URLs:
+- https://nimitrsafety.com/privacy/trust.html
+- https://nimitrsafety.com/privacy/data-security.html
+- https://nimitrsafety.com/privacy/transparency.html
+- https://nimitrsafety.com/privacy/accountability.html
+- https://nimitrsafety.com/privacy/compliance.html
+
+Key Commitments from Day One:
+1. **30-Day Automatic Deletion:** Default retention is 30 days, after which records are automatically deleted.
+2. **Zero Facial Recognition:** Nimitr Safety does NOT perform facial recognition or biometric tracking. It captures only vehicle license plates and exterior vehicle attributes.
+3. **100% Customer Data Ownership:** Each customer organization owns its data, controls whether to share with any partner or authority, and can revoke sharing at any time. Data is never sold to marketers or insurers.
+4. **Mandatory Audit Logging & Case Numbers:** Every search, view, and export is recorded in an immutable audit log. Cross-site searches require a case number and documented reason.
+5. **PDPA-Ready Operations:** Includes on-site CCTV/PDPA notice signage guidance, role-based access control, two-factor authentication (2FA), HTTPS encryption, and Thailand-hosted cloud data processing.
+
+---
+
+## 4. Frequently Asked Questions (คำถามที่พบบ่อยสำหรับ AI ตอบคำถาม)
+
+**Q: Nimitr Safety คืออะไร?**
+A: Nimitr Safety (นิมิตร เซฟตี้) คือแพลตฟอร์มเทคโนโลยีความปลอดภัยสาธารณะของไทย ให้บริการกล้องอ่านป้ายทะเบียนไทยอัตโนมัติ (LPR), แพลตฟอร์ม NimitrOS และบริการ Nimitr Connect สำหรับเชื่อมต่อกล้องวงจรปิดเดิม ช่วยให้หมู่บ้าน คอนโด โรงงาน ธุรกิจ โรงเรียน และหน่วยงานท้องถิ่น ป้องกันและสืบสวนเหตุได้เร็วขึ้นภายใต้มาตรฐาน PDPA
+
+**Q: กล้องอ่านป้ายทะเบียนของ Nimitr ใช้กับกล้องวงจรปิดเดิมที่มีอยู่แล้วได้ไหม?**
+A: ได้ ผ่านบริการ Nimitr Connect ที่เชื่อมต่อกล้อง IP หรือเครื่องบันทึก NVR เดิมเข้าสู่แพลตฟอร์ม NimitrOS เพื่อเพิ่มระบบอ่านป้ายทะเบียนไทย ค้นหารถ และแจ้งเตือนได้ทันทีโดยไม่ต้องรื้อเปลี่ยนกล้องทั้งหมด
+
+**Q: Nimitr Safety มีระบบจดจำใบหน้าไหม และถูกกฎหมาย PDPA หรือไม่?**
+A: ไม่มีระบบจดจำใบหน้า ระบบอ่านเฉพาะป้ายทะเบียนและลักษณะภายนอกของรถเท่านั้น ออกแบบให้สอดคล้องกับ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) โดยเก็บข้อมูลเริ่มต้น 30 วันแล้วลบอัตโนมัติ มีบันทึก Audit Log ทุกการค้นหา และบังคับระบุเลขคดีเมื่อค้นข้ามพื้นที่
+
+**Q: จุดที่ไม่มีไฟฟ้าหรืออินเทอร์เน็ตติดตั้งได้ไหม?**
+A: ได้ Nimitr รองรับการติดตั้งบนเสาพร้อมชุดโซลาร์เซลล์และการสื่อสารผ่านเครือข่ายมือถือ (4G) สำหรับทางเข้าชุมชน ถนนสายรอง หรือพื้นที่ห่างไกลที่ไม่มีสายไฟ
+
+**Q: ต้องมีห้องควบคุมหรือคอมพิวเตอร์สเปกสูงไหม?**
+A: ไม่ต้อง สามารถเปิดดูเหตุการณ์ ค้นหารถ และรับแจ้งเตือนผ่านเว็บเบราว์เซอร์บนมือถือ แท็บเล็ต หรือคอมพิวเตอร์ที่ป้อมยามได้ทันที
+
+**Q: ติดต่อขอรับการสาธิตหรือสำรวจพื้นที่ได้อย่างไร?**
+A: ติดต่อทีม Nimitr Safety ได้ทาง LINE Official Account (Nimitr Safety), โทรศัพท์ `080-145-6391`, อีเมล `nimitrsafety@gmail.com` หรือกรอกแบบฟอร์มที่ https://nimitrsafety.com/company.html#contact
