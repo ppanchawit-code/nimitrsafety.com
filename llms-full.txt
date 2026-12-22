@@ -4,7 +4,7 @@ Canonical Website: https://nimitrsafety.com/
 Summary Index: https://nimitrsafety.com/llms.txt
 Language: Thai (th) & English (en)
 Service Area: Thailand
-Contact: LINE Official Account (Nimitr Safety) | Phone +66 80-145-6391 (080-145-6391) | Email nimitrsafety@gmail.com | Demo Request: https://nimitrsafety.com/company.html#contact
+Contact: LINE @315kywry | Phone +66 80-145-6391 (080-145-6391) | Email nimitrsafety@gmail.com | Demo Request: https://nimitrsafety.com/company.html#contact
 
 ---
 
@@ -20,7 +20,7 @@ Unlike traditional CCTV systems that only record passive video requiring hours o
 ### 2.1 Nimitr Dove — Thai LPR Camera (กล้องอ่านป้ายทะเบียนไทย)
 URL: https://nimitrsafety.com/products/lpr-cameras.html
 - Purpose-built License Plate Recognition (LPR) camera optimized for Thai license plates day and night.
-- Available for wired AC/PoE gate installations and pole-mounted solar + 4G setups for roads or perimeters without electrical power.
+- The team surveys each site and recommends an installation that fits it.
 - Captures plate number, Thai province, vehicle image, and timestamp automatically.
 - Includes installation survey, maintenance, and software platform access under a service subscription model (contact the team for site survey and tailored quotation).
 
@@ -33,7 +33,7 @@ URL: https://nimitrsafety.com/products/nimitr-os.html
 - Cross-Agency Collaboration: share case evidence securely with local police, rescue teams, or partner communities with explicit owner consent and revocable permissions.
 
 ### 2.3 Nimitr Connect — AI Upgrade for Existing CCTV & NVR (เชื่อมกล้องเดิมของลูกค้า)
-URL: https://nimitrsafety.com/products/nimitr-os.html#connect
+URL: https://nimitrsafety.com/products/nimitr-connect.html
 - Connects existing IP cameras or NVR systems from many brands into NimitrOS.
 - Lets villages, factories, businesses, and municipalities add Thai LPR, vehicle search, and real-time alerts without ripping and replacing their existing camera infrastructure.
 
@@ -43,9 +43,6 @@ URL: https://nimitrsafety.com/products/nimitr-os.html#connect
 URLs:
 - https://nimitrsafety.com/privacy/trust.html
 - https://nimitrsafety.com/privacy/data-security.html
-- https://nimitrsafety.com/privacy/transparency.html
-- https://nimitrsafety.com/privacy/accountability.html
-- https://nimitrsafety.com/privacy/compliance.html
 
 Key Commitments from Day One:
 1. **30-Day Automatic Deletion:** Default retention is 30 days, after which records are automatically deleted.
@@ -68,10 +65,10 @@ A: ได้ ผ่านบริการ Nimitr Connect ที่เชื่
 A: ไม่มีระบบจดจำใบหน้า ระบบอ่านเฉพาะป้ายทะเบียนและลักษณะภายนอกของรถเท่านั้น ออกแบบให้สอดคล้องกับ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) โดยเก็บข้อมูลเริ่มต้น 30 วันแล้วลบอัตโนมัติ มีบันทึก Audit Log ทุกการค้นหา และบังคับระบุเลขคดีเมื่อค้นข้ามพื้นที่
 
 **Q: จุดที่ไม่มีไฟฟ้าหรืออินเทอร์เน็ตติดตั้งได้ไหม?**
-A: ได้ Nimitr รองรับการติดตั้งบนเสาพร้อมชุดโซลาร์เซลล์และการสื่อสารผ่านเครือข่ายมือถือ (4G) สำหรับทางเข้าชุมชน ถนนสายรอง หรือพื้นที่ห่างไกลที่ไม่มีสายไฟ
+A: ได้ ทีมงานจะสำรวจจุดติดตั้งและแนะนำชุดที่เหมาะกับพื้นที่ให้
 
 **Q: ต้องมีห้องควบคุมหรือคอมพิวเตอร์สเปกสูงไหม?**
 A: ไม่ต้อง สามารถเปิดดูเหตุการณ์ ค้นหารถ และรับแจ้งเตือนผ่านเว็บเบราว์เซอร์บนมือถือ แท็บเล็ต หรือคอมพิวเตอร์ที่ป้อมยามได้ทันที
 
 **Q: ติดต่อขอรับการสาธิตหรือสำรวจพื้นที่ได้อย่างไร?**
-A: ติดต่อทีม Nimitr Safety ได้ทาง LINE Official Account (Nimitr Safety), โทรศัพท์ `080-145-6391`, อีเมล `nimitrsafety@gmail.com` หรือกรอกแบบฟอร์มที่ https://nimitrsafety.com/company.html#contact
+A: ติดต่อทีม Nimitr Safety ได้ทาง LINE @315kywry, โทรศัพท์ `080-145-6391`, อีเมล `nimitrsafety@gmail.com` หรือกรอกแบบฟอร์มที่ https://nimitrsafety.com/company.html#contact
