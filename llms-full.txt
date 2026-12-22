@@ -34,7 +34,7 @@ URL: https://nimitrsafety.com/products/nimitr-os.html
 
 ### 2.3 Nimitr Connect — AI Upgrade for Existing CCTV & NVR (เชื่อมกล้องเดิมของลูกค้า)
 URL: https://nimitrsafety.com/products/nimitr-os.html#connect
-- Connects existing IP cameras or NVR systems (via RTSP/ONVIF or compatible LPR camera feeds) into NimitrOS.
+- Connects existing IP cameras or NVR systems from many brands into NimitrOS.
 - Lets villages, factories, businesses, and municipalities add Thai LPR, vehicle search, and real-time alerts without ripping and replacing their existing camera infrastructure.
 
 ---
