@@ -2,82 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nimitrsafety.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/products/lpr-cameras.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/products/nimitr-os.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nimitrsafety.com/products/nimitr-connect.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/solutions.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/solutions/law-enforcement.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/solutions/government.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/solutions/housing.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/solutions/business.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/solutions/education.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/privacy/trust.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/privacy/data-security.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nimitrsafety.com/privacy/transparency.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nimitrsafety.com/privacy/accountability.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nimitrsafety.com/privacy/compliance.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/resources.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nimitrsafety.com/company.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>
