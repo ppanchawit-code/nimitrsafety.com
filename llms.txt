@@ -22,6 +22,8 @@
   - [หมู่บ้านจัดสรรและคอนโดมิเนียม](https://nimitrsafety.com/solutions/housing.html)
   - [ธุรกิจหลายสาขา โรงงาน และโลจิสติกส์](https://nimitrsafety.com/solutions/business.html)
   - [โรงเรียนและสถานศึกษา](https://nimitrsafety.com/solutions/education.html)
+  - [ปั๊มน้ำมัน](https://nimitrsafety.com/solutions/fuel.html)
+  - [รีสอร์ทและโรงแรม](https://nimitrsafety.com/solutions/resort.html)
 - [ความเป็นส่วนตัว หลักการดูแลข้อมูล](https://nimitrsafety.com/privacy/trust.html)
 - [ความปลอดภัยของข้อมูล ความรับผิดชอบ และ PDPA](https://nimitrsafety.com/privacy/data-security.html)
 - [คลังความรู้และคำถามที่พบบ่อย](https://nimitrsafety.com/resources.html#faq)
