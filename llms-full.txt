@@ -44,7 +44,7 @@ Key Commitments from Day One:
 2. **Zero Facial Recognition:** Nimitr Safety does NOT perform facial recognition or biometric tracking. It captures only vehicle license plates and exterior vehicle attributes.
 3. **100% Customer Data Ownership:** Each customer organization owns its data, controls whether to share with any partner or authority, and can revoke sharing at any time. Data is never sold to marketers or insurers.
 4. **Mandatory Audit Logging & Case Numbers:** Every search, view, and export is recorded in an immutable audit log. Cross-site searches require a case number and documented reason.
-5. **PDPA-Ready Operations:** Includes on-site CCTV/PDPA notice signage guidance, role-based access control, two-factor authentication (2FA), HTTPS encryption, and Thailand-hosted cloud data processing.
+5. **PDPA-Ready Operations:** Includes on-site CCTV/PDPA notice signage guidance, role-based access control, two-factor authentication (2FA), and HTTPS encryption.
 
 ---
 
