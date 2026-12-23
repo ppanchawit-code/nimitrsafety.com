@@ -1,11 +1,10 @@
 # Nimitr Safety
 
-> Nimitr Safety (นิมิตร เซฟตี้) เป็นแพลตฟอร์มเทคโนโลยีความปลอดภัยสาธารณะสัญชาติไทย ให้บริการกล้องอ่านป้ายทะเบียน (LPR), แพลตฟอร์ม NimitrOS และบริการ Nimitr Connect สำหรับเชื่อมต่อกล้องวงจรปิดเดิมของหมู่บ้านจัดสรร คอนโด โรงงาน ธุรกิจ โรงเรียน และองค์กรปกครองส่วนท้องถิ่น
-> Nimitr Safety is a Thai public safety technology platform offering Thai license plate recognition (LPR) cameras, the NimitrOS command platform, and Nimitr Connect for upgrading existing CCTV/NVR systems.
+> Nimitr Safety (นิมิตร เซฟตี้) เป็นแพลตฟอร์มเทคโนโลยีความปลอดภัยสาธารณะสัญชาติไทย ให้บริการกล้องอ่านป้ายทะเบียน (LPR) และแพลตฟอร์ม NimitrOS สำหรับหมู่บ้านจัดสรร คอนโด โรงงาน ธุรกิจ โรงเรียน และองค์กรปกครองส่วนท้องถิ่น
+> Nimitr Safety is a Thai public safety technology platform offering Thai license plate recognition (LPR) cameras and the NimitrOS command platform.
 
 ข้อเท็จจริงสำคัญ (Key Facts):
 - อ่านป้ายทะเบียนรถไทยอัตโนมัติครบทั้งเลขทะเบียนและ 77 จังหวัด พร้อมค้นหายานพาหนะด้วยลักษณะรถ (สี/ประเภท) และแจ้งเตือนรายการเฝ้าระวังแบบเรียลไทม์
-- รองรับทั้งการติดตั้งกล้อง LPR ใหม่ (Nimitr Dove) และการเชื่อมต่อกล้องวงจรปิด/NVR เดิมของลูกค้าผ่าน **Nimitr Connect**
 - ดูผ่านเว็บและมือถือได้ทันที ไม่ต้องสร้างห้องควบคุมใหม่
 - **ไม่มีระบบจดจำใบหน้า (Zero Facial Recognition)** อ่านเฉพาะป้ายทะเบียนและลักษณะภายนอกของยานพาหนะ
 - เก็บข้อมูลค่าเริ่มต้น **30 วันแล้วลบอัตโนมัติ** จัดเก็บและประมวลผลในประเทศไทย ลูกค้าเป็นเจ้าของและควบคุมสิทธิ์การแชร์ข้อมูลเอง 100%
@@ -17,7 +16,6 @@
 - [หน้าแรก](https://nimitrsafety.com/): ภาพรวม Nimitr Safety
 - [Nimitr Dove กล้องอ่านป้ายทะเบียน (LPR)](https://nimitrsafety.com/products/lpr-cameras.html): กล้องอ่านป้ายทะเบียนไทย
 - [NimitrOS](https://nimitrsafety.com/products/nimitr-os.html): แอปรวมกล้อง แจ้งเตือน และค้นหารถ
-- [Nimitr Connect](https://nimitrsafety.com/products/nimitr-connect.html): เชื่อมกล้องวงจรปิดเดิมให้อ่านป้ายทะเบียนได้
 - [โซลูชัน](https://nimitrsafety.com/solutions.html): ภาพรวมโซลูชันทุกกลุ่มพื้นที่
   - [ตำรวจและหน่วยงานบังคับใช้กฎหมาย](https://nimitrsafety.com/solutions/law-enforcement.html)
   - [หน่วยงานรัฐและท้องถิ่น](https://nimitrsafety.com/solutions/government.html)
